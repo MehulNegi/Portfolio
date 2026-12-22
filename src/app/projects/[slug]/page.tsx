@@ -138,6 +138,30 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             </div>
           </section>
 
+          {project.gallery && project.gallery.length > 0 && (
+            <section className={styles.csRow}>
+              <h2 className={styles.csHeading}>Product views</h2>
+              <div className={styles.csGallery}>
+                {project.gallery.map((item) => (
+                  <figure key={item.src} className={styles.csFigure}>
+                    <div className={styles.csFigureFrame}>
+                      <img
+                        src={item.src}
+                        alt={item.alt}
+                        className={styles.csFigureImg}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                    <figcaption className={styles.csCaption}>
+                      {item.caption}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
+          )}
+
           <section className={styles.csRow}>
             <h2 className={styles.csHeading}>Technical decisions</h2>
             <ul className={styles.csList}>

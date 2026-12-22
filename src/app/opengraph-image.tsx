@@ -81,7 +81,7 @@ export default function OpenGraphImage() {
             paddingTop: "24px",
           }}
         >
-          <span>Shelf-Sync · AlgoLab · Next-Bench · AniView</span>
+          <span>AlgoLab · Shelf-Sync · Next-Bench · AniView</span>
           <span style={{ color: "#c63829", fontWeight: 600 }}>
             github.com/MehulNegi
           </span>

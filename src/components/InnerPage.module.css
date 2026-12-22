@@ -300,6 +300,41 @@
   color: var(--text-secondary);
 }
 
+.csGallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.csFigure {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.csFigure:first-child:nth-last-child(3) {
+  grid-column: span 2;
+}
+
+.csFigureFrame {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--img-bg);
+}
+
+.csFigureImg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.csCaption {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
 .langBar {
   display: flex;
   height: 6px;
@@ -493,6 +528,14 @@
 
   .archFlow {
     grid-template-columns: 1fr;
+  }
+
+  .csGallery {
+    grid-template-columns: 1fr;
+  }
+
+  .csFigure:first-child:nth-last-child(3) {
+    grid-column: auto;
   }
 
   .ossRow {

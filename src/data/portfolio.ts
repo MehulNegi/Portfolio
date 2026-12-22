@@ -11,6 +11,12 @@ export interface ArchitectureStep {
   detail: string;
 }
 
+export interface ProjectGalleryItem {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
 export interface ProjectItem {
   slug: string;
   name: string;
@@ -40,6 +46,7 @@ export interface ProjectItem {
   liveUrl?: string;
   screenshotPath?: string;
   screenshotAlt?: string;
+  gallery?: ProjectGalleryItem[];
   diagramType:
     | "algolab"
     | "shelf-sync"
@@ -121,7 +128,7 @@ export const PROJECTS: ProjectItem[] = [
     repoSlug: "MehulNegi/AlgoLab",
     category: "featured",
     categoryLabel: "Flagship · Execution Runtime",
-    featuredRank: 2,
+    featuredRank: 1,
     status: "In Development",
     year: "2026",
     role: "Creator & Sole Developer",
@@ -130,13 +137,13 @@ export const PROJECTS: ProjectItem[] = [
     challenge:
       "Executing three real language runtimes client-side without freezing the UI, emitting unified immutable trace frames for step-by-step scrubbing.",
     overview:
-      "AlgoLab is an interactive data structures and algorithms workspace spanning 12 curriculum categories and 32 topics, with live multi-language execution for Bubble Sort, Selection Sort, Insertion Sort, and Merge Sort. Instead of faking animations with pre-recorded keyframes, user-readable implementations run directly in isolated browser runtimes.",
+      "AlgoLab is an interactive data structures and algorithms workspace spanning 12 curriculum categories and 32 topics, with 4 sorting algorithms fully implemented across 3 live runtimes: Bubble Sort, Selection Sort, Insertion Sort, and Merge Sort. Instead of faking animations with pre-recorded keyframes, real implementations execute inside isolated browser Web Workers.",
     problem:
       "Most algorithm visualizers either hard-code one animation sequence detached from actual source code, or require a backend sandbox to compile languages like Python and Java.",
     motivation:
       "Students understand recursion, swaps, and scoped variables far faster when they can scrub backwards and forwards through frames produced by real code in the language they actually study.",
     architectureSummary:
-      "A React + Vite SPA coordinates dedicated Web Workers for Python (Pyodide) and Java 17 (TeaVM bytecode compiled to JS) alongside TypeScript execution. Every step emits an immutable trace frame consumed by a single playback controller.",
+      "A React + Vite SPA coordinates dedicated Web Workers for Python (Pyodide) and Java 17 (TeaVM bytecode compiled to JS) alongside TypeScript execution. Every step emits an immutable trace frame consumed by a single playback controller, live source-code highlighter, variables/call-stack inspector, and timeline scrubber.",
     architectureFlow: [
       { label: "Curriculum UI", detail: "12 categories · 32 topics · React + Radix" },
       { label: "Runtime Workers", detail: "TypeScript · Pyodide (Py) · TeaVM (Java 17)" },
@@ -145,7 +152,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     decisions: [
       "Used Pyodide and TeaVM inside Web Workers so real Python and Java run client-side with zero server execution costs or container latency.",
-      "Standardized on immutable trace frames so TypeScript, Python, and Java all drive one identical timeline scrubber and inspector UI.",
+      "Standardized on immutable trace frames so TypeScript, Python, and Java all drive one identical timeline scrubber, speed selector (0.25×–4×), and inspector UI.",
       "Built dedicated recursion tree and call-stack views for Merge Sort rather than forcing recursive algorithms into a flat bar chart.",
     ],
     tradeOffs: [
@@ -153,18 +160,19 @@ export const PROJECTS: ProjectItem[] = [
       "Trace-based execution prioritizes educational clarity and deterministic scrubbing over raw algorithmic benchmarking speed.",
     ],
     contribution:
-      "Designed and implemented the application architecture, curriculum structure, worker execution bridges, trace frame schema, and interactive playback UI.",
+      "Sole creator (8/8 commits in repository): designed and implemented the application architecture, curriculum structure, worker execution bridges, trace frame schema, and interactive playback UI.",
     verification: [
+      "Live deployment verified on Vercel at algolab-app.vercel.app (HTTP 200, zero network errors across navigation and workers).",
+      "Verified live worker execution across all three languages: TypeScript Merge Sort (116 steps), Python/Pyodide Bubble Sort (198 steps on 8 values), and Java/TeaVM Bubble Sort (125 steps on 6 values).",
       "Automated test coverage via Vitest inside the repository.",
-      "Previously deployed at algolab-tan.vercel.app (returned HTTP 404 DEPLOYMENT_NOT_FOUND during V3 audit; live link removed to avoid broken URLs).",
     ],
     limitations: [
-      "Full multi-language execution currently covers Bubble, Selection, Insertion, and Merge Sort; broader graph and tree execution traces are still being expanded.",
-      "Public deployment needs to be restored before linking a live demo.",
+      "4 of 32 curriculum topics are currently implemented (Bubble, Selection, Insertion, and Merge Sort); Quick Sort and additional categories are still planned.",
+      "The standalone /code playground and /compare views currently serve as minimal placeholder pages.",
     ],
     nextSteps: [
-      "Restore live Vercel deployment and verify worker asset bundling.",
-      "Extend live worker tracing to additional data structures and graph traversal lessons.",
+      "Implement Quick Sort and extend live worker tracing to searching, trees, and graph traversal topics.",
+      "Build out the standalone Code Playground and side-by-side Algorithm Comparison views.",
     ],
     languages: [
       { name: "TypeScript", pct: 78.3 },
@@ -172,9 +180,31 @@ export const PROJECTS: ProjectItem[] = [
       { name: "Java", pct: 5.5 },
       { name: "Python", pct: 4.4 },
       { name: "JavaScript", pct: 1.7 },
+      { name: "HTML", pct: 0.1 },
     ],
     stack: ["TypeScript", "React", "Vite", "Pyodide", "TeaVM", "WebAssembly", "Vitest", "Radix UI"],
     githubUrl: "https://github.com/MehulNegi/AlgoLab",
+    liveUrl: "https://algolab-app.vercel.app/",
+    screenshotPath: "/images/projects/algolab.png",
+    screenshotAlt:
+      "AlgoLab Bubble Sort visualizer running in Python via Pyodide with highlighted comparison bars, live Python source code inspector, and playback timeline controls",
+    gallery: [
+      {
+        src: "/images/projects/algolab-mergesort.png",
+        alt: "AlgoLab Merge Sort recursive tree visualization alongside TypeScript source code and timeline scrubber",
+        caption: "Merge Sort recursive tree with active call highlighting, TypeScript source inspector, and Step 19 / 116 timeline playback.",
+      },
+      {
+        src: "/images/projects/algolab-variables.png",
+        alt: "AlgoLab Variables scope inspector showing live n, i, swapped, and j values mid-execution in Python",
+        caption: "Variables inspector tab tracking live loop indices and swap state synchronized with Pyodide execution.",
+      },
+      {
+        src: "/images/projects/algolab-library.png",
+        alt: "AlgoLab DSA Library displaying 12 curriculum categories, 32 topics, and 4 implemented sorting algorithms",
+        caption: "DSA Library curriculum index: 12 categories, 32 planned topics, and 4 implemented sorting algorithms.",
+      },
+    ],
     diagramType: "algolab",
   },
   {
@@ -183,22 +213,22 @@ export const PROJECTS: ProjectItem[] = [
     repoSlug: "MehulNegi/Shelf-Sync",
     category: "systems",
     categoryLabel: "Hackathon · Distributed Systems",
-    featuredRank: 1,
+    featuredRank: 2,
     status: "Shipped",
     year: "2026",
-    role: "Creator & Full-Stack Builder",
+    role: "Co-Builder — Frontend & Product (2-person team)",
     tagline:
       "Multi-city retail storefront with concurrency-safe 30-second cart reservations and event-driven inventory sync.",
     challenge:
       "Preventing inventory drift between transactional writes and search projections using a PostgreSQL outbox streaming through Kafka to OpenSearch.",
     overview:
-      "Built for a hackathon, Shelf-Sync pairs a customer storefront (with city-specific availability and race-safe 30-second cart reservations) with a shopkeeper workspace covering My Shop, My Products, Customer Orders, and an in-memory My Earnings scenario simulator.",
+      "Built collaboratively by a 2-person hackathon team (@MehulNegi and @umairkai), Shelf-Sync pairs a customer storefront (with city-specific availability and race-safe 30-second cart reservations) with a shopkeeper workspace covering My Shop, My Products, Customer Orders, and an in-memory My Earnings scenario simulator.",
     problem:
       "Multi-city retail platforms frequently suffer from overselling under concurrent checkouts and stale search results when product availability lives in separate read/write stores.",
     motivation:
       "Model an honest, production-style event pipeline inside a hackathon timeframe: keep PostgreSQL strictly transactional while projecting changes asynchronously into search.",
     architectureSummary:
-      "A React + TypeScript frontend communicates with a Fastify API backed by Aiven PostgreSQL as the transactional source of truth. Inventory mutations write to an outbox table, publish into Aiven Kafka topics, and project into Aiven OpenSearch.",
+      "A React + TypeScript frontend communicates through a Vercel same-origin API proxy with a Fastify API backed by Aiven PostgreSQL as the transactional source of truth. Inventory mutations write to an outbox table, publish into Aiven Kafka topics, and project into Aiven OpenSearch.",
     architectureFlow: [
       { label: "Storefront / Shop", detail: "React + TypeScript + Vite" },
       { label: "Fastify API", detail: "30s concurrency-safe reservations" },
@@ -208,28 +238,29 @@ export const PROJECTS: ProjectItem[] = [
     decisions: [
       "Used a transactional outbox in PostgreSQL so inventory updates and event records commit atomically without dual-write failure modes.",
       "Implemented 30-second cart reservations at the database layer to prevent concurrent shoppers from claiming the same final unit.",
-      "Separated the customer storefront from the shopkeeper operations and earnings simulator within a single unified workspace.",
+      "Configured a Vercel same-origin API proxy and separated customer storefront flows from the shopkeeper operations and earnings simulator.",
     ],
     tradeOffs: [
       "OpenSearch read projections are eventually consistent with PostgreSQL writes, trading sub-second freshness during event lag for decoupled search scaling.",
       "The shopkeeper earnings scenario simulator intentionally runs in browser memory rather than persisting speculative forecasts to PostgreSQL.",
     ],
     contribution:
-      "Built the end-to-end storefront, Fastify API, PostgreSQL schema/outbox flow, Kafka event publishing integration, and OpenSearch projection pipeline.",
+      "2-person collaborative hackathon build with @umairkai. Verified from repository commits — Mehul Negi (59 commits): monorepo setup, API contract documentation, React/TypeScript storefront and checkout UI, inventory command center UI, order history/tracking UI, ProfitOS / My Earnings shopkeeper dashboard, reservation countdown UI, Vercel same-origin API proxy, signed reservation gateway integration, and branch merges. @umairkai (22 commits): Fastify API and PostgreSQL schema, atomic checkout and transactional outbox, Kafka outbox publisher, OpenSearch projection consumer, persisted order tracking API, profitability backend foundation/tests, demo-only recent order feed, and Render deployment configuration.",
     verification: [
       "Frontend UI deployed and verified live on Vercel at shelf-sync-tau.vercel.app (HTTP 200).",
     ],
     limitations: [
-      "Built as a hackathon prototype; during audit the live catalog endpoint (/api/products) returned HTTP 502, so backend uptime/monitoring would need hardening for production use.",
+      "Built as a hackathon prototype; during final audit, GET /api/products?city=pune hung in-flight for 55+ seconds in-browser (and curl checks to /api/products and /api/health timed out after 15s), leaving the storefront catalog stuck in its loading skeleton without an error banner.",
     ],
     nextSteps: [
-      "Restore backend API health and add automated load testing specifically targeting the 30-second reservation boundary.",
+      "Restore or wake the hosted backend API service, add request timeouts with an explicit error/retry state in the UI, and run automated load tests around the 30-second reservation boundary.",
     ],
     languages: [
       { name: "TypeScript", pct: 81.8 },
       { name: "JavaScript", pct: 10.8 },
       { name: "CSS", pct: 5.4 },
       { name: "PLpgSQL", pct: 1.9 },
+      { name: "HTML", pct: 0.1 },
     ],
     stack: ["TypeScript", "React", "Fastify", "PostgreSQL", "Kafka", "OpenSearch", "Vite"],
     githubUrl: "https://github.com/MehulNegi/Shelf-Sync",
@@ -275,9 +306,9 @@ export const PROJECTS: ProjectItem[] = [
       "Structured MDX-like content stored in PostgreSQL requires deliberate schema discipline compared to loose markdown files, in exchange for queryability and dynamic filtering.",
     ],
     contribution:
-      "Collaborative project under @sonamii (including merged documentation PR #34). Core codebase is shared across organization collaborators.",
+      "Collaborative project under @sonamii led by @divyanshudhruv (299 commits). Mehul Negi contributed 21 commits including creating and redesigning the NextAI page, adding the comparison page, updating About Us and home page sections, fixing responsiveness and cross-page navigation links, and updating the README (PR #34).",
     verification: [
-      "Live preview deployed at next-bench-dev.vercel.app.",
+      "Live preview verified at next-bench-dev.vercel.app (HTTP 200; renders unauthenticated landing view cleanly).",
     ],
     limitations: [
       "Institutional dataset coverage continues to grow iteratively as profiles are curated.",
@@ -286,7 +317,7 @@ export const PROJECTS: ProjectItem[] = [
       "Expand structured comparison fields and search filtering across institutions.",
     ],
     languages: [
-      { name: "TypeScript", pct: 81.2 },
+      { name: "TypeScript", pct: 81.1 },
       { name: "JavaScript", pct: 9.5 },
       { name: "MDX", pct: 6.5 },
       { name: "CSS", pct: 2.8 },
@@ -364,13 +395,13 @@ export const PROJECTS: ProjectItem[] = [
     categoryLabel: "Hackathon · Developer CLI",
     status: "Shipped",
     year: "2026",
-    role: "Creator & Developer",
+    role: "Creator & Primary Developer",
     tagline:
       "100% local Python CLI that scans staged Git diffs for issues and runs AST mutation testing on your tests.",
     challenge:
       "Running isolated AST mutations against temporary repository snapshots and optionally asking a local Ollama model to propose distinguishing tests.",
     overview:
-      "Ghost-PR gives open-source contributors two focused local commands: `ghost scan` inspects staged Git changes for whitespace issues and suspected secrets, while `ghost haunt` runs baseline pytest checks followed by AST-based mutations in isolated temporary snapshots. If a mutant survives, an optional local Ollama loop attempts to propose and verify a test that kills it.",
+      "Ghost-PR gives open-source contributors two focused local commands: `ghost scan` inspects staged Git changes for whitespace issues and suspected secrets, while `ghost haunt` runs baseline pytest checks followed by AST-based mutations in isolated temporary snapshots. If a mutant survives, an optional local Ollama loop (using Gemma 4 structured output) attempts to propose and verify a test that kills it.",
     problem:
       "Contributors often rely on code coverage percentages that look high even when tests fail to catch subtle logic regressions, while cloud AI PR reviewers introduce privacy and API-cost friction.",
     motivation:
@@ -391,7 +422,7 @@ export const PROJECTS: ProjectItem[] = [
       "Mutation testing scales with test suite execution time; targeting staged diffs narrows scope enough to stay practical locally.",
     ],
     contribution:
-      "Built the Python CLI commands, staged diff checks, snapshot-based AST mutation runner, and optional Ollama integration.",
+      "Mehul Negi authored all 11 feature, refactor, and documentation commits (`scan` and `haunt` commands, staged diff checks, snapshot-based AST mutation runner, Gemma 4 structured test synthesis, and verified test export); @rishabh1240 created the initial repository commit.",
     verification: [
       "MIT-licensed Python 3.11+ CLI tested on macOS/Linux workflows with pytest.",
     ],
@@ -441,9 +472,9 @@ export const PROJECTS: ProjectItem[] = [
       "Built rapidly by a 5-person team for a hackathon; Render free-tier cold starts can introduce initial API wake latency.",
     ],
     contribution:
-      "Collaborative 5-person team project including Mehul Negi. Ownership is shared across team members rather than solo authorship.",
+      "Collaborative hackathon build with a 5-person team; public repository commits are split between Mehul Negi (20 commits) and @emergent-agent-e1 (12 commits). Ownership is shared across team members rather than solo authorship.",
     verification: [
-      "Live frontend deployed on Vercel at kyrenis.vercel.app.",
+      "Live frontend verified on Vercel at kyrenis.vercel.app (HTTP 200, zero failed network requests).",
     ],
     limitations: [
       "Hackathon prototype; production pharmaceutical use would require regulatory compliance auditing, hardened auth, and verified distributor data feeds.",
@@ -452,9 +483,10 @@ export const PROJECTS: ProjectItem[] = [
       "Document individual module boundaries and add automated backend integration tests.",
     ],
     languages: [
-      { name: "JavaScript", pct: 73.0 },
+      { name: "JavaScript", pct: 73.1 },
       { name: "Python", pct: 26.0 },
-      { name: "Other", pct: 1.0 },
+      { name: "CSS", pct: 0.7 },
+      { name: "HTML", pct: 0.3 },
     ],
     stack: ["React", "FastAPI", "Python", "MongoDB Atlas", "OpenFDA API"],
     githubUrl: "https://github.com/MehulNegi/Kyrenis",
