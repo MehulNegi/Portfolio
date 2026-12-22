@@ -1,54 +1,54 @@
-export type ProjectCategory = "featured" | "hackathon" | "lab";
+export type ProjectCategory = "featured" | "systems" | "ai-lab";
 
 export type ProjectStatus =
-  | "SHIPPED"
-  | "IN DEVELOPMENT"
-  | "EXPERIMENTAL"
-  | "ACTIVE";
+  | "Active"
+  | "Shipped"
+  | "In Development"
+  | "Experimental";
 
-export interface EducationEntry {
-  id: string;
-  institution: string;
-  period: string;
-  program: string;
-  status: "CURRENT" | "COMPLETED";
-}
-
-export interface ActivityDay {
-  day: number;
+export interface ArchitectureStep {
   label: string;
-  commits: number;
-  level: 0 | 1 | 2 | 3;
+  detail: string;
 }
 
 export interface ProjectItem {
-  id: string;
+  slug: string;
   name: string;
   repoSlug: string;
   category: ProjectCategory;
+  categoryLabel: string;
+  featuredRank?: number;
   status: ProjectStatus;
-  badge: string;
+  year: string;
+  role: string;
   tagline: string;
-  description: string;
-  architectureHighlights: string[];
+  challenge: string;
+  overview: string;
+  problem: string;
+  motivation: string;
+  architectureSummary: string;
+  architectureFlow: ArchitectureStep[];
+  decisions: string[];
+  tradeOffs: string[];
+  contribution: string;
+  verification: string[];
+  limitations: string[];
+  nextSteps: string[];
   languages: { name: string; pct: number }[];
-  techStack: string[];
+  stack: string[];
   githubUrl: string;
   liveUrl?: string;
-  stars: number;
-  forks: number;
-  accent: "cyan" | "violet" | "emerald" | "amber";
-  previewType:
+  screenshotPath?: string;
+  screenshotAlt?: string;
+  diagramType:
+    | "algolab"
+    | "shelf-sync"
     | "next-bench"
     | "aniview"
-    | "algolab"
     | "ghost-pr"
-    | "shelf-sync"
     | "kyrenis"
     | "llm-playground"
     | "llm-pipeline";
-  metrics: { label: string; value: string }[];
-  yearLabel: string;
 }
 
 export interface PullRequestItem {
@@ -57,227 +57,173 @@ export interface PullRequestItem {
   prNumber: number;
   title: string;
   url: string;
-  category: "Major OSS" | "AI & DevTools" | "Community";
+  category: "Major OSS" | "AI & Robotics" | "Community";
   impactTag: string;
-  accent: "cyan" | "violet" | "emerald" | "amber";
+  status: "Merged";
+  featured?: boolean;
+  problem: string;
+  outcome: string;
 }
 
-export const PROFILE = {
+export interface EducationEntry {
+  id: string;
+  institution: string;
+  degree: string;
+  period: string;
+  status: "Current" | "Completed";
+  note?: string;
+}
+
+export interface ExpertiseGroup {
+  title: string;
+  summary: string;
+  items: string[];
+  evidence: { label: string; slug: string }[];
+}
+
+export const SITE = {
   name: "Mehul Negi",
-  handle: "@MehulNegi",
-  initials: "MN",
-  role: "Software Developer & CS Student",
-  headlineLines: ["BUILDING", "INTELLIGENT", "SYSTEMS"],
-  bio: "CS Student • Software Developer • Building native macOS apps, AI systems & full-stack applications • Open Source",
-  summary:
-    "Based in Bangalore, India. I engineer full-stack web platforms, interactive algorithm sandboxes, local-first AI developer tools, and native macOS software—while actively shipping merged pull requests to open-source ecosystems.",
-  location: "Bangalore, India",
-  timezone: "Asia/Kolkata",
+  handle: "MehulNegi",
+  url: "https://mehulnegi.dev",
   email: "mehulnegi2008@gmail.com",
-  avatarUrl: "https://avatars.githubusercontent.com/u/75469921?v=4",
+  location: "Bangalore, India",
+  description:
+    "Software developer and computer science student in Bangalore building interactive execution environments, event-driven backends, local-first AI tools, and open-source software.",
   githubUrl: "https://github.com/MehulNegi",
   linkedinUrl: "https://www.linkedin.com/in/mehul-negi",
   xUrl: "https://x.com/mehulnegi27",
   stackOverflowUrl: "https://stackoverflow.com/users/32454055/mehul",
   orgs: ["sonamii", "NST-DEVFORGE", "Cotal-AI"],
-  stats: [
-    { label: "Public Repos", value: "117+", detail: "Active GitHub catalog" },
-    { label: "Merged PRs", value: "14", detail: "Across major OSS repos" },
-    { label: "Contributions", value: "202", detail: "Last 12 months" },
-    { label: "Flagship Builds", value: "08", detail: "Featured, AI & Hackathon" },
-  ],
-  achievements: [
-    { title: "Pull Shark", detail: "Multiple merged pull requests across OSS" },
-    { title: "Pair Extraordinaire", detail: "Co-authored collaborative engineering" },
-    { title: "GitHub Pro", detail: "Verified active builder profile" },
-  ],
 };
 
-export const TECH_STACK_ROW_1 = [
-  "TypeScript",
-  "Next.js 16",
-  "React 19",
-  "Node.js",
-  "Fastify",
-  "Python",
-  "FastAPI",
-  "PostgreSQL",
-  "Supabase",
-  "Drizzle ORM",
-  "Kafka",
-  "OpenSearch",
-];
-
-export const TECH_STACK_ROW_2 = [
-  "GraphQL",
-  "Tailwind CSS",
-  "Framer Motion",
-  "MongoDB Atlas",
-  "Pyodide",
-  "TeaVM",
-  "Transformers.js",
-  "Ollama",
-  "Groq SSE",
-  "Plotly.js",
-  "Java 17",
-  "Linux & macOS",
-];
-
-export const FEATURED_PROJECTS: ProjectItem[] = [
+export const EDUCATION_ENTRIES: EducationEntry[] = [
   {
-    id: "next-bench",
-    name: "Next-Bench",
-    repoSlug: "sonamii/next-bench",
-    category: "featured",
-    status: "ACTIVE",
-    badge: "FEATURED // 01",
-    tagline: "Comprehensive discovery & planning tool for students.",
-    description:
-      "A student-first academic platform for exploring universities, colleges, and tuition providers. Dynamic /edu/[slug] profiles render structured MDX-like data directly from Supabase/PostgreSQL, paired with authenticated /me student dashboards for saving admission goals and target institutions.",
-    architectureHighlights: [
-      "Built on Next.js 16, React 19, TypeScript 5.8, Once UI, Tailwind CSS 4 & Sass",
-      "Dynamic /edu/[slug] education profile engine backed by Supabase & Drizzle ORM",
-      "Authenticated /me student workspace supporting admission goals & up to 3 target universities",
-      "Persistent adaptive dark/light theme architecture with MIT open-source license",
-    ],
-    languages: [
-      { name: "TypeScript", pct: 81.2 },
-      { name: "JavaScript", pct: 9.5 },
-      { name: "MDX", pct: 6.5 },
-      { name: "CSS", pct: 2.8 },
-    ],
-    techStack: ["Next.js 16", "React 19", "TypeScript", "Supabase", "PostgreSQL", "Drizzle ORM", "Tailwind 4"],
-    githubUrl: "https://github.com/sonamii/next-bench",
-    liveUrl: "https://next-bench-dev.vercel.app/",
-    stars: 4,
-    forks: 2,
-    accent: "cyan",
-    previewType: "next-bench",
-    metrics: [
-      { label: "STACK", value: "Next 16" },
-      { label: "STARS", value: "4" },
-      { label: "FORKS", value: "2" },
-    ],
-    yearLabel: "ORG: @sonamii",
+    id: "nst",
+    institution: "Newton School of Technology",
+    degree: "B.Tech in Computer Science, AI & Machine Learning",
+    period: "2026 – 2030",
+    status: "Current",
+    note: "Undergraduate program based in Bangalore, India. Active member and contributor with @NST-DEVFORGE.",
   },
   {
-    id: "aniview",
-    name: "AniView",
-    repoSlug: "MehulNegi/AniView",
-    category: "featured",
-    status: "SHIPPED",
-    badge: "FEATURED // 02",
-    tagline: "Adaptive AniList profile viewer powered by GraphQL.",
-    description:
-      "A sleek AniList profile viewer engineered with Next.js, TypeScript, and the AniList GraphQL API. Fetches anime & manga collections with aggregate statistics, instant search and status filtering, rich entry modals, and dynamic color theming derived straight from each user's profile palette.",
-    architectureHighlights: [
-      "Direct AniList GraphQL API integration with structured user stats (titles, episodes, mean score)",
-      "Dynamic runtime theme derivation matching the viewed user's AniList profile accent color",
-      "Responsive search, media status filtering, and animated detail modal overlays",
-      "Displays synopses, genres, studios, season metadata, and personal score breakdowns",
-    ],
-    languages: [
-      { name: "TypeScript", pct: 54.2 },
-      { name: "CSS", pct: 44.8 },
-      { name: "JavaScript", pct: 1.0 },
-    ],
-    techStack: ["Next.js", "TypeScript", "GraphQL", "AniList API", "CSS"],
-    githubUrl: "https://github.com/MehulNegi/AniView",
-    liveUrl: "https://ani-view.vercel.app",
-    stars: 1,
-    forks: 0,
-    accent: "violet",
-    previewType: "aniview",
-    metrics: [
-      { label: "API", value: "GraphQL" },
-      { label: "THEMING", value: "Dynamic" },
-      { label: "STARS", value: "1" },
-    ],
-    yearLabel: "PINNED",
+    id: "spicse",
+    institution: "St. Patrick's Academy (ICSE)",
+    degree: "High School — PCM (Physics, Chemistry, Mathematics)",
+    period: "Completed",
+    status: "Completed",
   },
+];
+
+export const PROJECTS: ProjectItem[] = [
   {
-    id: "algolab",
+    slug: "algolab",
     name: "AlgoLab",
     repoSlug: "MehulNegi/AlgoLab",
     category: "featured",
-    status: "IN DEVELOPMENT",
-    badge: "FEATURED // 03",
-    tagline: "Multi-language DSA visualizer running real code in the browser.",
-    description:
-      "An interactive browser-based DSA workspace spanning 12 curriculum categories and 32 topics with real execution for Bubble, Selection, Insertion, and Merge Sort. Executes real TypeScript, Python (Pyodide Web Worker), and Java 17 (TeaVM Worker) code that emits immutable trace frames for step-by-step scrubbing.",
-    architectureHighlights: [
-      "Dual Web Worker runtimes: Pyodide for Python and TeaVM (Java 17 bytecode → JS) in-browser",
-      "Immutable execution trace frames piped into a unified timeline scrubber & playback controller",
-      "Scoped variable inspection alongside Merge Sort recursion tree & call stack visualization",
-      "12 structured curriculum categories, 32 interactive lessons, and Vitest test coverage",
+    categoryLabel: "Flagship · Execution Runtime",
+    featuredRank: 2,
+    status: "In Development",
+    year: "2026",
+    role: "Creator & Sole Developer",
+    tagline:
+      "Multi-language algorithm visualizer that executes real TypeScript, Python, and Java inside browser Web Workers.",
+    challenge:
+      "Executing three real language runtimes client-side without freezing the UI, emitting unified immutable trace frames for step-by-step scrubbing.",
+    overview:
+      "AlgoLab is an interactive data structures and algorithms workspace spanning 12 curriculum categories and 32 topics, with live multi-language execution for Bubble Sort, Selection Sort, Insertion Sort, and Merge Sort. Instead of faking animations with pre-recorded keyframes, user-readable implementations run directly in isolated browser runtimes.",
+    problem:
+      "Most algorithm visualizers either hard-code one animation sequence detached from actual source code, or require a backend sandbox to compile languages like Python and Java.",
+    motivation:
+      "Students understand recursion, swaps, and scoped variables far faster when they can scrub backwards and forwards through frames produced by real code in the language they actually study.",
+    architectureSummary:
+      "A React + Vite SPA coordinates dedicated Web Workers for Python (Pyodide) and Java 17 (TeaVM bytecode compiled to JS) alongside TypeScript execution. Every step emits an immutable trace frame consumed by a single playback controller.",
+    architectureFlow: [
+      { label: "Curriculum UI", detail: "12 categories · 32 topics · React + Radix" },
+      { label: "Runtime Workers", detail: "TypeScript · Pyodide (Py) · TeaVM (Java 17)" },
+      { label: "Trace Frames", detail: "Immutable step snapshots & variable scope" },
+      { label: "Playback Engine", detail: "Scrubbing timeline, call stack & recursion tree" },
+    ],
+    decisions: [
+      "Used Pyodide and TeaVM inside Web Workers so real Python and Java run client-side with zero server execution costs or container latency.",
+      "Standardized on immutable trace frames so TypeScript, Python, and Java all drive one identical timeline scrubber and inspector UI.",
+      "Built dedicated recursion tree and call-stack views for Merge Sort rather than forcing recursive algorithms into a flat bar chart.",
+    ],
+    tradeOffs: [
+      "First-load runtime initialization for Pyodide/TeaVM workers is heavier than pure JavaScript visualizers, mitigated by keeping execution off the main thread.",
+      "Trace-based execution prioritizes educational clarity and deterministic scrubbing over raw algorithmic benchmarking speed.",
+    ],
+    contribution:
+      "Designed and implemented the application architecture, curriculum structure, worker execution bridges, trace frame schema, and interactive playback UI.",
+    verification: [
+      "Automated test coverage via Vitest inside the repository.",
+      "Previously deployed at algolab-tan.vercel.app (returned HTTP 404 DEPLOYMENT_NOT_FOUND during V3 audit; live link removed to avoid broken URLs).",
+    ],
+    limitations: [
+      "Full multi-language execution currently covers Bubble, Selection, Insertion, and Merge Sort; broader graph and tree execution traces are still being expanded.",
+      "Public deployment needs to be restored before linking a live demo.",
+    ],
+    nextSteps: [
+      "Restore live Vercel deployment and verify worker asset bundling.",
+      "Extend live worker tracing to additional data structures and graph traversal lessons.",
     ],
     languages: [
       { name: "TypeScript", pct: 78.3 },
       { name: "CSS", pct: 10.0 },
       { name: "Java", pct: 5.5 },
       { name: "Python", pct: 4.4 },
+      { name: "JavaScript", pct: 1.7 },
     ],
-    techStack: ["React", "Vite", "TypeScript", "Pyodide", "TeaVM", "Tailwind CSS", "Radix UI", "Vitest"],
+    stack: ["TypeScript", "React", "Vite", "Pyodide", "TeaVM", "WebAssembly", "Vitest", "Radix UI"],
     githubUrl: "https://github.com/MehulNegi/AlgoLab",
-    liveUrl: "https://algolab-tan.vercel.app/",
-    stars: 0,
-    forks: 0,
-    accent: "emerald",
-    previewType: "algolab",
-    metrics: [
-      { label: "TOPICS", value: "32" },
-      { label: "RUNTIMES", value: "TS / Py / Java" },
-      { label: "WORKERS", value: "WASM" },
-    ],
-    yearLabel: "IN-BROWSER IDE",
-  },
-];
-
-export const HACKATHON_PROJECTS: ProjectItem[] = [
-  {
-    id: "ghost-pr",
-    name: "Ghost-PR",
-    repoSlug: "MehulNegi/Ghost-PR",
-    category: "hackathon",
-    status: "SHIPPED",
-    badge: "HACKATHON // CLI",
-    tagline: "Scan your changes. Haunt your tests.",
-    description:
-      "A 100% local Python CLI for open-source contributors. `ghost scan` inspects staged Git diffs for whitespace traps and leaked secrets, while `ghost haunt` runs baseline pytest checks and AST-based mutations on isolated snapshots—optionally prompting a local Ollama model to synthesize distinguishing tests.",
-    architectureHighlights: [
-      "Zero cloud dependency: staged Git diff analysis for secrets & hygiene runs locally",
-      "AST-based mutation testing against ephemeral temporary repository snapshots",
-      "Optional local Ollama LLM loop that proposes & verifies tests killing surviving mutants",
-      "Clean Python 3.11+ CLI architecture with MIT license for macOS/Linux workflows",
-    ],
-    languages: [{ name: "Python", pct: 100 }],
-    techStack: ["Python 3.11+", "Git AST", "pytest", "Ollama", "Mutation Testing"],
-    githubUrl: "https://github.com/MehulNegi/Ghost-PR",
-    stars: 0,
-    forks: 0,
-    accent: "amber",
-    previewType: "ghost-pr",
-    metrics: [
-      { label: "PRIVACY", value: "100% Local" },
-      { label: "ENGINE", value: "AST Mutants" },
-    ],
-    yearLabel: "HACKATHON",
+    diagramType: "algolab",
   },
   {
-    id: "shelf-sync",
+    slug: "shelf-sync",
     name: "Shelf-Sync",
     repoSlug: "MehulNegi/Shelf-Sync",
-    category: "hackathon",
-    status: "SHIPPED",
-    badge: "HACKATHON // FULLSTACK",
-    tagline: "Multi-city retail storefront with real-time inventory sync.",
-    description:
-      "A distributed commerce prototype uniting a multi-city customer storefront (with concurrency-safe 30-second cart reservations) and a shopkeeper dashboard. Pairs React/Vite and Fastify with PostgreSQL transactional outbox publishing to Kafka and live product search projections in OpenSearch.",
-    architectureHighlights: [
-      "PostgreSQL as transactional source of truth with 30-second race-safe cart reservations",
-      "Transactional outbox pattern streaming inventory mutations into Aiven Kafka topics",
-      "Near-real-time search projections indexed in Aiven OpenSearch via Fastify API",
-      "Dual workspace: customer storefront + shopkeeper orders & earnings simulator",
+    category: "systems",
+    categoryLabel: "Hackathon · Distributed Systems",
+    featuredRank: 1,
+    status: "Shipped",
+    year: "2026",
+    role: "Creator & Full-Stack Builder",
+    tagline:
+      "Multi-city retail storefront with concurrency-safe 30-second cart reservations and event-driven inventory sync.",
+    challenge:
+      "Preventing inventory drift between transactional writes and search projections using a PostgreSQL outbox streaming through Kafka to OpenSearch.",
+    overview:
+      "Built for a hackathon, Shelf-Sync pairs a customer storefront (with city-specific availability and race-safe 30-second cart reservations) with a shopkeeper workspace covering My Shop, My Products, Customer Orders, and an in-memory My Earnings scenario simulator.",
+    problem:
+      "Multi-city retail platforms frequently suffer from overselling under concurrent checkouts and stale search results when product availability lives in separate read/write stores.",
+    motivation:
+      "Model an honest, production-style event pipeline inside a hackathon timeframe: keep PostgreSQL strictly transactional while projecting changes asynchronously into search.",
+    architectureSummary:
+      "A React + TypeScript frontend communicates with a Fastify API backed by Aiven PostgreSQL as the transactional source of truth. Inventory mutations write to an outbox table, publish into Aiven Kafka topics, and project into Aiven OpenSearch.",
+    architectureFlow: [
+      { label: "Storefront / Shop", detail: "React + TypeScript + Vite" },
+      { label: "Fastify API", detail: "30s concurrency-safe reservations" },
+      { label: "PostgreSQL Outbox", detail: "Transactional source of truth" },
+      { label: "Kafka → OpenSearch", detail: "Async events & search projections" },
+    ],
+    decisions: [
+      "Used a transactional outbox in PostgreSQL so inventory updates and event records commit atomically without dual-write failure modes.",
+      "Implemented 30-second cart reservations at the database layer to prevent concurrent shoppers from claiming the same final unit.",
+      "Separated the customer storefront from the shopkeeper operations and earnings simulator within a single unified workspace.",
+    ],
+    tradeOffs: [
+      "OpenSearch read projections are eventually consistent with PostgreSQL writes, trading sub-second freshness during event lag for decoupled search scaling.",
+      "The shopkeeper earnings scenario simulator intentionally runs in browser memory rather than persisting speculative forecasts to PostgreSQL.",
+    ],
+    contribution:
+      "Built the end-to-end storefront, Fastify API, PostgreSQL schema/outbox flow, Kafka event publishing integration, and OpenSearch projection pipeline.",
+    verification: [
+      "Frontend UI deployed and verified live on Vercel at shelf-sync-tau.vercel.app (HTTP 200).",
+    ],
+    limitations: [
+      "Built as a hackathon prototype; during audit the live catalog endpoint (/api/products) returned HTTP 502, so backend uptime/monitoring would need hardening for production use.",
+    ],
+    nextSteps: [
+      "Restore backend API health and add automated load testing specifically targeting the 30-second reservation boundary.",
     ],
     languages: [
       { name: "TypeScript", pct: 81.8 },
@@ -285,174 +231,374 @@ export const HACKATHON_PROJECTS: ProjectItem[] = [
       { name: "CSS", pct: 5.4 },
       { name: "PLpgSQL", pct: 1.9 },
     ],
-    techStack: ["React", "TypeScript", "Fastify", "PostgreSQL", "Kafka", "OpenSearch", "Vite"],
+    stack: ["TypeScript", "React", "Fastify", "PostgreSQL", "Kafka", "OpenSearch", "Vite"],
     githubUrl: "https://github.com/MehulNegi/Shelf-Sync",
     liveUrl: "https://shelf-sync-tau.vercel.app",
-    stars: 0,
-    forks: 0,
-    accent: "cyan",
-    previewType: "shelf-sync",
-    metrics: [
-      { label: "PIPELINE", value: "Kafka Outbox" },
-      { label: "LOCK", value: "30s Safe" },
-    ],
-    yearLabel: "HACKATHON",
+    screenshotPath: "/images/projects/shelf-sync.png",
+    screenshotAlt: "ShelfSync city-based storefront landing page showing search, Pune city selector, cart, hero banner, and catalog filters",
+    diagramType: "shelf-sync",
   },
   {
-    id: "kyrenis",
+    slug: "next-bench",
+    name: "Next-Bench",
+    repoSlug: "sonamii/next-bench",
+    category: "featured",
+    categoryLabel: "Flagship · Full-Stack Platform",
+    featuredRank: 3,
+    status: "Active",
+    year: "2026",
+    role: "Collaborator & Contributor (@sonamii)",
+    tagline:
+      "Student discovery and academic planning platform for researching universities, colleges, and tuition providers.",
+    challenge:
+      "Rendering structured MDX-like institutional profiles from PostgreSQL via Drizzle ORM alongside authenticated student goal tracking.",
+    overview:
+      "Hosted under the @sonamii organization, Next-Bench helps students explore institutions through dynamic /edu/[slug] profile pages backed by Supabase and PostgreSQL. Authenticated /me dashboards let students save admission goals and track up to three target universities with persistent themes.",
+    problem:
+      "Students comparing colleges and tuition providers often juggle scattered spreadsheets, outdated brochures, and inconsistent comparison criteria.",
+    motivation:
+      "Create one structured, fast, open-source planning hub where institutional profiles remain cleanly typed and easy to maintain.",
+    architectureSummary:
+      "Built on Next.js 16 and React 19 with strict TypeScript 5.8, querying Supabase/PostgreSQL via Drizzle ORM to render dynamic /edu/[slug] profiles and authenticated /me workspaces.",
+    architectureFlow: [
+      { label: "Next.js 16 App", detail: "React 19 · TypeScript 5.8 · Once UI" },
+      { label: "Dynamic Routing", detail: "/edu/[slug] MDX-like profiles" },
+      { label: "Drizzle ORM", detail: "Type-safe queries & schema" },
+      { label: "Supabase / PG", detail: "Auth & /me student goals" },
+    ],
+    decisions: [
+      "Used Drizzle ORM over raw SQL strings or heavy abstraction layers to keep queries explicit, lightweight, and type-safe.",
+      "Scoped authenticated student tracking to three target universities to encourage deliberate prioritization over endless bookmark lists.",
+      "Published under an MIT license under @sonamii so student contributors can add profiles and docs openly.",
+    ],
+    tradeOffs: [
+      "Structured MDX-like content stored in PostgreSQL requires deliberate schema discipline compared to loose markdown files, in exchange for queryability and dynamic filtering.",
+    ],
+    contribution:
+      "Collaborative project under @sonamii (including merged documentation PR #34). Core codebase is shared across organization collaborators.",
+    verification: [
+      "Live preview deployed at next-bench-dev.vercel.app.",
+    ],
+    limitations: [
+      "Institutional dataset coverage continues to grow iteratively as profiles are curated.",
+    ],
+    nextSteps: [
+      "Expand structured comparison fields and search filtering across institutions.",
+    ],
+    languages: [
+      { name: "TypeScript", pct: 81.2 },
+      { name: "JavaScript", pct: 9.5 },
+      { name: "MDX", pct: 6.5 },
+      { name: "CSS", pct: 2.8 },
+    ],
+    stack: ["Next.js 16", "React 19", "TypeScript", "Supabase", "PostgreSQL", "Drizzle ORM"],
+    githubUrl: "https://github.com/sonamii/next-bench",
+    liveUrl: "https://next-bench-dev.vercel.app/",
+    screenshotPath: "/images/projects/next-bench.png",
+    screenshotAlt: "Next Bench by Sonamii landing page showing university roadmap headline, navigation bar, CTAs, and feature list",
+    diagramType: "next-bench",
+  },
+  {
+    slug: "aniview",
+    name: "AniView",
+    repoSlug: "MehulNegi/AniView",
+    category: "featured",
+    categoryLabel: "Flagship · GraphQL UI",
+    featuredRank: 4,
+    status: "Shipped",
+    year: "2026",
+    role: "Creator & Sole Developer",
+    tagline:
+      "AniList profile viewer powered by GraphQL with runtime color theming derived from each user's profile.",
+    challenge:
+      "Reshaping nested GraphQL responses into fast filterable collections while dynamically generating coherent UI themes per profile.",
+    overview:
+      "AniView fetches any public AniList user's anime and manga collections along with aggregate statistics (titles, episodes, mean score). Users can search and filter by watch status, open detailed entry modals (synopses, genres, studios, season metadata), and see the interface adapt dynamically to the profile's own accent color.",
+    problem:
+      "Default anime list tables can feel dense and visually dated when browsing someone's library or comparing stats across titles.",
+    motivation:
+      "Learn GraphQL query design hands-on while crafting a focused reader experience that respects each user's visual identity.",
+    architectureSummary:
+      "A Next.js and TypeScript app queries the public AniList GraphQL API, normalizes collection groups and stats, and applies dynamic CSS accent variables derived from the fetched user profile.",
+    architectureFlow: [
+      { label: "Username Lookup", detail: "Next.js + TypeScript client" },
+      { label: "AniList GraphQL", detail: "Nested media lists & stats" },
+      { label: "Theme Engine", detail: "Accent color extracted at runtime" },
+      { label: "Filter & Modal", detail: "Search, status tabs & metadata view" },
+    ],
+    decisions: [
+      "Queried AniList's GraphQL endpoint directly to request only the fields needed for collection cards and detail modals.",
+      "Used runtime CSS variable overrides to adapt the page theme dynamically without triggering heavy style recalculations.",
+    ],
+    tradeOffs: [
+      "Depends directly on the public AniList GraphQL API rate limits and availability, with no custom caching proxy layer.",
+    ],
+    contribution:
+      "Designed and built the entire frontend, GraphQL query layer, dynamic theming behavior, filtering UX, and detail modal.",
+    verification: [
+      "Live deployment verified on Vercel at ani-view.vercel.app.",
+    ],
+    limitations: [
+      "Read-only viewer for public profiles; authenticated list editing is intentionally out of scope.",
+    ],
+    nextSteps: [
+      "Add contrast verification guards for extreme user-selected AniList profile accent colors.",
+    ],
+    languages: [
+      { name: "TypeScript", pct: 54.2 },
+      { name: "CSS", pct: 44.8 },
+      { name: "JavaScript", pct: 1.0 },
+    ],
+    stack: ["Next.js", "TypeScript", "GraphQL", "CSS"],
+    githubUrl: "https://github.com/MehulNegi/AniView",
+    liveUrl: "https://ani-view.vercel.app",
+    screenshotPath: "/images/projects/aniview.png",
+    screenshotAlt: "AniView AniList profile viewer interface showing dark search view with Anime and Mangas toggle and username lookup input",
+    diagramType: "aniview",
+  },
+  {
+    slug: "ghost-pr",
+    name: "Ghost-PR",
+    repoSlug: "MehulNegi/Ghost-PR",
+    category: "systems",
+    categoryLabel: "Hackathon · Developer CLI",
+    status: "Shipped",
+    year: "2026",
+    role: "Creator & Developer",
+    tagline:
+      "100% local Python CLI that scans staged Git diffs for issues and runs AST mutation testing on your tests.",
+    challenge:
+      "Running isolated AST mutations against temporary repository snapshots and optionally asking a local Ollama model to propose distinguishing tests.",
+    overview:
+      "Ghost-PR gives open-source contributors two focused local commands: `ghost scan` inspects staged Git changes for whitespace issues and suspected secrets, while `ghost haunt` runs baseline pytest checks followed by AST-based mutations in isolated temporary snapshots. If a mutant survives, an optional local Ollama loop attempts to propose and verify a test that kills it.",
+    problem:
+      "Contributors often rely on code coverage percentages that look high even when tests fail to catch subtle logic regressions, while cloud AI PR reviewers introduce privacy and API-cost friction.",
+    motivation:
+      "Make pre-PR sanity checks and mutation testing approachable from the terminal without ever sending local diffs off the machine.",
+    architectureSummary:
+      "A Python 3.11+ CLI wrapping Git diff inspection, pytest subprocess runs, AST mutation synthesis in temporary directories, and optional local Ollama inference.",
+    architectureFlow: [
+      { label: "Staged Git Diff", detail: "Whitespace & secret scan (local)" },
+      { label: "Baseline pytest", detail: "Verifies green starting state" },
+      { label: "AST Mutations", detail: "Isolated temporary snapshots" },
+      { label: "Ollama Loop", detail: "Optional test proposal & verification" },
+    ],
+    decisions: [
+      "Executed all mutations inside ephemeral snapshot directories so the user's real working tree is never modified.",
+      "Kept Ollama strictly optional so teams without local GPU models still get full scan and mutation reporting.",
+    ],
+    tradeOffs: [
+      "Mutation testing scales with test suite execution time; targeting staged diffs narrows scope enough to stay practical locally.",
+    ],
+    contribution:
+      "Built the Python CLI commands, staged diff checks, snapshot-based AST mutation runner, and optional Ollama integration.",
+    verification: [
+      "MIT-licensed Python 3.11+ CLI tested on macOS/Linux workflows with pytest.",
+    ],
+    limitations: [
+      "Test synthesis quality depends on the locally installed Ollama model capability and repository fixture complexity.",
+    ],
+    nextSteps: [
+      "Add structured JSON/Markdown report output suitable for CI summaries.",
+    ],
+    languages: [{ name: "Python", pct: 100 }],
+    stack: ["Python", "Git", "pytest", "Ollama", "AST Mutation Testing"],
+    githubUrl: "https://github.com/MehulNegi/Ghost-PR",
+    diagramType: "ghost-pr",
+  },
+  {
+    slug: "kyrenis",
     name: "Kyrenis",
     repoSlug: "MehulNegi/Kyrenis",
-    category: "hackathon",
-    status: "SHIPPED",
-    badge: "HACKATHON // AI OS",
-    tagline: "AI-powered Pharmacy Operating System & anti-counterfeit portal.",
-    description:
-      "Built by a 5-member team to improve medicine safety and combat counterfeit pharmaceuticals. Combines role-based authentication, pharmacy analytics, batch-wise inventory and expiry tracking, OpenFDA drug lookup, and a consumer verification portal for flagging suspicious batches.",
-    architectureHighlights: [
-      "Role-based access across pharmacy operators, distributors, and consumers",
-      "Batch-level inventory & expiry alerting powered by FastAPI & Motor/MongoDB Atlas",
-      "Live OpenFDA integration for structured drug lookup and safety checks",
-      "Consumer authenticity portal for verifying batch IDs and reporting counterfeits",
+    category: "systems",
+    categoryLabel: "Hackathon · Team Build",
+    status: "Shipped",
+    year: "2026",
+    role: "Team Member (5-person hackathon team)",
+    tagline:
+      "AI-powered pharmacy operating system with batch expiry tracking, OpenFDA lookup, and counterfeit reporting.",
+    challenge:
+      "Uniting role-based pharmacy operations, MongoDB batch tracking, OpenFDA verification, and a consumer authenticity portal under hackathon deadlines.",
+    overview:
+      "Built collaboratively by a 5-member team, Kyrenis addresses medicine safety and pharmacy workflow bottlenecks. It combines role-based authentication, a pharmacy analytics dashboard, batch-wise inventory and expiry tracking, distributor management, OpenFDA drug lookup, and a consumer portal for verifying batch IDs and reporting suspicious medicines.",
+    problem:
+      "Pharmacies struggle with fragmented expiry monitoring and lack simple consumer-facing flows to verify medicine batch authenticity.",
+    motivation:
+      "Deliver a cohesive end-to-end prototype connecting pharmacy staff, distributors, and patients in a single operational interface.",
+    architectureSummary:
+      "A React + CRACO frontend deployed on Vercel connects to a FastAPI Python backend using Motor/MongoDB Atlas (hosted on Render) and queries the public OpenFDA API.",
+    architectureFlow: [
+      { label: "React Frontend", detail: "RBAC dashboards & consumer portal" },
+      { label: "FastAPI Backend", detail: "Async REST API on Render" },
+      { label: "MongoDB Atlas", detail: "Batches, expiry & reports (Motor)" },
+      { label: "OpenFDA API", detail: "Structured drug lookup" },
+    ],
+    decisions: [
+      "Used FastAPI + Motor for async MongoDB I/O alongside clean Python validation models.",
+      "Separated pharmacy operator workflows from the public consumer batch-verification portal via role-based access.",
+    ],
+    tradeOffs: [
+      "Built rapidly by a 5-person team for a hackathon; Render free-tier cold starts can introduce initial API wake latency.",
+    ],
+    contribution:
+      "Collaborative 5-person team project including Mehul Negi. Ownership is shared across team members rather than solo authorship.",
+    verification: [
+      "Live frontend deployed on Vercel at kyrenis.vercel.app.",
+    ],
+    limitations: [
+      "Hackathon prototype; production pharmaceutical use would require regulatory compliance auditing, hardened auth, and verified distributor data feeds.",
+    ],
+    nextSteps: [
+      "Document individual module boundaries and add automated backend integration tests.",
     ],
     languages: [
       { name: "JavaScript", pct: 73.0 },
       { name: "Python", pct: 26.0 },
       { name: "Other", pct: 1.0 },
     ],
-    techStack: ["React", "FastAPI", "Python", "MongoDB Atlas", "OpenFDA API", "CRACO"],
+    stack: ["React", "FastAPI", "Python", "MongoDB Atlas", "OpenFDA API"],
     githubUrl: "https://github.com/MehulNegi/Kyrenis",
     liveUrl: "https://kyrenis.vercel.app",
-    stars: 0,
-    forks: 0,
-    accent: "violet",
-    previewType: "kyrenis",
-    metrics: [
-      { label: "TEAM", value: "5 Builders" },
-      { label: "API", value: "OpenFDA" },
-    ],
-    yearLabel: "HACKATHON",
+    screenshotPath: "/images/projects/kyrenis.png",
+    screenshotAlt: "Kyrenis medicine batch verification landing page showing regulatory intelligence headline and sample batch risk card",
+    diagramType: "kyrenis",
   },
-];
-
-export const LAB_PROJECTS: ProjectItem[] = [
   {
-    id: "llm-playground",
+    slug: "llm-playground",
     name: "LLM Playground",
     repoSlug: "MehulNegi/llm-playground",
-    category: "lab",
-    status: "EXPERIMENTAL",
-    badge: "AI LAB // INFERENCE",
-    tagline: "Zero-dependency Groq inference workbench with live telemetry.",
-    description:
-      "A lightweight browser-based LLM playground built purely with HTML5, CSS3, and Vanilla JS. Streams responses over Server-Sent Events (SSE) via Groq, tracks TTFT and tokens/sec in real time, exports cURL/Python snippets, and analyzes prompts for zero/one/few-shot, CoT, and role-prompting patterns.",
-    architectureHighlights: [
-      "Zero frameworks or backend: direct browser Fetch + SSE streaming against Groq API",
-      "Dynamic model discovery with multi-turn retention, temperature, stop sequences & reasoning controls",
-      "Live inference telemetry: TTFT, total latency, tokens/sec, input/reasoning/output token splits",
-      "Built-in rule-based prompt engineering analyzer & one-click cURL / Python code generation",
+    category: "ai-lab",
+    categoryLabel: "AI Lab · Zero-Dependency Tool",
+    status: "Experimental",
+    year: "2026",
+    role: "Creator & Sole Developer",
+    tagline:
+      "Zero-dependency browser workbench for Groq SSE streaming, prompt engineering analysis, and live token telemetry.",
+    challenge:
+      "Implementing real-time Server-Sent Events streaming, token-rate telemetry, and code snippet generation in pure HTML, CSS, and Vanilla JS.",
+    overview:
+      "A lightweight, single-purpose LLM playground built with zero frameworks, backend, or build tools. Connects directly to the Groq API over SSE streaming, supports dynamic model discovery and multi-turn history, analyzes prompts for techniques like few-shot or chain-of-thought, exports cURL/Python snippets, and displays TTFT, total latency, and tokens/sec.",
+    problem:
+      "Heavy playground web apps hide raw HTTP payloads, streaming mechanics, and timing metrics behind opaque UI abstractions.",
+    motivation:
+      "Understand LLM API streaming and prompt inspection from first principles using nothing beyond native browser APIs.",
+    architectureSummary:
+      "Vanilla HTML5, CSS3, and JavaScript using Fetch + SSE streaming, Session Storage for ephemeral state, and a deterministic rule-based prompt technique analyzer.",
+    architectureFlow: [
+      { label: "Prompt & Params", detail: "Temperature, tokens, stop sequences" },
+      { label: "Fetch SSE Stream", detail: "Direct browser call to Groq API" },
+      { label: "Telemetry Meter", detail: "TTFT, latency & tok/s breakdown" },
+      { label: "Code Export", detail: "cURL & Python request payloads" },
     ],
-    languages: [{ name: "HTML / JS", pct: 100 }],
-    techStack: ["Vanilla JS", "Groq API", "SSE Streaming", "Prompt Analysis", "Session Storage"],
+    decisions: [
+      "Avoided frameworks and bundlers so the entire app can be inspected and opened directly in a browser.",
+      "Kept prompt analysis rule-based so feedback is instant, transparent, and incurs zero extra LLM calls.",
+    ],
+    tradeOffs: [
+      "Users supply their own Groq API key client-side via Session Storage since there is intentionally no backend proxy.",
+    ],
+    contribution:
+      "Sole creator of the streaming client, prompt analyzer, telemetry display, and code snippet generator.",
+    verification: [
+      "Zero build step required — runs directly from static HTML/CSS/JS source.",
+    ],
+    limitations: [
+      "Browser-side API keys restrict this tool to personal experimentation rather than shared multi-user deployments.",
+    ],
+    nextSteps: [
+      "Add side-by-side response comparison across two selected models.",
+    ],
+    languages: [{ name: "HTML", pct: 100 }],
+    stack: ["HTML5", "CSS3", "JavaScript", "Groq API", "SSE"],
     githubUrl: "https://github.com/MehulNegi/llm-playground",
-    stars: 0,
-    forks: 0,
-    accent: "cyan",
-    previewType: "llm-playground",
-    metrics: [
-      { label: "DEPS", value: "Zero" },
-      { label: "STREAM", value: "Groq SSE" },
-    ],
-    yearLabel: "AI TOOLING",
+    diagramType: "llm-playground",
   },
   {
-    id: "llm-pipeline-explorer",
+    slug: "llm-pipeline-explorer",
     name: "LLM Pipeline Explorer",
     repoSlug: "MehulNegi/llm-pipeline-explorer",
-    category: "lab",
-    status: "EXPERIMENTAL",
-    badge: "AI LAB // VECTORS",
-    tagline: "Interactive tokenization, embeddings & 3D vector visualizer.",
-    description:
-      "A single-file client-side educational lab unpacking LLM internals without servers or API keys. Compare custom frequency tokenization with `[UNK]` fallback, inspect 64D character trigram hashes versus 384D `all-MiniLM-L6-v2` semantic embeddings in-browser, and explore cosine similarity in 3D via Plotly.js.",
-    architectureHighlights: [
-      "Single-file index.html app running Transformers.js (`all-MiniLM-L6-v2`) locally in-browser",
-      "Side-by-side comparison: 64D spelling-based trigram hashes vs. 384D semantic embeddings",
-      "Interactive 3D scatter projection powered by Plotly.js random projection math",
-      "Real-time cosine similarity matrices and nearest-neighbor exploration with zero API keys",
+    category: "ai-lab",
+    categoryLabel: "AI Lab · Interactive Visualizer",
+    status: "Experimental",
+    year: "2026",
+    role: "Creator & Sole Developer",
+    tagline:
+      "Single-file client-side lab for exploring tokenization, trigram vs. semantic embeddings, and 3D vector similarity.",
+    challenge:
+      "Running `all-MiniLM-L6-v2` embeddings in-browser via Transformers.js and projecting 384D vectors into interactive 3D space with zero servers.",
+    overview:
+      "LLM Pipeline Explorer packs an interactive educational pipeline into a single `index.html` file with no backend or API keys. Explore a custom frequency-based tokenizer with `[UNK]` fallback, compare 64D character trigram hashes (spelling) against 384D `all-MiniLM-L6-v2` embeddings (meaning), inspect cosine similarity, and orbit vectors in 3D via Plotly.js.",
+    problem:
+      "Beginners often treat tokenization, embeddings, and vector search as magical black boxes because running real models usually requires Python setups or paid APIs.",
+    motivation:
+      "Make the intuition gap between lexical similarity and semantic similarity tangible right inside a single shareable HTML file.",
+    architectureSummary:
+      "A single-file HTML5 + Vanilla JS app combining a custom tokenizer, Transformers.js (`all-MiniLM-L6-v2`) running locally in-browser, random projection down to 3D, and Plotly.js interactive charts.",
+    architectureFlow: [
+      { label: "Tokenizer", detail: "Frequency vocab + [UNK] fallback" },
+      { label: "64D vs 384D", detail: "Trigram hashes vs. MiniLM-L6-v2" },
+      { label: "Random Projection", detail: "384D vectors mapped to 3D" },
+      { label: "Plotly.js Space", detail: "Cosine similarity & neighbors" },
     ],
-    languages: [{ name: "HTML / JS", pct: 100 }],
-    techStack: ["Transformers.js", "all-MiniLM-L6-v2", "Plotly.js", "Cosine Similarity", "3D Vectors"],
+    decisions: [
+      "Used random projection in JS instead of heavy UMAP/t-SNE libraries so 3D plotting stays fast and self-contained.",
+      "Paired lexical (64D trigram) and semantic (384D MiniLM) views side by side to make the conceptual contrast unmistakable.",
+    ],
+    tradeOffs: [
+      "Random projection trades some local cluster fidelity compared to UMAP in exchange for zero heavy dependencies and instant recalculation.",
+    ],
+    contribution:
+      "Sole creator of the tokenizer, embedding comparison pipeline, projection math, and 3D visualization interface.",
+    verification: [
+      "Runs entirely client-side as a single `index.html` file with zero API keys.",
+    ],
+    limitations: [
+      "Initial browser download of the Transformers.js model weights depends on network speed before caching locally.",
+    ],
+    nextSteps: [
+      "Add preset sentence packs demonstrating polysemy and cross-topic semantic clustering.",
+    ],
+    languages: [{ name: "HTML", pct: 100 }],
+    stack: ["JavaScript", "Transformers.js", "Plotly.js", "HTML5"],
     githubUrl: "https://github.com/MehulNegi/llm-pipeline-explorer",
-    stars: 0,
-    forks: 0,
-    accent: "violet",
-    previewType: "llm-pipeline",
-    metrics: [
-      { label: "MODEL", value: "MiniLM-L6" },
-      { label: "DIMS", value: "384D → 3D" },
-    ],
-    yearLabel: "INTERACTIVE",
+    diagramType: "llm-pipeline",
   },
 ];
 
-export const ALL_PROJECTS: ProjectItem[] = [
-  ...FEATURED_PROJECTS,
-  ...HACKATHON_PROJECTS,
-  ...LAB_PROJECTS,
-];
-
-export const EDUCATION_ENTRIES: EducationEntry[] = [
-  {
-    id: "nst",
-    institution: "Newton School of Technology",
-    period: "2026 – 2030",
-    program: "B.Tech / Undergraduate (Currently Studying)",
-    status: "CURRENT",
-  },
-  {
-    id: "spicse",
-    institution: "St. Patrick's Academy (ICSE)",
-    period: "High School",
-    program: "PCM (Physics, Chemistry, Mathematics)",
-    status: "COMPLETED",
-  },
-];
-
-// TODO: replace mock commit counts with live GitHub GraphQL/REST API data when ready
-const RAW_30D_COMMITS: number[] = [
-  1, 0, 3, 2, 0, 4, 6,
-  2, 1, 0, 3, 5, 2, 0,
-  1, 4, 7, 3, 2, 0, 1,
-  5, 3, 0, 2, 4, 6, 3,
-  1, 4,
-];
-
-const toActivityLevel = (commits: number): 0 | 1 | 2 | 3 => {
-  if (commits <= 0) return 0;
-  if (commits <= 2) return 1;
-  if (commits <= 4) return 2;
-  return 3;
-};
-
-export const GITHUB_ACTIVITY_30D: ActivityDay[] = RAW_30D_COMMITS.map(
-  (commits, idx) => ({
-    day: idx + 1,
-    label: `D-${String(30 - idx).padStart(2, "0")}`,
-    commits,
-    level: toActivityLevel(commits),
-  })
-);
+export const FLAGSHIP_PROJECTS = PROJECTS.filter(
+  (p) => typeof p.featuredRank === "number"
+).sort((a, b) => (a.featuredRank ?? 99) - (b.featuredRank ?? 99));
 
 export const OPEN_SOURCE_PRS: PullRequestItem[] = [
   {
-    id: "fcc-70318",
-    repo: "freeCodeCamp/freeCodeCamp",
-    prNumber: 70318,
-    title: "fix(curriculum): format business card lab",
-    url: "https://github.com/freeCodeCamp/freeCodeCamp/pull/70318",
-    category: "Major OSS",
-    impactTag: "Curriculum",
-    accent: "emerald",
+    id: "cotal-2490",
+    repo: "Cotal-AI/Cotal",
+    prNumber: 2490,
+    title: "fix(cli): name a remedy the seed-store refusal actually accepts",
+    url: "https://github.com/Cotal-AI/Cotal/pull/2490",
+    category: "AI & Robotics",
+    impactTag: "CLI Fix",
+    status: "Merged",
+    featured: true,
+    problem:
+      "The seed-store refusal message suggested a remedy flag/action that the CLI itself rejected.",
+    outcome:
+      "Updated the error message so the suggested remedy matches what the refusal handler actually accepts.",
+  },
+  {
+    id: "hflow-492",
+    repo: "Hebbian-Robotics/hflow",
+    prNumber: 492,
+    title: "fix: validate camera FPS thresholds",
+    url: "https://github.com/Hebbian-Robotics/hflow/pull/492",
+    category: "AI & Robotics",
+    impactTag: "Robotics",
+    status: "Merged",
+    featured: true,
+    problem:
+      "Invalid camera FPS threshold values were not properly validated before use.",
+    outcome:
+      "Added explicit threshold validation to prevent malformed camera frame-rate configurations.",
   },
   {
     id: "stdlib-14926",
@@ -462,17 +608,27 @@ export const OPEN_SOURCE_PRS: PullRequestItem[] = [
     url: "https://github.com/stdlib-js/stdlib/pull/14926",
     category: "Major OSS",
     impactTag: "Linting",
-    accent: "cyan",
+    status: "Merged",
+    featured: true,
+    problem:
+      "Repository files failed EditorConfig formatting checks in stdlib's strict lint suite.",
+    outcome:
+      "Resolved EditorConfig lint errors to restore repository formatting conformance.",
   },
   {
-    id: "cotal-2490",
-    repo: "Cotal-AI/Cotal",
-    prNumber: 2490,
-    title: "fix(cli): name a remedy the seed-store refusal actually accepts",
-    url: "https://github.com/Cotal-AI/Cotal/pull/2490",
-    category: "AI & DevTools",
-    impactTag: "CLI Fix",
-    accent: "violet",
+    id: "fcc-70318",
+    repo: "freeCodeCamp/freeCodeCamp",
+    prNumber: 70318,
+    title: "fix(curriculum): format business card lab",
+    url: "https://github.com/freeCodeCamp/freeCodeCamp/pull/70318",
+    category: "Major OSS",
+    impactTag: "Curriculum",
+    status: "Merged",
+    featured: true,
+    problem:
+      "Formatting inconsistency inside the curriculum business card lab instructions.",
+    outcome:
+      "Standardized formatting in the lab to match freeCodeCamp curriculum conventions.",
   },
   {
     id: "cotal-2383",
@@ -480,19 +636,13 @@ export const OPEN_SOURCE_PRS: PullRequestItem[] = [
     prNumber: 2383,
     title: "docs(cli): say what running from a dev clone needs",
     url: "https://github.com/Cotal-AI/Cotal/pull/2383",
-    category: "AI & DevTools",
+    category: "AI & Robotics",
     impactTag: "Docs",
-    accent: "violet",
-  },
-  {
-    id: "hflow-492",
-    repo: "Hebbian-Robotics/hflow",
-    prNumber: 492,
-    title: "fix: validate camera FPS thresholds",
-    url: "https://github.com/Hebbian-Robotics/hflow/pull/492",
-    category: "AI & DevTools",
-    impactTag: "Robotics",
-    accent: "amber",
+    status: "Merged",
+    problem:
+      "CLI documentation omitted requirements needed when running directly from a development clone.",
+    outcome:
+      "Clarified local dev-clone setup requirements for contributors.",
   },
   {
     id: "avoid-ai-192",
@@ -500,9 +650,13 @@ export const OPEN_SOURCE_PRS: PullRequestItem[] = [
     prNumber: 192,
     title: "ci: run detector tests for CLI changes",
     url: "https://github.com/conorbronsdon/avoid-ai-writing/pull/192",
-    category: "AI & DevTools",
+    category: "AI & Robotics",
     impactTag: "CI / Tests",
-    accent: "cyan",
+    status: "Merged",
+    problem:
+      "CLI-only pull requests did not trigger the detector test suite in CI.",
+    outcome:
+      "Expanded CI path triggers so CLI changes run detector regression checks.",
   },
   {
     id: "archive-216",
@@ -511,8 +665,12 @@ export const OPEN_SOURCE_PRS: PullRequestItem[] = [
     title: "fix: limit search query length",
     url: "https://github.com/amponce/archive-movie-browser/pull/216",
     category: "Major OSS",
-    impactTag: "Security / UX",
-    accent: "emerald",
+    impactTag: "Input Safety",
+    status: "Merged",
+    problem:
+      "Unbounded search query inputs could be submitted to the archive browser.",
+    outcome:
+      "Added a search query length limit to guard input handling.",
   },
   {
     id: "archive-141",
@@ -522,7 +680,11 @@ export const OPEN_SOURCE_PRS: PullRequestItem[] = [
     url: "https://github.com/amponce/archive-movie-browser/pull/141",
     category: "Major OSS",
     impactTag: "Docs",
-    accent: "emerald",
+    status: "Merged",
+    problem:
+      "Repository lacked a centralized changelog documenting releases and changes.",
+    outcome:
+      "Added a structured changelog file to track updates.",
   },
   {
     id: "devforge-151",
@@ -532,7 +694,11 @@ export const OPEN_SOURCE_PRS: PullRequestItem[] = [
     url: "https://github.com/NST-DEVFORGE/DevForge/pull/151",
     category: "Community",
     impactTag: "SEO / Web",
-    accent: "cyan",
+    status: "Merged",
+    problem:
+      "Several live routes were absent from the generated club portal sitemap.",
+    outcome:
+      "Added missing routes so search engines index the full DevForge site.",
   },
   {
     id: "devboard-495",
@@ -542,7 +708,11 @@ export const OPEN_SOURCE_PRS: PullRequestItem[] = [
     url: "https://github.com/anoopcodehack/DevBoard/pull/495",
     category: "Community",
     impactTag: "Feature",
-    accent: "violet",
+    status: "Merged",
+    problem:
+      "Task estimates did not translate into visible Pomodoro session counts.",
+    outcome:
+      "Displayed estimated Pomodoro session counts directly in the task UI.",
   },
   {
     id: "nextbench-34",
@@ -552,7 +722,11 @@ export const OPEN_SOURCE_PRS: PullRequestItem[] = [
     url: "https://github.com/sonamii/next-bench/pull/34",
     category: "Community",
     impactTag: "Docs",
-    accent: "cyan",
+    status: "Merged",
+    problem:
+      "Repository README needed clearer project documentation.",
+    outcome:
+      "Updated the Next-Bench README for contributors and visitors.",
   },
   {
     id: "workbook-31",
@@ -562,7 +736,9 @@ export const OPEN_SOURCE_PRS: PullRequestItem[] = [
     url: "https://github.com/NST-DEVFORGE/workbook/pull/31",
     category: "Community",
     impactTag: "Community",
-    accent: "amber",
+    status: "Merged",
+    problem: "Onboarding contribution to the NST DevForge member workbook.",
+    outcome: "Added entry to the club workbook.",
   },
   {
     id: "firstcontrib-125305",
@@ -572,7 +748,9 @@ export const OPEN_SOURCE_PRS: PullRequestItem[] = [
     url: "https://github.com/firstcontributions/first-contributions/pull/125305",
     category: "Community",
     impactTag: "Milestone",
-    accent: "emerald",
+    status: "Merged",
+    problem: "First open-source workflow practice PR.",
+    outcome: "Added contributor entry via fork → branch → PR workflow.",
   },
   {
     id: "devwall-4",
@@ -581,38 +759,102 @@ export const OPEN_SOURCE_PRS: PullRequestItem[] = [
     title: "Added my profile",
     url: "https://github.com/ssagar1999/our-dev-wall/pull/4",
     category: "Community",
-    impactTag: "Profile",
-    accent: "amber",
+    impactTag: "Community",
+    status: "Merged",
+    problem: "Community developer wall profile submission.",
+    outcome: "Added profile card to the shared directory.",
   },
 ];
 
-export const FOCUS_PILLARS = [
+export const FEATURED_PRS = OPEN_SOURCE_PRS.filter((pr) => pr.featured);
+
+export const EXPERTISE_GROUPS: ExpertiseGroup[] = [
   {
-    index: "01",
-    title: "Full-Stack Architecture",
-    description:
-      "Designing resilient Next.js, React 19, Fastify, and PostgreSQL/Supabase systems with transactional integrity and clean UX.",
-    accent: "cyan" as const,
+    title: "Languages",
+    summary: "Typed application code, Python tooling, and JVM/browser execution.",
+    items: ["TypeScript", "Python", "JavaScript", "Java 17", "SQL", "HTML & CSS"],
+    evidence: [
+      { label: "AlgoLab", slug: "algolab" },
+      { label: "Ghost-PR", slug: "ghost-pr" },
+    ],
   },
   {
-    index: "02",
-    title: "AI Systems & Local Tooling",
-    description:
-      "Building Groq SSE playgrounds, client-side Transformers.js vector visualizers, and local Ollama-assisted CLI workflows.",
-    accent: "violet" as const,
+    title: "Web Engineering",
+    summary: "Accessible, server-rendered and interactive React applications.",
+    items: ["Next.js", "React", "Vite", "Modular CSS", "GraphQL", "Radix UI"],
+    evidence: [
+      { label: "Next-Bench", slug: "next-bench" },
+      { label: "AniView", slug: "aniview" },
+    ],
   },
   {
-    index: "03",
-    title: "Interactive Engineering & CS",
-    description:
-      "Compiling real Python and Java runtimes to Web Workers for step-by-step algorithm tracing and visual comprehension.",
-    accent: "emerald" as const,
+    title: "Backend & Systems",
+    summary: "Transactional APIs, event pipelines, and multi-store projections.",
+    items: [
+      "Node.js",
+      "Fastify",
+      "FastAPI",
+      "PostgreSQL",
+      "Supabase",
+      "Drizzle ORM",
+      "Kafka",
+      "OpenSearch",
+      "MongoDB Atlas",
+    ],
+    evidence: [
+      { label: "Shelf-Sync", slug: "shelf-sync" },
+      { label: "Kyrenis", slug: "kyrenis" },
+    ],
   },
   {
-    index: "04",
-    title: "Open Source & macOS Craft",
-    description:
-      "Shipping PRs across freeCodeCamp, stdlib, Cotal-AI, and robotics repos while crafting fast native macOS applications.",
-    accent: "amber" as const,
+    title: "AI & Execution Runtimes",
+    summary: "In-browser language sandboxes, local models, and vector exploration.",
+    items: [
+      "Pyodide",
+      "TeaVM",
+      "WebAssembly",
+      "Ollama",
+      "Transformers.js",
+      "Groq SSE",
+    ],
+    evidence: [
+      { label: "AlgoLab", slug: "algolab" },
+      { label: "LLM Pipeline Explorer", slug: "llm-pipeline-explorer" },
+    ],
   },
+  {
+    title: "Developer Tooling",
+    summary: "Testing, CLI automation, version control, and cross-platform workflows.",
+    items: ["Git & GitHub", "Vitest", "pytest", "AST Mutation Testing", "Linux & macOS"],
+    evidence: [
+      { label: "Ghost-PR", slug: "ghost-pr" },
+      { label: "LLM Playground", slug: "llm-playground" },
+    ],
+  },
+];
+
+export const CURRENT_WORK = [
+  {
+    title: "AlgoLab execution traces",
+    note: "Expanding real multi-language Web Worker lessons beyond core sorting algorithms.",
+    href: "/projects/algolab",
+    linkLabel: "Read case study",
+  },
+  {
+    title: "Native macOS software",
+    note: "Exploring keyboard-first native macOS apps and local-first AI developer workflows.",
+  },
+  {
+    title: "Upstream open source",
+    note: "Contributing focused CLI, validation, and documentation fixes across active public repositories.",
+    href: "/open-source",
+    linkLabel: "View contributions",
+  },
+];
+
+export const EXPLORING_TOPICS = [
+  "Running Python and Java cleanly inside isolated browser Web Workers",
+  "Designing transactional outbox pipelines to prevent overselling",
+  "Integrating local LLM inference with Ollama into developer CLIs",
+  "Lessons from shipping small, accurate open-source pull requests",
 ];

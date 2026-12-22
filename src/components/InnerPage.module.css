@@ -1,0 +1,511 @@
+.main {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: clamp(44px, 6vw, 76px) var(--gutter) clamp(64px, 8vw, 96px);
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 28px;
+  transition: color 150ms var(--ease-out);
+}
+
+.backLink:hover {
+  color: var(--accent);
+}
+
+.pageHeader {
+  padding-bottom: clamp(32px, 4.5vw, 48px);
+  border-bottom: 1px solid var(--border);
+}
+
+.pageTitle {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(2.35rem, 5.2vw, 4.1rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: var(--text);
+  max-width: 18ch;
+}
+
+.pageLead {
+  margin-top: 18px;
+  max-width: 60ch;
+  font-size: clamp(1rem, 1.35vw, 1.12rem);
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.filterRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.filterBtn {
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: border-color 150ms ease, background-color 150ms ease,
+    color 150ms ease;
+}
+
+.filterBtn:hover {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.filterBtnActive {
+  background-color: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+
+.filterBtnActive:hover {
+  color: var(--bg);
+}
+
+/* Projects grid */
+.projectsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 4vw, 48px) clamp(28px, 3.5vw, 40px);
+  margin-top: clamp(32px, 4.5vw, 48px);
+}
+
+.projectCard {
+  display: flex;
+  flex-direction: column;
+}
+
+.projectMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 16px;
+}
+
+.accentText {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.projectTitle {
+  margin-top: 8px;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.4rem, 2.3vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  transition: color 150ms ease;
+}
+
+.cardLink:hover .projectTitle {
+  color: var(--accent);
+}
+
+.projectDesc {
+  margin-top: 8px;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.projectStack {
+  margin-top: 12px;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.cardActions {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.actionPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+  border-bottom: 1.5px solid var(--text);
+  padding-bottom: 2px;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.actionPrimary:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.actionLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  transition: color 150ms ease;
+}
+
+.actionLink:hover {
+  color: var(--accent);
+}
+
+/* Case Study detail layout */
+.csHeader {
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+}
+
+.csMetaGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+
+.csMetaLabel {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.csMetaVal {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.csVisual {
+  margin-top: clamp(28px, 4vw, 44px);
+}
+
+.csBody {
+  margin-top: clamp(40px, 5vw, 60px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 4vw, 48px);
+}
+
+.csRow {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 14px 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.csRow:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.csHeading {
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+.csProse {
+  font-size: 1rem;
+  line-height: 1.72;
+  color: var(--text-secondary);
+  max-width: 64ch;
+}
+
+.csList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 64ch;
+}
+
+.csListItem {
+  position: relative;
+  padding-left: 18px;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.csListItem::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 6px;
+  height: 1.5px;
+  background-color: var(--accent);
+}
+
+.archFlow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.archNode {
+  padding: 16px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+}
+
+.archNum {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.68rem;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.archTitle {
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.archDetail {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.langBar {
+  display: flex;
+  height: 6px;
+  width: 100%;
+  max-width: 520px;
+  border-radius: 1px;
+  overflow: hidden;
+  background-color: var(--bg-subtle);
+}
+
+.langLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin-top: 10px;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+}
+
+.csNav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 56px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+
+.csNavLink {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: color 150ms ease;
+}
+
+.csNavRight {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.csNavLabel {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.csNavTitle {
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.csNavLink:hover .csNavTitle {
+  color: var(--accent);
+}
+
+/* Open Source Table */
+.ossTable {
+  margin-top: 28px;
+  border-top: 1px solid var(--border);
+}
+
+.ossRow {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) auto;
+  gap: 10px 28px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: start;
+}
+
+.ossRow:hover .ossTitle {
+  color: var(--accent);
+}
+
+.ossRepo {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.ossNum {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  color: var(--accent);
+  margin-top: 2px;
+}
+
+.ossTitle {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.4;
+  transition: color 150ms ease;
+}
+
+.ossDetail {
+  margin-top: 5px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.ossMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* Primary button helper */
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 20px;
+  background-color: var(--text);
+  color: var(--bg);
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  transition: background-color 150ms ease;
+}
+
+.primaryBtn:hover {
+  background-color: var(--accent);
+  color: #fcfbf7;
+}
+
+.secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+
+.secondaryBtn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btnRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+@media (max-width: 900px) {
+  .csRow {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .csMetaGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .archFlow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ossRow {
+    grid-template-columns: 1fr auto;
+  }
+
+  .ossRepoBlock {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 680px) {
+  .projectsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .archFlow {
+    grid-template-columns: 1fr;
+  }
+
+  .ossRow {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .csNav {
+    grid-template-columns: 1fr;
+  }
+
+  .csNavRight {
+    text-align: left;
+    align-items: flex-start;
+  }
+}

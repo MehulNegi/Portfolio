@@ -1,0 +1,177 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Menu, X } from "lucide-react";
+import styles from "./SiteHeader.module.css";
+
+const NAV_LINKS = [
+  { label: "Work", href: "/projects", matchPrefix: "/projects" },
+  { label: "About", href: "/about", matchPrefix: "/about" },
+  { label: "Open Source", href: "/open-source", matchPrefix: "/open-source" },
+  { label: "Contact", href: "/#contact", matchPrefix: "" },
+];
+
+type Theme = "paper" | "ink";
+
+export function SiteHeader() {
+  const pathname = usePathname();
+  const [theme, setTheme] = useState<Theme>("paper");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const attr = document.documentElement.getAttribute("data-theme");
+    if (attr === "ink" || attr === "paper") {
+      setTheme(attr);
+    }
+  }, []);
+
+  useEffect(() => {
+    let raf = 0;
+    const handleScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const y = window.scrollY;
+        const max =
+          document.documentElement.scrollHeight - window.innerHeight;
+        setProgress(max > 0 ? Math.min(1, Math.max(0, y / max)) : 0);
+      });
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
+  const toggleTheme = () => {
+    const next: Theme = theme === "paper" ? "ink" : "paper";
+    setTheme(next);
+    document.documentElement.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem("portfolio-theme", next);
+    } catch {
+      // Storage may be blocked in strict environments
+    }
+  };
+
+  return (
+    <header className={styles.header}>
+      <div className={styles.inner}>
+        <Link href="/" className={styles.brand} aria-label="Mehul Negi — Home">
+          <span className={styles.stamp} aria-hidden="true">
+            銘
+          </span>
+          <span>Mehul Negi</span>
+        </Link>
+
+        <div className={styles.controls}>
+          <nav className={styles.nav} aria-label="Primary">
+            {NAV_LINKS.map((item) => {
+              const isActive =
+                item.matchPrefix.length > 0 &&
+                pathname.startsWith(item.matchPrefix);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`${styles.navLink} ${
+                    isActive ? styles.navLinkActive : ""
+                  }`}
+                  aria-current={isActive ? "page" : undefined}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className={styles.themeButton}
+            aria-pressed={theme === "ink"}
+            aria-label={`Switch theme to ${theme === "paper" ? "Ink dark" : "Paper light"} mode`}
+          >
+            <span
+              className={`${styles.themeDot} ${
+                theme === "ink" ? styles.themeDotInk : ""
+              }`}
+              aria-hidden="true"
+            />
+            <span>{theme === "paper" ? "Paper" : "Ink"}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((v) => !v)}
+            className={styles.menuButton}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav-drawer"
+          >
+            {menuOpen ? <X size={18} /> : <Menu size={18} />}
+          </button>
+        </div>
+      </div>
+
+      {menuOpen && (
+        <nav
+          id="mobile-nav-drawer"
+          className={styles.mobileDrawer}
+          aria-label="Mobile"
+        >
+          <Link
+            href="/"
+            onClick={() => setMenuOpen(false)}
+            className={`${styles.mobileLink} ${
+              pathname === "/" ? styles.mobileLinkActive : ""
+            }`}
+          >
+            <span>Home</span>
+            <span aria-hidden="true">→</span>
+          </Link>
+          {NAV_LINKS.map((item) => {
+            const isActive =
+              item.matchPrefix.length > 0 &&
+              pathname.startsWith(item.matchPrefix);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMenuOpen(false)}
+                className={`${styles.mobileLink} ${
+                  isActive ? styles.mobileLinkActive : ""
+                }`}
+              >
+                <span>{item.label}</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            );
+          })}
+        </nav>
+      )}
+
+      <div className={styles.progressTrack} aria-hidden="true">
+        <div
+          className={styles.progressBar}
+          style={{ transform: `scaleX(${progress})` }}
+        />
+      </div>
+    </header>
+  );
+}

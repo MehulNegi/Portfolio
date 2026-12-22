@@ -6,6 +6,7 @@ import {
   Noto_Sans_JP,
 } from "next/font/google";
 import "./globals.css";
+import { SITE } from "@/data/portfolio";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -30,25 +31,46 @@ const jetbrainsMono = JetBrains_Mono({
 
 const notoSansJP = Noto_Sans_JP({
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
+  weight: ["500", "700"],
   variable: "--font-jp",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Mehul Negi — ポートフォリオ | Software Developer",
-  description:
-    "Editorial developer portfolio of Mehul Negi. Building full-stack platforms, AI developer tools, interactive CS sandboxes, native macOS apps, and open-source software.",
+  metadataBase: new URL(SITE.url),
+  title: {
+    default: `${SITE.name} — Software Developer`,
+    template: `%s — ${SITE.name}`,
+  },
+  description: SITE.description,
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "Mehul Negi — Software Developer & Open Source",
-    description:
-      "Featured projects (Next-Bench, AniView, AlgoLab), Hackathon builds (Ghost-PR, Shelf-Sync, Kyrenis), AI Lab, and 14 merged open-source PRs.",
+    title: `${SITE.name} — Software Developer`,
+    description: SITE.description,
+    url: SITE.url,
+    siteName: SITE.name,
+    locale: "en_US",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE.name} — Software Developer`,
+    description: SITE.description,
+    creator: "@mehulnegi27",
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f4f1ea",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f3f1e9" },
+    { media: "(prefers-color-scheme: dark)", color: "#141413" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
@@ -57,13 +79,39 @@ const themeInitScript = `
 (function() {
   try {
     var saved = localStorage.getItem('portfolio-theme');
-    var theme = saved === 'ink' ? 'ink' : 'paper';
+    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme = saved === 'ink' || saved === 'paper' ? saved : (prefersDark ? 'ink' : 'paper');
     document.documentElement.setAttribute('data-theme', theme);
   } catch (e) {
     document.documentElement.setAttribute('data-theme', 'paper');
   }
 })();
 `;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: SITE.name,
+  alternateName: "MehulNegi",
+  url: SITE.url,
+  email: `mailto:${SITE.email}`,
+  jobTitle: "Software Developer",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Bangalore",
+    addressCountry: "IN",
+  },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "Newton School of Technology",
+  },
+  sameAs: [
+    "https://github.com/MehulNegi",
+    "https://www.linkedin.com/in/mehul-negi",
+    "https://x.com/mehulnegi27",
+    "https://stackoverflow.com/users/32454055/mehul",
+  ],
+};
 
 export default function RootLayout({
   children,
@@ -79,8 +127,17 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
       </head>
-      <body>{children}</body>
+      <body>
+        <a href="#main-content" className="skipLink">
+          Skip to content
+        </a>
+        {children}
+      </body>
     </html>
   );
 }

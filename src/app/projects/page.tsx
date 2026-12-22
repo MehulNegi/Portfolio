@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { ProjectsArchive } from "@/components/ProjectsArchive";
+import { ProjectsPageV3 } from "@/components/ProjectsPageV3";
 
 export const metadata: Metadata = {
-  title: "Projects — Mehul Negi | 制作物一覧",
+  title: "Work",
   description:
-    "Full catalog of Mehul Negi's featured projects, hackathon builds, and browser-native AI/LLM experiments.",
+    "Eight verified software engineering projects across browser runtimes, event-driven backends, GraphQL interfaces, CLI tooling, and AI labs.",
+  alternates: { canonical: "/projects" },
 };
 
 export default function ProjectsPage() {
-  return <ProjectsArchive />;
+  return <ProjectsPageV3 />;
 }

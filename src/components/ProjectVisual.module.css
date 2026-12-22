@@ -1,0 +1,134 @@
+.frame {
+  position: relative;
+  width: 100%;
+  background-color: var(--img-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color 200ms var(--ease-out);
+}
+
+.frameLarge {
+  aspect-ratio: 16 / 9.4;
+}
+
+.frameCard {
+  aspect-ratio: 16 / 10;
+}
+
+.frameDiagram {
+  aspect-ratio: auto;
+  min-height: 220px;
+}
+
+.screenshot {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 380ms var(--ease-out);
+}
+
+.frame:hover .screenshot {
+  transform: scale(1.018);
+}
+
+.diagram {
+  width: 100%;
+  height: 100%;
+  padding: clamp(18px, 3vw, 28px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--surface);
+}
+
+.diagramHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.diagramTag {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.flowGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: auto 0;
+  padding: 18px 0;
+}
+
+.flowNode {
+  position: relative;
+  padding: 14px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg);
+}
+
+.flowStep {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.65rem;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.flowLabel {
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.flowDetail {
+  margin-top: 5px;
+  font-size: 0.74rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.diagramFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 760px) {
+  .flowGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .diagram {
+    padding: 16px;
+  }
+
+  .frameLarge,
+  .frameCard {
+    aspect-ratio: auto;
+    min-height: 220px;
+  }
+}
+
+@media (max-width: 480px) {
+  .flowGrid {
+    grid-template-columns: 1fr;
+  }
+}

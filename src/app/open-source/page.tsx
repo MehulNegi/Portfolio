@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { OpenSourceArchive } from "@/components/OpenSourceArchive";
+import { OpenSourcePageV3 } from "@/components/OpenSourcePageV3";
 
 export const metadata: Metadata = {
-  title: "Open Source — Mehul Negi | 貢献記録",
+  title: "Open Source",
   description:
-    "All 14 merged open-source pull requests by Mehul Negi across freeCodeCamp, stdlib-js, Cotal-AI, Hebbian-Robotics, and community repositories.",
+    "14 verified merged pull requests by Mehul Negi across Cotal-AI, Hebbian-Robotics, stdlib-js, freeCodeCamp, and community repositories.",
+  alternates: { canonical: "/open-source" },
 };
 
 export default function OpenSourcePage() {
-  return <OpenSourceArchive />;
+  return <OpenSourcePageV3 />;
 }

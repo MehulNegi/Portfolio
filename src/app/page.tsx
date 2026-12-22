@@ -1,5 +1,5 @@
-import { MangaEditorial } from "@/components/MangaEditorial";
+import { HomePageV3 } from "@/components/HomePageV3";
 
 export default function HomePage() {
-  return <MangaEditorial />;
+  return <HomePageV3 />;
 }
