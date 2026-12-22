@@ -1,0 +1,117 @@
+:root,
+:root[data-theme="paper"] {
+  --paper: #f4f1ea;
+  --paper-deep: #ece8de;
+  --bone: #faf8f4;
+  --ink: #141413;
+  --charcoal: #5c5a56;
+  --vermilion: #d93829;
+  --vermilion-bar: #d93829;
+  --vermilion-soft: rgba(217, 56, 41, 0.08);
+  --rule: #141413;
+  --rule-muted: rgba(20, 20, 19, 0.2);
+  --dot-color: rgba(20, 20, 19, 0.055);
+  --dot-strong: rgba(20, 20, 19, 0.09);
+  --header-bg: rgba(244, 241, 234, 0.94);
+  --backdrop-bg: rgba(20, 20, 19, 0.72);
+  --grain-opacity: 0.04;
+  --max-width: 980px;
+  color-scheme: light;
+}
+
+:root[data-theme="ink"] {
+  --paper: #0f0f0e;
+  --paper-deep: #1a1a18;
+  --bone: #151513;
+  --ink: #f0ece3;
+  --charcoal: #a6a298;
+  --vermilion: #e64b3c;
+  --vermilion-bar: #ff4d3d;
+  --vermilion-soft: rgba(230, 75, 60, 0.14);
+  --rule: #f0ece3;
+  --rule-muted: rgba(240, 236, 227, 0.2);
+  --dot-color: rgba(240, 236, 227, 0.05);
+  --dot-strong: rgba(240, 236, 227, 0.085);
+  --header-bg: rgba(15, 15, 14, 0.94);
+  --backdrop-bg: rgba(0, 0, 0, 0.78);
+  --grain-opacity: 0.055;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--paper);
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 16px 16px;
+  color: var(--ink);
+  font-family: var(--font-body), "Inter", system-ui, sans-serif;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+/* Subtle CSS paper-grain overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperGrain)'/%3E%3C/svg%3E");
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background-color: var(--vermilion);
+  color: var(--paper);
+}
+
+/* Crisp print-style scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--paper);
+  border-left: 1px solid var(--rule-muted);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ink);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--vermilion);
+}

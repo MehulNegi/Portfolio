@@ -1,0 +1,105 @@
+.colophon {
+  max-width: var(--max-width);
+  margin: 120px auto 0;
+  padding: 0 28px;
+}
+
+.box {
+  position: relative;
+  background-color: var(--bone);
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 9px 9px;
+  border: 1.5px solid var(--ink);
+  border-radius: 1px;
+  padding: 22px 28px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--rule-muted);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--vermilion);
+}
+
+.jp {
+  font-family: var(--font-jp), sans-serif;
+  color: var(--charcoal);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.cellLabel {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.62rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--charcoal);
+  margin-bottom: 6px;
+}
+
+.cellValue {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.statusLine {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+@keyframes colophonPulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(217, 56, 41, 0.5);
+  }
+  50% {
+    opacity: 0.72;
+    box-shadow: 0 0 0 4px rgba(217, 56, 41, 0);
+  }
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--vermilion);
+  flex-shrink: 0;
+  animation: colophonPulse 2s ease-in-out infinite;
+}
+
+@media (max-width: 780px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .colophon {
+    margin-top: 84px;
+    padding: 0 20px;
+  }
+
+  .box {
+    padding: 20px;
+  }
+}

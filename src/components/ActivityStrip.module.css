@@ -1,0 +1,114 @@
+.strip {
+  margin-bottom: 22px;
+  background-color: var(--bone);
+  border: 1.5px solid var(--ink);
+  border-radius: 0;
+  padding: 16px 20px;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.total {
+  color: var(--vermilion);
+  font-variant-numeric: tabular-nums;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(30, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.cell {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  border-radius: 0;
+  border: 1px solid var(--rule-muted);
+  transition: transform 120ms ease, border-color 120ms ease;
+}
+
+.cell:hover {
+  transform: translate(-1px, -1px);
+  border-color: var(--ink);
+}
+
+.lvl0 {
+  background-color: var(--paper);
+}
+
+.lvl1 {
+  background-color: rgba(92, 90, 86, 0.3);
+  border-color: rgba(20, 20, 19, 0.35);
+}
+
+.lvl2 {
+  background-color: var(--ink);
+  border-color: var(--ink);
+}
+
+.lvl3 {
+  background-color: var(--vermilion);
+  border-color: var(--vermilion);
+}
+
+:global(:root[data-theme="ink"]) .lvl1 {
+  background-color: rgba(166, 162, 152, 0.32);
+  border-color: rgba(240, 236, 227, 0.35);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--rule-muted);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+}
+
+.legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legendBox {
+  width: 10px;
+  height: 10px;
+  border-radius: 0;
+  border: 1px solid var(--rule-muted);
+}
+
+@media (max-width: 720px) {
+  .grid {
+    grid-template-columns: repeat(15, minmax(0, 1fr));
+    gap: 5px;
+  }
+}
+
+@media (max-width: 440px) {
+  .grid {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+}

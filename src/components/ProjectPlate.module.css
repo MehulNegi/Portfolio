@@ -1,0 +1,253 @@
+.plate {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 176px;
+  background-color: var(--paper-deep);
+  background-image: radial-gradient(var(--dot-strong) 1px, transparent 1px);
+  background-size: 8px 8px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  transition: background-color 220ms ease;
+}
+
+.plateCompact {
+  min-height: 160px;
+  padding: 14px 16px;
+}
+
+.plateHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #141413;
+  border-bottom: 1px solid rgba(20, 20, 19, 0.25);
+  padding-bottom: 7px;
+  white-space: nowrap;
+}
+
+/* Keep technical illustration plates bright print-ink on hover in INK dark mode */
+:global(:root[data-theme="ink"]) .plateHeader,
+:global(:root[data-theme="ink"]) .plateFooter {
+  color: #141413;
+}
+
+.tintBlue {
+  background-color: #e8eef5;
+}
+.tintViolet {
+  background-color: #efe9f5;
+}
+.tintGreen {
+  background-color: #e7f2ec;
+}
+.tintAmber {
+  background-color: #f5eee2;
+}
+.tintRed {
+  background-color: #f5e8e6;
+}
+
+.plateHeader > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.plateAccent {
+  font-weight: 700;
+  color: #d93829;
+}
+
+.plateAccentBlue {
+  font-weight: 700;
+  color: #1d4ed8;
+}
+
+.plateAccentViolet {
+  font-weight: 700;
+  color: #6d28d9;
+}
+
+.plateAccentGreen {
+  font-weight: 700;
+  color: #047857;
+}
+
+.plateAccentAmber {
+  font-weight: 700;
+  color: #b45309;
+}
+
+/* Schematic mini-layouts */
+.gridThree {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+  flex: 1;
+}
+
+.miniBox {
+  border: 1.5px solid #141413;
+  background-color: #faf8f4;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.miniLabel {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.54rem;
+  text-transform: uppercase;
+  color: #5c5a56;
+}
+
+.miniTitle {
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #141413;
+}
+
+.meter {
+  height: 5px;
+  width: 100%;
+  border: 1px solid #141413;
+  background: #f4f1ea;
+}
+
+.meterFillBlue {
+  height: 100%;
+  background: #1d4ed8;
+}
+
+.gridFour {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+  flex: 1;
+}
+
+.swatch {
+  border: 1.5px solid #141413;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.58rem;
+  color: #faf8f4;
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+  flex: 1;
+  padding-top: 14px;
+}
+
+.bar {
+  flex: 1;
+  border: 1px solid #141413;
+  background-color: #141413;
+}
+
+.barHighlight {
+  background-color: #047857;
+}
+
+.barAccent {
+  background-color: #d93829;
+}
+
+.cliBlock {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.64rem;
+  line-height: 1.55;
+  color: #141413;
+  margin-top: 8px;
+  background: #faf8f4;
+  border: 1.5px solid #141413;
+  padding: 8px 10px;
+}
+
+.pipeline {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: auto 0;
+}
+
+.pipeNode {
+  flex: 1;
+  border: 1.5px solid #141413;
+  background-color: #faf8f4;
+  padding: 10px 4px;
+  text-align: center;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.55rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #141413;
+}
+
+.pipeNodeAccent {
+  background-color: #1d4ed8;
+  color: #faf8f4;
+}
+
+.pipeArrow {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  color: #141413;
+  font-weight: 700;
+}
+
+.splitRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: auto 0;
+}
+
+.statTile {
+  border: 1.5px solid #141413;
+  background: #faf8f4;
+  padding: 14px;
+}
+
+.statTileBig {
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #141413;
+  margin-top: 4px;
+}
+
+.vectorSvg {
+  width: 100%;
+  height: 100%;
+}
+
+.plateFooter {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.63rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #5c5a56;
+  margin-top: 12px;
+}

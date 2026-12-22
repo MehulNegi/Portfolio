@@ -1,0 +1,214 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: var(--header-bg);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-bottom: 1.5px solid var(--ink);
+  transition: background-color 220ms ease, border-color 220ms ease;
+}
+
+.inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 28px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.stampMark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid var(--vermilion);
+  color: var(--vermilion);
+  font-family: var(--font-jp), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  border-radius: 1px;
+  transform: rotate(-4deg);
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: var(--charcoal);
+  padding: 4px 0;
+  white-space: nowrap;
+  transition: color 160ms ease;
+}
+
+.linkIndex {
+  color: var(--ink);
+  font-weight: 500;
+  opacity: 0.55;
+  transition: color 160ms ease, opacity 160ms ease;
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1.5px;
+  background-color: var(--vermilion);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms ease;
+}
+
+.link:hover,
+.linkActive {
+  color: var(--ink);
+}
+
+.link:hover .linkIndex,
+.linkActive .linkIndex {
+  color: var(--vermilion);
+  opacity: 1;
+}
+
+.link:hover::after,
+.linkActive::after {
+  transform: scaleX(1);
+}
+
+.rightGroup {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.themeToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: 1.5px solid var(--ink);
+  border-radius: 1px;
+  background-color: var(--bone);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--charcoal);
+  transition: transform 140ms ease, box-shadow 140ms ease,
+    border-color 160ms ease, background-color 180ms ease;
+}
+
+.themeToggle:hover {
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 2.5px 2.5px 0px var(--ink);
+}
+
+.themeOptionActive {
+  color: var(--vermilion);
+}
+
+.themeSlash {
+  opacity: 0.4;
+}
+
+.progressTrack {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  background: transparent;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background-color: var(--vermilion-bar);
+  transform-origin: left center;
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mobileToggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid var(--ink);
+  border-radius: 1px;
+  background: var(--bone);
+  color: var(--ink);
+}
+
+.mobileMenu {
+  display: none;
+}
+
+@media (max-width: 780px) {
+  .links {
+    display: none;
+  }
+
+  .mobileToggle {
+    display: inline-flex;
+  }
+
+  .rightGroup {
+    gap: 10px;
+  }
+
+  .mobileMenu {
+    display: flex;
+    flex-direction: column;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 8px 20px 18px;
+    border-top: 1px solid var(--rule-muted);
+    background-color: var(--paper);
+  }
+
+  .mobileMenuLink {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule-muted);
+    font-family: var(--font-mono), monospace;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .mobileMenuLink:last-child {
+    border-bottom: none;
+  }
+}
