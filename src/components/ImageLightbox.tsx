@@ -31,6 +31,7 @@ export function ImageLightbox({
   const [activeIndex, setActiveIndex] = useState(initialIndex);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   const previewSlide = slides[initialIndex] ?? slides[0];
   const activeSlide = slides[activeIndex] ?? previewSlide;
@@ -48,6 +49,20 @@ export function ImageLightbox({
         setActiveIndex((i) => (i + 1) % slides.length);
       } else if (slides.length > 1 && e.key === "ArrowLeft") {
         setActiveIndex((i) => (i - 1 + slides.length) % slides.length);
+      } else if (e.key === "Tab" && dialogRef.current) {
+        const focusables = dialogRef.current.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
     window.addEventListener("keydown", onKey);
@@ -100,6 +115,7 @@ export function ImageLightbox({
           onClick={() => setOpen(false)}
         >
           <div
+            ref={dialogRef}
             className={styles.dialog}
             onClick={(e) => e.stopPropagation()}
           >

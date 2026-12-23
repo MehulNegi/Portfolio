@@ -27,8 +27,8 @@
   justify-content: center;
   width: 26px;
   height: 26px;
-  background-color: var(--accent);
-  color: #fcfbf6;
+  background-color: var(--stamp-bg);
+  color: var(--stamp-fg);
   font-family: var(--font-jp), sans-serif;
   font-size: 0.76rem;
   font-weight: 700;

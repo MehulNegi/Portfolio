@@ -277,6 +277,11 @@ export function OpenSourcePageV3() {
           </div>
 
           <div className={styles.ossTable}>
+            {visible.length === 0 && (
+              <div className={styles.emptyState}>
+                No merged pull requests match this filter yet.
+              </div>
+            )}
             {visible.map((pr) => {
               const isMilestone = pr.purpose === "Community";
               return (

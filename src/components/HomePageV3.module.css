@@ -72,10 +72,10 @@
 
 .headline {
   font-family: var(--font-display), sans-serif;
-  font-size: clamp(2.65rem, 5.4vw, 4.95rem);
+  font-size: clamp(2.55rem, 4.6vw, 4.4rem);
   font-weight: 700;
-  line-height: 1.01;
-  letter-spacing: -0.038em;
+  line-height: 1.02;
+  letter-spacing: -0.036em;
   color: var(--text);
   max-width: 12.5ch;
 }
@@ -115,9 +115,67 @@
 .primaryBtn:hover {
   background-color: var(--accent);
   border-color: var(--accent);
-  color: #fcfbf6;
+  color: var(--on-accent);
   transform: translate(-2px, -2px);
   box-shadow: 3px 3px 0 var(--border-solid);
+}
+
+/* Compact Editorial Evidence Strip beneath Hero */
+.evidenceStrip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid var(--border);
+}
+
+.evidenceItem {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 18px 20px;
+  border-right: 1px solid var(--border);
+  transition: background-color 150ms var(--ease-out);
+}
+
+.evidenceItem:first-child {
+  padding-left: 0;
+}
+
+.evidenceItem:last-child {
+  border-right: none;
+}
+
+.evidenceItem:hover {
+  background-color: var(--surface);
+}
+
+.evidenceNum {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  line-height: 1;
+}
+
+.evidenceNumAccent {
+  color: var(--accent);
+}
+
+.evidenceSep {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.evidenceLabel {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.02em;
+  color: var(--text-secondary);
+}
+
+.evidenceItem:hover .evidenceLabel {
+  color: var(--accent);
 }
 
 .inlineLinks {
@@ -763,7 +821,7 @@
   padding: 2px 8px;
   border-radius: 2px;
   background-color: var(--accent);
-  color: #fcfbf6;
+  color: var(--on-accent);
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -1209,7 +1267,7 @@
   padding: 0 22px;
   border-radius: var(--radius-sm);
   background-color: var(--inv-accent);
-  color: #fcfbf6;
+  color: #131311;
   font-size: 0.92rem;
   font-weight: 600;
   transition: transform 150ms var(--ease-out), opacity 150ms ease;
@@ -1352,6 +1410,20 @@
 
   .heroRight {
     display: none;
+  }
+
+  .evidenceStrip {
+    grid-template-columns: 1fr;
+  }
+
+  .evidenceItem {
+    padding: 12px 0;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .evidenceItem:last-child {
+    border-bottom: none;
   }
 }
 

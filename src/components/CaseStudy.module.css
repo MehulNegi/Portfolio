@@ -67,10 +67,10 @@
 
 .title {
   font-family: var(--font-display), sans-serif;
-  font-size: clamp(2.5rem, 5.4vw, 4.4rem);
+  font-size: clamp(2.35rem, 4.5vw, 3.7rem);
   font-weight: 700;
-  line-height: 1.01;
-  letter-spacing: -0.036em;
+  line-height: 1.03;
+  letter-spacing: -0.034em;
   color: var(--text);
 }
 
@@ -108,7 +108,7 @@
 .primaryBtn:hover {
   background-color: var(--accent);
   border-color: var(--accent);
-  color: #fcfbf6;
+  color: var(--on-accent);
   transform: translate(-2px, -2px);
   box-shadow: 3px 3px 0 var(--border-solid);
 }
@@ -444,6 +444,10 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
+}
+
+.navCardsSingle {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .navCard {

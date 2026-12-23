@@ -40,8 +40,8 @@ const PROJECT_STATS: Record<string, { value: string; label: string }[]> = {
     { value: "Next 16", label: "Framework stack" },
   ],
   aniview: [
-    { value: "419", label: "Titles verified (Centaurus27)" },
-    { value: "8,099", label: "Episodes rendered" },
+    { value: "419", label: "Titles (demo: Centaurus27)" },
+    { value: "8,099", label: "Episodes (demo profile)" },
     { value: "GraphQL", label: "Live AniList API" },
   ],
   "ghost-pr": [
@@ -397,8 +397,13 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
         {/* Ending Previous / Next Navigation */}
         <footer className={styles.ending}>
-          <nav className={styles.navCards} aria-label="Adjacent case studies">
-            {prevProject ? (
+          <nav
+            className={`${styles.navCards} ${
+              !prevProject || !nextProject ? styles.navCardsSingle : ""
+            }`}
+            aria-label="Adjacent case studies"
+          >
+            {prevProject && (
               <Link
                 href={`/projects/${prevProject.slug}`}
                 className={styles.navCard}
@@ -407,21 +412,19 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                 <span className={styles.navTitle}>{prevProject.name}</span>
                 <span className={styles.navDesc}>{prevProject.tagline}</span>
               </Link>
-            ) : (
-              <div />
             )}
 
-            {nextProject ? (
+            {nextProject && (
               <Link
                 href={`/projects/${nextProject.slug}`}
-                className={`${styles.navCard} ${styles.navCardRight}`}
+                className={`${styles.navCard} ${
+                  prevProject ? styles.navCardRight : ""
+                }`}
               >
                 <span className={styles.navLabel}>Next case study →</span>
                 <span className={styles.navTitle}>{nextProject.name}</span>
                 <span className={styles.navDesc}>{nextProject.tagline}</span>
               </Link>
-            ) : (
-              <div />
             )}
           </nav>
 

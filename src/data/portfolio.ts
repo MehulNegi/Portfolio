@@ -176,9 +176,9 @@ export const PROJECTS: ProjectItem[] = [
     contribution:
       "Sole creator (8/8 commits in repository): designed and implemented the application architecture, curriculum structure, worker execution bridges, trace frame schema, and interactive playback UI.",
     verification: [
-      "Live deployment verified on Vercel at algolab-app.vercel.app (HTTP 200, zero network errors across navigation and workers).",
-      "Verified live worker execution across all three languages: TypeScript Merge Sort (116 steps), Python/Pyodide Bubble Sort (198 steps on 8 values), and Java/TeaVM Bubble Sort (125 steps on 6 values).",
-      "Automated test coverage via Vitest inside the repository.",
+      "Deployment reachable on Vercel at algolab-app.vercel.app (HTTP 200; worker assets loaded without network errors).",
+      "Live worker execution spot-checked across all three runtimes: TypeScript Merge Sort (116 steps), Python/Pyodide Bubble Sort (198 steps on 8 values), and Java/TeaVM Bubble Sort (125 steps on 6 values).",
+      "Repository includes a Vitest test suite.",
     ],
     limitations: [
       "4 of 32 curriculum topics are currently implemented (Bubble, Selection, Insertion, and Merge Sort); Quick Sort and additional categories are still planned.",
@@ -261,7 +261,7 @@ export const PROJECTS: ProjectItem[] = [
     contribution:
       "2-person collaborative hackathon build with @umairkai. Verified from repository commits — Mehul Negi (59 commits): monorepo setup, API contract documentation, React/TypeScript storefront and checkout UI, inventory command center UI, order history/tracking UI, ProfitOS / My Earnings shopkeeper dashboard, reservation countdown UI, Vercel same-origin API proxy, signed reservation gateway integration, and branch merges. @umairkai (22 commits): Fastify API and PostgreSQL schema, atomic checkout and transactional outbox, Kafka outbox publisher, OpenSearch projection consumer, persisted order tracking API, profitability backend foundation/tests, demo-only recent order feed, and Render deployment configuration.",
     verification: [
-      "Frontend UI deployed and verified live on Vercel at shelf-sync-tau.vercel.app (HTTP 200).",
+      "Frontend shell reachable on Vercel at shelf-sync-tau.vercel.app (HTTP 200 availability only — live backend API routes were unhealthy during audit, so end-to-end checkout is not verified live).",
     ],
     limitations: [
       "Built as a hackathon prototype; during release audit, GET /api/products?city=pune returned HTTP 502 (and previously hung for 55+ seconds), and the shopkeeper routes (#/admin, #/admin/products, #/admin/profit-os, #/admin/orders) stayed stuck on loading skeletons while /api/admin/* endpoints remained pending.",
@@ -322,7 +322,7 @@ export const PROJECTS: ProjectItem[] = [
     contribution:
       "Collaborative project under @sonamii led by @divyanshudhruv (299 commits). Mehul Negi contributed 21 commits including creating and redesigning the NextAI page, adding the comparison page, updating About Us and home page sections, fixing responsiveness and cross-page navigation links, and updating the README (PR #34).",
     verification: [
-      "Live preview verified at next-bench-dev.vercel.app (HTTP 200; renders unauthenticated landing view cleanly).",
+      "Landing page reachable at next-bench-dev.vercel.app (HTTP 200; unauthenticated state rendered cleanly, while authenticated /me flows were not tested in this audit).",
     ],
     limitations: [
       "Institutional dataset coverage continues to grow iteratively as profiles are curated.",
@@ -381,8 +381,8 @@ export const PROJECTS: ProjectItem[] = [
     contribution:
       "Designed and built the entire frontend, GraphQL query layer, dynamic theming behavior, filtering UX, and detail modal.",
     verification: [
-      "Live deployment verified on Vercel at ani-view.vercel.app (HTTP 200, zero failed GraphQL requests).",
-      "Collection browsing verified with AniList user Centaurus27: 419 titles, 8,099 episodes, 8.15 mean score, dynamic purple accent theming, status tabs, and format filters.",
+      "Deployment reachable at ani-view.vercel.app (HTTP 200, zero failed GraphQL requests during lookup).",
+      "Demonstration lookup using public AniList profile Centaurus27 returned 419 titles, 8,099 episodes, and 8.15 mean score (profile-specific demo data, not platform-wide metrics).",
     ],
     limitations: [
       "Read-only viewer for public profiles; authenticated list editing is intentionally out of scope.",
@@ -491,7 +491,7 @@ export const PROJECTS: ProjectItem[] = [
     contribution:
       "Collaborative hackathon build with a 5-person team; public repository commits are split between Mehul Negi (20 commits) and @emergent-agent-e1 (12 commits). Ownership is shared across team members rather than solo authorship.",
     verification: [
-      "Live frontend verified on Vercel at kyrenis.vercel.app (HTTP 200, zero failed network requests).",
+      "Frontend landing page reachable on Vercel at kyrenis.vercel.app (HTTP 200; backend batch-verification mutations and pharmacy RBAC workflows were not exercised live in this audit).",
     ],
     limitations: [
       "Hackathon prototype; production pharmaceutical use would require regulatory compliance auditing, hardened auth, and verified distributor data feeds.",
@@ -549,7 +549,7 @@ export const PROJECTS: ProjectItem[] = [
     contribution:
       "Sole creator of the streaming client, prompt analyzer, telemetry display, and code snippet generator.",
     verification: [
-      "Zero build step required — deployed live on GitHub Pages at mehulnegi.github.io/llm-playground (HTTP 200).",
+      "Static page reachable on GitHub Pages at mehulnegi.github.io/llm-playground (HTTP 200; live Groq inference requires supplying your own API key client-side).",
     ],
     limitations: [
       "Browser-side API keys restrict this tool to personal experimentation rather than shared multi-user deployments.",
@@ -598,12 +598,12 @@ export const PROJECTS: ProjectItem[] = [
       "Paired lexical (64D trigram) and semantic (384D MiniLM) views side by side to make the conceptual contrast unmistakable.",
     ],
     tradeOffs: [
-      "Random projection trades some local cluster fidelity compared to UMAP in exchange for zero heavy dependencies and instant recalculation.",
+      "Random projection is a fast visual approximation and does not preserve all semantic relationships or local cluster fidelity the way higher-order methods like UMAP can, traded for zero heavy dependencies and instant recalculation.",
     ],
     contribution:
       "Sole creator of the tokenizer, embedding comparison pipeline, projection math, and 3D visualization interface.",
     verification: [
-      "Runs entirely client-side as a single index.html file — deployed live on GitHub Pages at mehulnegi.github.io/llm-pipeline-explorer (HTTP 200).",
+      "Static page reachable on GitHub Pages at mehulnegi.github.io/llm-pipeline-explorer (HTTP 200); spelling-based trigram tokenization and 3D Plotly plotting exercised live in-browser.",
     ],
     limitations: [
       "Initial browser download of the Transformers.js model weights depends on network speed before caching locally.",

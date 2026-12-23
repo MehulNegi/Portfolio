@@ -15,6 +15,8 @@ import {
   EXPERTISE_GROUPS,
   FEATURED_PRS,
   FLAGSHIP_PROJECTS,
+  OPEN_SOURCE_PRS,
+  PROJECTS,
   SITE,
 } from "@/data/portfolio";
 import { SiteHeader } from "./SiteHeader";
@@ -39,6 +41,11 @@ export function HomePageV3() {
   const [primaryProject, secondProject, thirdProject, fourthProject] =
     FLAGSHIP_PROJECTS;
   const [spotlightPr, ...otherFeaturedPrs] = FEATURED_PRS;
+  const documentedCount = String(PROJECTS.length).padStart(2, "0");
+  const mergedPrCount = String(OPEN_SOURCE_PRS.length).padStart(2, "0");
+  const liveDeployCount = String(
+    PROJECTS.filter((p) => Boolean(p.liveUrl)).length
+  ).padStart(2, "0");
 
   return (
     <>
@@ -111,6 +118,33 @@ export function HomePageV3() {
             <EngineeringInLayers />
           </div>
         </section>
+
+        {/* Editorial Evidence Strip — derived directly from canonical data */}
+        <div className={styles.evidenceStrip} aria-label="Portfolio summary">
+          <Link href="/projects" className={styles.evidenceItem}>
+            <span className={styles.evidenceNum}>{documentedCount}</span>
+            <span className={styles.evidenceSep} aria-hidden="true">
+              —
+            </span>
+            <span className={styles.evidenceLabel}>Documented builds</span>
+          </Link>
+          <Link href="/open-source" className={styles.evidenceItem}>
+            <span className={`${styles.evidenceNum} ${styles.evidenceNumAccent}`}>
+              {mergedPrCount}
+            </span>
+            <span className={styles.evidenceSep} aria-hidden="true">
+              —
+            </span>
+            <span className={styles.evidenceLabel}>Merged pull requests</span>
+          </Link>
+          <Link href="/projects" className={styles.evidenceItem}>
+            <span className={styles.evidenceNum}>{liveDeployCount}</span>
+            <span className={styles.evidenceSep} aria-hidden="true">
+              —
+            </span>
+            <span className={styles.evidenceLabel}>Verified live deployments</span>
+          </Link>
+        </div>
 
         {/* ================= 01 / SELECTED WORK ================= */}
         <section

@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { Maximize2, X } from "lucide-react";
 import type { ProjectItem } from "@/data/portfolio";
 import styles from "./ArchitectureDiagram.module.css";
 
@@ -247,51 +251,141 @@ function DiagramBody({ type }: { type: ProjectItem["diagramType"] }) {
 }
 
 export function ArchitectureDiagram({ project }: ArchitectureDiagramProps) {
-  const vb = project.diagramType === "shelf-sync" ? "0 0 904 228" : "0 0 820 228";
-  return (
-    <figure
-      className={styles.wrap}
-      aria-label={`${project.name} verified system architecture diagram`}
-    >
-      <div className={styles.header}>
-        <span>{project.repoSlug}</span>
-        <span className={styles.headerTag}>SYSTEM DATA FLOW</span>
-      </div>
+  const [open, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
-      <div className={styles.scrollStage}>
-        <svg
-          viewBox={vb}
-          className={styles.svg}
-          role="img"
-          aria-label={`Architecture diagram showing component flow for ${project.name}: ${project.architectureFlow.map((s) => s.label).join(" to ")}`}
+  const vb = project.diagramType === "shelf-sync" ? "0 0 904 228" : "0 0 820 228";
+  const markerId = open ? "ad-modal" : "ad";
+
+  useEffect(() => {
+    if (!open) return;
+    closeRef.current?.focus();
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+      } else if (e.key === "Tab" && dialogRef.current) {
+        const focusables = dialogRef.current.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+      triggerRef.current?.focus();
+    };
+  }, [open]);
+
+  const renderSvg = (inModal = false) => (
+    <svg
+      viewBox={vb}
+      className={inModal ? styles.svgModal : styles.svg}
+      role="img"
+      aria-label={`Architecture diagram showing component flow for ${project.name}: ${project.architectureFlow.map((s) => s.label).join(" to ")}`}
+    >
+      <defs>
+        <marker
+          id={inModal ? "ad-arrow-m" : "ad-arrow"}
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="6"
+          markerHeight="6"
+          orient="auto-start-reverse"
         >
-          <defs>
-            <marker
-              id="ad-arrow"
-              viewBox="0 0 10 10"
-              refX="8"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto-start-reverse"
+          <path d="M 0 1 L 10 5 L 0 9 z" className={styles.arrowFill} />
+        </marker>
+        <marker
+          id={inModal ? "ad-arrow-accent-m" : "ad-arrow-accent"}
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="6"
+          markerHeight="6"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 1 L 10 5 L 0 9 z" className={styles.arrowFillAccent} />
+        </marker>
+      </defs>
+      <DiagramBody type={project.diagramType} />
+    </svg>
+  );
+
+  void markerId;
+
+  return (
+    <>
+      <figure
+        className={styles.wrap}
+        aria-label={`${project.name} verified system architecture diagram`}
+      >
+        <div className={styles.header}>
+          <span>{project.repoSlug}</span>
+          <div className={styles.headerRight}>
+            <span className={styles.headerTag}>SYSTEM DATA FLOW</span>
+            <button
+              ref={triggerRef}
+              type="button"
+              onClick={() => setOpen(true)}
+              className={styles.expandBtn}
+              aria-label={`Enlarge architecture diagram for ${project.name}`}
             >
-              <path d="M 0 1 L 10 5 L 0 9 z" className={styles.arrowFill} />
-            </marker>
-            <marker
-              id="ad-arrow-accent"
-              viewBox="0 0 10 10"
-              refX="8"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto-start-reverse"
-            >
-              <path d="M 0 1 L 10 5 L 0 9 z" className={styles.arrowFillAccent} />
-            </marker>
-          </defs>
-          <DiagramBody type={project.diagramType} />
-        </svg>
-      </div>
-    </figure>
+              <Maximize2 size={12} aria-hidden="true" />
+              <span>Expand</span>
+            </button>
+          </div>
+        </div>
+
+        <div className={styles.scrollStage}>{renderSvg(false)}</div>
+      </figure>
+
+      {open && (
+        <div
+          className={styles.modalOverlay}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${project.name} architecture diagram enlarged view`}
+          onClick={() => setOpen(false)}
+        >
+          <div
+            ref={dialogRef}
+            className={styles.modalDialog}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className={styles.modalTop}>
+              <span>
+                {project.name} · {project.repoSlug} · System data flow
+              </span>
+              <button
+                ref={closeRef}
+                type="button"
+                onClick={() => setOpen(false)}
+                className={styles.modalClose}
+                aria-label="Close diagram preview"
+              >
+                <X size={15} aria-hidden="true" />
+                <span>Close</span>
+              </button>
+            </div>
+            <div className={styles.modalStage}>{renderSvg(true)}</div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
