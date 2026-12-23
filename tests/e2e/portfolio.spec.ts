@@ -40,6 +40,24 @@ async function setTheme(page: Page, theme: "paper" | "ink") {
 }
 
 async function assertNoOverflowOrBrokenMedia(page: Page) {
+  // Ensure below-the-fold lazy images load before checking completeness
+  await page.evaluate(async () => {
+    const imgs = Array.from(document.querySelectorAll("img"));
+    for (const img of imgs) {
+      if (img.loading === "lazy") img.loading = "eager";
+    }
+    await Promise.all(
+      imgs.map((img) =>
+        img.complete
+          ? Promise.resolve()
+          : new Promise<void>((res) => {
+              img.addEventListener("load", () => res(), { once: true });
+              img.addEventListener("error", () => res(), { once: true });
+            })
+      )
+    );
+  });
+
   const metrics = await page.evaluate(() => {
     const overflow =
       document.documentElement.scrollWidth > window.innerWidth + 1;
@@ -231,6 +249,42 @@ test.describe("Functional regressions", () => {
     await page.getByRole("button", { name: "Curated", exact: true }).click();
   });
 
+  test("v3.4 product WebP media loads at full resolution and Ghost-PR stays preserved", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const webpRoutes = [
+      ["/projects/algolab", "/images/projects/algolab-mergesort.webp"],
+      ["/projects/shelf-sync", "/images/projects/shelf-sync-storefront.webp"],
+      ["/projects/next-bench", "/images/projects/next-bench-overview.webp"],
+      ["/projects/aniview", "/images/projects/aniview-collection.webp"],
+      ["/projects/kyrenis", "/images/projects/kyrenis-verification.webp"],
+      ["/projects/llm-playground", "/images/projects/llm-playground-workbench.webp"],
+      [
+        "/projects/llm-pipeline-explorer",
+        "/images/projects/llm-pipeline-explorer-embeddings.webp",
+      ],
+    ] as const;
+
+    for (const [route, expectedSrc] of webpRoutes) {
+      await page.goto(route, { waitUntil: "networkidle" });
+      const info = await page.evaluate((src) => {
+        const img = document.querySelector(`img[src="${src}"]`) as HTMLImageElement | null;
+        return img
+          ? { complete: img.complete, naturalWidth: img.naturalWidth, naturalHeight: img.naturalHeight }
+          : null;
+      }, expectedSrc);
+      expect(info, `Missing image ${expectedSrc} on ${route}`).not.toBeNull();
+      expect(info!.complete).toBe(true);
+      expect(info!.naturalWidth).toBe(2000);
+    }
+
+    // Ghost-PR preserves its existing terminal showcase with zero screenshot images
+    await page.goto("/projects/ghost-pr", { waitUntil: "networkidle" });
+    await expect(page.locator("main img")).toHaveCount(0);
+    await expect(page.getByText("$ ghost scan")).toBeVisible();
+  });
+
   test("command palette opens with '/', filters, and closes with Escape", async ({
     page,
   }) => {
@@ -370,6 +424,26 @@ test.describe("Visual acceptance screenshot capture (Chromium only)", () => {
         await page.screenshot({
           path: path.join(SHOT_DIR, `${slug}-${theme}-390x844.png`),
         });
+      }
+
+      if (theme === "paper") {
+        // Mobile gallery & lightbox acceptance captures on AlgoLab
+        await page.goto("/projects/algolab", { waitUntil: "networkidle" });
+        await setTheme(page, "paper");
+        await page.locator("#architecture").scrollIntoViewIfNeeded();
+        await page.waitForTimeout(350);
+        await page.screenshot({
+          path: path.join(SHOT_DIR, "projects-algolab-gallery-paper-390x844.png"),
+        });
+        await page
+          .getByRole("button", { name: /Inspect larger image:/i })
+          .first()
+          .click();
+        await page.waitForTimeout(250);
+        await page.screenshot({
+          path: path.join(SHOT_DIR, "projects-algolab-lightbox-paper-390x844.png"),
+        });
+        await page.keyboard.press("Escape");
       }
     }
   });

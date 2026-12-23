@@ -98,7 +98,7 @@ export function ImageLightbox({
           className={`${styles.thumbImg} ${
             contain ? styles.thumbContain : ""
           }`}
-          loading={priority ? "eager" : "eager"}
+          loading={priority ? "eager" : "lazy"}
           decoding="async"
         />
         <span className={styles.zoomHint} aria-hidden="true">

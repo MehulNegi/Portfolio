@@ -46,6 +46,10 @@ export interface ProjectItem {
   liveUrl?: string;
   screenshotPath?: string;
   screenshotAlt?: string;
+  screenshotCaption?: string;
+  screenshotWidth?: number;
+  screenshotHeight?: number;
+  screenshotPosition?: string;
   screenshotFit?: "cover" | "contain";
   gallery?: ProjectGalleryItem[];
   diagramType:
@@ -199,24 +203,32 @@ export const PROJECTS: ProjectItem[] = [
     stack: ["TypeScript", "React", "Vite", "Pyodide", "TeaVM", "WebAssembly", "Vitest", "Radix UI"],
     githubUrl: "https://github.com/MehulNegi/AlgoLab",
     liveUrl: "https://algolab-app.vercel.app/",
-    screenshotPath: "/images/projects/algolab.png",
+    screenshotPath: "/images/projects/algolab-mergesort.webp",
     screenshotAlt:
-      "AlgoLab Bubble Sort visualizer running in Python via Pyodide with highlighted comparison bars, live Python source code inspector, and playback timeline controls",
+      "AlgoLab Merge Sort recursive tree visualization in TypeScript showing completed merge array, comparison and write counters, Left/Right/Destination pointers, and synchronized merge-sort.ts source code",
+    screenshotCaption:
+      "Merge Sort recursive tree with completed merge state, operation counters (comparisons, reads, writes, merges), pointer arrays, and synchronized TypeScript source inspector.",
+    screenshotWidth: 2000,
+    screenshotHeight: 1091,
+    screenshotPosition: "top left",
     gallery: [
       {
-        src: "/images/projects/algolab-mergesort.png",
-        alt: "AlgoLab Merge Sort recursive tree visualization alongside TypeScript source code and timeline scrubber",
-        caption: "Merge Sort recursive tree with active call highlighting, TypeScript source inspector, and Step 19 / 116 timeline playback.",
+        src: "/images/projects/algolab.png",
+        alt: "AlgoLab Bubble Sort visualizer running in Python via Pyodide with highlighted comparison bars, live Python source code inspector, and playback timeline controls",
+        caption:
+          "Bubble Sort executing in Python via Pyodide with active bar comparisons, executable line highlighting, and Step 8 / 198 timeline playback.",
       },
       {
         src: "/images/projects/algolab-variables.png",
         alt: "AlgoLab Variables scope inspector showing live n, i, swapped, and j values mid-execution in Python",
-        caption: "Variables inspector tab tracking live loop indices and swap state synchronized with Pyodide execution.",
+        caption:
+          "Variables inspector tab tracking live loop indices and swap state synchronized with Pyodide execution.",
       },
       {
         src: "/images/projects/algolab-library.png",
         alt: "AlgoLab DSA Library displaying 12 curriculum categories, 32 topics, and 4 implemented sorting algorithms",
-        caption: "DSA Library curriculum index: 12 categories, 32 planned topics, and 4 implemented sorting algorithms.",
+        caption:
+          "DSA Library curriculum index: 12 categories, 32 planned topics, and 4 implemented sorting algorithms.",
       },
     ],
     diagramType: "algolab",
@@ -279,8 +291,14 @@ export const PROJECTS: ProjectItem[] = [
     stack: ["TypeScript", "React", "Fastify", "PostgreSQL", "Kafka", "OpenSearch", "Vite"],
     githubUrl: "https://github.com/MehulNegi/Shelf-Sync",
     liveUrl: "https://shelf-sync-tau.vercel.app",
-    screenshotPath: "/images/projects/shelf-sync.png",
-    screenshotAlt: "ShelfSync city-based storefront landing page showing search, Pune city selector, cart, hero banner, and catalog filters",
+    screenshotPath: "/images/projects/shelf-sync-storefront.webp",
+    screenshotAlt:
+      "ShelfSync storefront for Bengaluru showing product search, My Orders and Cart controls, hero banner, category and price filters, and availability loading skeletons",
+    screenshotCaption:
+      "Bengaluru storefront shell with search, city selector, orders/cart navigation, and catalog filter bar. Product cards display the loading state captured while the external backend API was unreachable.",
+    screenshotWidth: 2000,
+    screenshotHeight: 1090,
+    screenshotPosition: "top center",
     diagramType: "shelf-sync",
   },
   {
@@ -339,8 +357,14 @@ export const PROJECTS: ProjectItem[] = [
     stack: ["Next.js 16", "React 19", "TypeScript", "Supabase", "PostgreSQL", "Drizzle ORM"],
     githubUrl: "https://github.com/sonamii/next-bench",
     liveUrl: "https://next-bench-dev.vercel.app/",
-    screenshotPath: "/images/projects/next-bench.png",
-    screenshotAlt: "Next Bench by Sonamii landing page showing university roadmap headline, navigation bar, CTAs, and feature list",
+    screenshotPath: "/images/projects/next-bench-overview.webp",
+    screenshotAlt:
+      "Next-Bench by Sonamii landing page featuring the university roadmap headline, navigation bar with Explore, NextAI, and Dashboard links, waitlist badge, and school and college search preview",
+    screenshotCaption:
+      "Next-Bench landing interface showcasing the university roadmap entry flow, Explore and NextAI navigation, and college search highlights.",
+    screenshotWidth: 2000,
+    screenshotHeight: 1087,
+    screenshotPosition: "top center",
     diagramType: "next-bench",
   },
   {
@@ -398,9 +422,14 @@ export const PROJECTS: ProjectItem[] = [
     stack: ["Next.js", "TypeScript", "GraphQL", "CSS"],
     githubUrl: "https://github.com/MehulNegi/AniView",
     liveUrl: "https://ani-view.vercel.app",
-    screenshotPath: "/images/projects/aniview.png",
+    screenshotPath: "/images/projects/aniview-collection.webp",
     screenshotAlt:
-      "AniView collection view for AniList user Centaurus27 showing 419 titles, 8,099 episodes, 8.15 mean score, dynamic purple accent theme, status tabs, format filters, and anime grid",
+      "AniView collection view for public AniList user Centaurus27 showing 419 titles, 8,099 episodes, 8.15 mean score, dynamic purple accent theme, status tabs, format filters, and anime poster grid",
+    screenshotCaption:
+      "Public AniList lookup for Centaurus27 (demonstration profile data) showing runtime profile-based accent theming, watch-status tabs, format filters, and collection cards.",
+    screenshotWidth: 2000,
+    screenshotHeight: 1096,
+    screenshotPosition: "top center",
     diagramType: "aniview",
   },
   {
@@ -508,8 +537,14 @@ export const PROJECTS: ProjectItem[] = [
     stack: ["React", "FastAPI", "Python", "MongoDB Atlas", "OpenFDA API"],
     githubUrl: "https://github.com/MehulNegi/Kyrenis",
     liveUrl: "https://kyrenis.vercel.app",
-    screenshotPath: "/images/projects/kyrenis.png",
-    screenshotAlt: "Kyrenis medicine batch verification landing page showing regulatory intelligence headline and sample batch risk card",
+    screenshotPath: "/images/projects/kyrenis-verification.webp",
+    screenshotAlt:
+      "Kyrenis landing page showing CDSCO regulatory intelligence headline, Verify a Batch and For Pharmacies actions, and sample batch CR0241001 Low Risk preview card",
+    screenshotCaption:
+      "Consumer batch verification entry screen and pharmacy portal link alongside a sample Low Risk batch card (hackathon prototype; sample preview state).",
+    screenshotWidth: 2000,
+    screenshotHeight: 1090,
+    screenshotPosition: "top center",
     diagramType: "kyrenis",
   },
   {
@@ -561,9 +596,14 @@ export const PROJECTS: ProjectItem[] = [
     stack: ["HTML5", "CSS3", "JavaScript", "Groq API", "SSE"],
     githubUrl: "https://github.com/MehulNegi/llm-playground",
     liveUrl: "https://mehulnegi.github.io/llm-playground/",
-    screenshotPath: "/images/projects/llm-playground.png",
+    screenshotPath: "/images/projects/llm-playground-workbench.webp",
     screenshotAlt:
-      "LLM Playground workbench showing model selector, Groq parameters sidebar, few-shot prompt editor, prompt analysis breakdown, and latency telemetry panels",
+      "LLM Playground workbench showing openai/gpt-oss-20b model selector, parameter sliders, empty API key placeholder, few-shot review classification prompt, live rule-based FEW-SHOT (2) prompt analysis, and empty Speed and Token usage panels",
+    screenshotCaption:
+      "Zero-dependency Groq workbench displaying model/parameter controls, live rule-based FEW-SHOT (2) prompt analysis, and ready-state telemetry panels (no API key supplied in screenshot).",
+    screenshotWidth: 2000,
+    screenshotHeight: 1092,
+    screenshotPosition: "top left",
     diagramType: "llm-playground",
   },
   {
@@ -615,10 +655,15 @@ export const PROJECTS: ProjectItem[] = [
     stack: ["JavaScript", "Transformers.js", "Plotly.js", "HTML5"],
     githubUrl: "https://github.com/MehulNegi/llm-pipeline-explorer",
     liveUrl: "https://mehulnegi.github.io/llm-pipeline-explorer/",
-    screenshotPath: "/images/projects/llm-pipeline-explorer.png",
+    screenshotPath: "/images/projects/llm-pipeline-explorer-embeddings.webp",
     screenshotAlt:
-      "LLM Pipeline Explorer interactive 3D Plotly embedding scatter plot alongside the closest sentence pairs cosine similarity table",
-    screenshotFit: "contain",
+      "LLM Pipeline Explorer interactive 3D Plotly scatter plot of eight sentences alongside the closest sentence pairs cosine similarity table and custom sentence input",
+    screenshotCaption:
+      "Interactive 3D Plotly projection paired with cosine similarity rankings for closest sentence pairs (approximate random projection used for client-side display).",
+    screenshotWidth: 2000,
+    screenshotHeight: 1089,
+    screenshotPosition: "center",
+    screenshotFit: "cover",
     diagramType: "llm-pipeline",
   },
 ];

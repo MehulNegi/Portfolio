@@ -121,7 +121,10 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
     allSlides.push({
       src: project.screenshotPath,
       alt: project.screenshotAlt ?? `${project.name} interface`,
-      caption: project.screenshotAlt ?? `${project.name} application view`,
+      caption:
+        project.screenshotCaption ??
+        project.screenshotAlt ??
+        `${project.name} application view`,
     });
   }
   if (project.gallery) {

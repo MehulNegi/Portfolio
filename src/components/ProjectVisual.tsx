@@ -29,10 +29,17 @@ export function ProjectVisual({
         <img
           src={project.screenshotPath}
           alt={project.screenshotAlt ?? `${project.name} application interface`}
+          width={project.screenshotWidth}
+          height={project.screenshotHeight}
           className={`${styles.screenshot} ${
             isContain ? styles.screenshotContain : ""
           }`}
-          loading="eager"
+          style={
+            project.screenshotPosition && !isContain
+              ? { objectPosition: project.screenshotPosition }
+              : undefined
+          }
+          loading={priority ? "eager" : "lazy"}
           decoding="async"
         />
       </div>
