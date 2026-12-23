@@ -142,7 +142,7 @@ export function HomePageV3() {
             <span className={styles.evidenceSep} aria-hidden="true">
               —
             </span>
-            <span className={styles.evidenceLabel}>Verified live deployments</span>
+            <span className={styles.evidenceLabel}>Live deployments</span>
           </Link>
         </div>
 

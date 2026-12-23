@@ -288,6 +288,7 @@
 }
 
 .flagshipMat {
+  min-width: 0;
   padding: 14px 14px 16px;
   background-color: var(--mat-algolab);
   border: 1.5px solid var(--border-solid);
@@ -1344,7 +1345,7 @@
 /* ================= RESPONSIVE ================= */
 @media (max-width: 1024px) {
   .hero {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 36px;
   }
 
@@ -1353,7 +1354,7 @@
   }
 
   .flagship {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .expertiseGrid {
@@ -1365,7 +1366,7 @@
   }
 
   .contactGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .contactSealWrap {
@@ -1375,35 +1376,35 @@
 
 @media (max-width: 820px) {
   .workGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .compactFeature {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .aboutGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .prSpotlightGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .prRow {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 10px;
   }
 
   .devLogRow {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 10px;
   }
 }
 
 @media (max-width: 767px) {
   .hero {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0;
     padding: 32px 0 36px;
   }
@@ -1413,7 +1414,7 @@
   }
 
   .evidenceStrip {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .evidenceItem {
@@ -1424,6 +1425,13 @@
 
   .evidenceItem:last-child {
     border-bottom: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .matTop {
+    flex-wrap: wrap;
+    row-gap: 4px;
   }
 }
 

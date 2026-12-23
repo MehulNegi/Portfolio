@@ -110,7 +110,7 @@ export function ProjectsPageV3() {
               <span className={`${styles.statVal} ${styles.statValAccent}`}>
                 {String(liveCount).padStart(2, "0")}
               </span>
-              <span className={styles.statLabel}>Verified live deployments</span>
+              <span className={styles.statLabel}>Live deployments</span>
             </div>
             <div className={styles.statItem}>
               <span className={styles.statVal}>

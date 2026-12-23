@@ -1138,11 +1138,6 @@
 .ossRowMilestone {
   padding: 13px 8px;
   background-color: transparent;
-  opacity: 0.86;
-}
-
-.ossRowMilestone:hover {
-  opacity: 1;
 }
 
 .ossRepo {

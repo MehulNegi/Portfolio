@@ -479,7 +479,7 @@ export function EngineeringInLayers() {
         <svg
           viewBox="0 0 540 478"
           className={styles.svg}
-          role="img"
+          role="group"
           aria-label="Exploded axonometric diagram of four engineering layers: Interfaces, Execution, Intelligence, and Systems."
         >
           <defs>
@@ -631,14 +631,10 @@ export function EngineeringInLayers() {
                   y={ryPt - 3}
                   className={styles.labelCode}
                 >
-                  {layer.code}
-                </text>
-                <text
-                  x={leaderEndX + 10}
-                  y={ryPt + 14}
-                  className={styles.labelTitle}
-                >
-                  {layer.title}
+                  <tspan x={leaderEndX + 10}>{layer.code} </tspan>
+                  <tspan x={leaderEndX + 10} dy={17} className={styles.labelTitle}>
+                    {layer.title}
+                  </tspan>
                 </text>
               </g>
             );

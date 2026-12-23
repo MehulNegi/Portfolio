@@ -71,12 +71,13 @@ export function SiteHeader() {
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
-        <Link href="/" className={styles.brand} aria-label="Mehul Negi — Home">
+        <Link href="/" className={styles.brand}>
           <span className={styles.stamp} aria-hidden="true">
             銘
           </span>
           <span className={styles.brandText}>
             <span className={styles.brandName}>Mehul Negi</span>
+            <span className="srOnly"> — Home</span>
             <span className={styles.brandMeta} aria-hidden="true">
               ED.2026
             </span>

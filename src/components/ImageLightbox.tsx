@@ -50,19 +50,22 @@ export function ImageLightbox({
       } else if (slides.length > 1 && e.key === "ArrowLeft") {
         setActiveIndex((i) => (i - 1 + slides.length) % slides.length);
       } else if (e.key === "Tab" && dialogRef.current) {
-        const focusables = dialogRef.current.querySelectorAll<HTMLElement>(
-          'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
+        const focusables = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
+          )
         );
         if (focusables.length === 0) return;
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
+        e.preventDefault();
+        const idx = focusables.indexOf(document.activeElement as HTMLElement);
+        const nextIdx = e.shiftKey
+          ? idx <= 0
+            ? focusables.length - 1
+            : idx - 1
+          : idx === -1 || idx >= focusables.length - 1
+            ? 0
+            : idx + 1;
+        focusables[nextIdx].focus();
       }
     };
     window.addEventListener("keydown", onKey);

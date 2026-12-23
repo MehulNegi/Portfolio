@@ -129,10 +129,10 @@ export function CommandPalette() {
           setActiveIndex(0);
         }}
         className={styles.trigger}
-        aria-label="Open command palette"
+        aria-label="Jump — open command palette"
       >
         <span>Jump</span>
-        <kbd className={styles.kbd}>/</kbd>
+        <kbd className={styles.kbd} aria-hidden="true">/</kbd>
       </button>
 
       {open && (

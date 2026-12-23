@@ -343,7 +343,7 @@ export function ArchitectureDiagram({ project }: ArchitectureDiagramProps) {
               type="button"
               onClick={() => setOpen(true)}
               className={styles.expandBtn}
-              aria-label={`Enlarge architecture diagram for ${project.name}`}
+              aria-label={`Expand architecture diagram for ${project.name}`}
             >
               <Maximize2 size={12} aria-hidden="true" />
               <span>Expand</span>
