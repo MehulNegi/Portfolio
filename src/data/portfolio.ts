@@ -108,6 +108,7 @@ export interface ExpertiseGroup {
 
 export const SITE = {
   name: "Mehul Negi",
+  fullName: "Mehul Pundir Negi",
   handle: "MehulNegi",
   url: "https://mehulnegi.dev",
   email: "mehulnegi2008@gmail.com",
@@ -120,6 +121,17 @@ export const SITE = {
   stackOverflowUrl: "https://stackoverflow.com/users/32454055/mehul",
   orgs: ["sonamii", "NST-DEVFORGE", "Cotal-AI"],
 };
+
+export const RESUME = {
+  url: "/resume/mehul-pundir-negi-resume.pdf",
+  downloadFilename: "Mehul_Pundir_Negi_Resume.pdf",
+  label: "Résumé",
+  fileType: "PDF",
+  pages: 1,
+  sizeBytes: 90079,
+  sizeLabel: "88 KB",
+  available: true,
+} as const;
 
 export const EDUCATION_ENTRIES: EducationEntry[] = [
   {

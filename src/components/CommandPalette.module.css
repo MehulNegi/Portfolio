@@ -122,6 +122,21 @@
   color: var(--accent);
 }
 
+.itemLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.itemIcon {
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+
+.itemActive .itemIcon {
+  color: var(--accent);
+}
+
 .itemGroup {
   font-family: var(--font-mono), monospace;
   font-size: 0.68rem;

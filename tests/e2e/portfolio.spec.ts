@@ -285,6 +285,97 @@ test.describe("Functional regressions", () => {
     await expect(page.getByText("$ ghost scan")).toBeVisible();
   });
 
+  test("v3.5 résumé PDF, links, identity, JSON-LD, and command palette work", async ({
+    page,
+    request,
+  }) => {
+    const resumePath = "/resume/mehul-pundir-negi-resume.pdf";
+    const res = await request.get(resumePath);
+    expect(res.status()).toBe(200);
+    expect(res.headers()["content-type"]).toContain("application/pdf");
+    const body = await res.body();
+    expect(body.byteLength).toBe(90079);
+
+    // Homepage desktop header, hero, footer, JSON-LD, and no phone leak
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/", { waitUntil: "networkidle" });
+    const html = await page.content();
+    expect(html).not.toContain("6396068742");
+    expect(html).toContain('"name":"Mehul Pundir Negi"');
+
+    const headerResume = page
+      .locator('header nav[aria-label="Primary"] a')
+      .filter({ hasText: "Résumé" });
+    await expect(headerResume).toHaveAttribute("href", resumePath);
+    await expect(headerResume).toHaveAttribute("target", "_blank");
+    await expect(headerResume).toHaveAttribute("rel", /noopener/);
+
+    const heroResume = page
+      .locator("main a")
+      .filter({ hasText: "View résumé" })
+      .first();
+    await expect(heroResume).toHaveAttribute("href", resumePath);
+    await expect(heroResume).toHaveAttribute("target", "_blank");
+    await expect(heroResume).toHaveAttribute("rel", /noopener/);
+
+    const footer = page.locator("footer");
+    await expect(footer).toContainText("© 2026 Mehul Pundir Negi.");
+    await expect(footer).toContainText("V3.5");
+    const footerResume = footer.locator("a").filter({ hasText: "Résumé" });
+    await expect(footerResume).toHaveAttribute("href", resumePath);
+    await expect(footerResume).toHaveAttribute("target", "_blank");
+
+    // Mobile nav drawer Résumé link
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.getByRole("button", { name: "Open menu" }).click();
+    const mobileResume = page
+      .locator('#mobile-nav-drawer a')
+      .filter({ hasText: "Résumé" });
+    await expect(mobileResume).toBeVisible();
+    await expect(mobileResume).toHaveAttribute("href", resumePath);
+    await expect(mobileResume).toHaveAttribute("target", "_blank");
+    await page.keyboard.press("Escape");
+
+    // About page identity, view, and download actions
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/about", { waitUntil: "networkidle" });
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "Mehul Pundir Negi"
+    );
+    await expect(page.getByText("PDF · 1 page · 88 KB")).toBeVisible();
+    const aboutView = page.locator("aside a").filter({ hasText: "View résumé" });
+    const aboutDownload = page
+      .locator("aside a")
+      .filter({ hasText: "Download PDF" });
+    await expect(aboutView).toHaveAttribute("href", resumePath);
+    await expect(aboutView).toHaveAttribute("target", "_blank");
+    await expect(aboutDownload).toHaveAttribute("href", resumePath);
+    await expect(aboutDownload).toHaveAttribute(
+      "download",
+      "Mehul_Pundir_Negi_Resume.pdf"
+    );
+
+    // Command palette résumé search across aliases
+    for (const term of ["resume", "résumé", "cv", "curriculum vitae", "pdf"]) {
+      await page.keyboard.press("/");
+      const dialog = page.getByRole("dialog");
+      await expect(dialog).toBeVisible();
+      await page.keyboard.type(term);
+      await expect(dialog.getByText("View résumé")).toBeVisible();
+      await expect(dialog.getByText("Download résumé")).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(dialog).toHaveCount(0);
+    }
+
+    // Keyboard activation closes command palette cleanly (Download résumé)
+    await page.keyboard.press("/");
+    const dialog = page.getByRole("dialog");
+    await page.keyboard.type("download resume");
+    await expect(dialog.getByText("Download résumé")).toBeVisible();
+    await page.keyboard.press("Enter");
+    await expect(dialog).toHaveCount(0);
+  });
+
   test("command palette opens with '/', filters, and closes with Escape", async ({
     page,
   }) => {
@@ -442,6 +533,32 @@ test.describe("Visual acceptance screenshot capture (Chromium only)", () => {
         await page.waitForTimeout(250);
         await page.screenshot({
           path: path.join(SHOT_DIR, "projects-algolab-lightbox-paper-390x844.png"),
+        });
+        await page.keyboard.press("Escape");
+
+        // V3.5 acceptance captures: mobile nav, command palette, footer, PDF viewer
+        await page.goto("/", { waitUntil: "networkidle" });
+        await setTheme(page, "paper");
+        await page.getByRole("button", { name: "Open menu" }).click();
+        await page.waitForTimeout(200);
+        await page.screenshot({
+          path: path.join(SHOT_DIR, "mobile-nav-paper-390x844.png"),
+        });
+        await page.keyboard.press("Escape");
+
+        await page.setViewportSize({ width: 1440, height: 900 });
+        await page.locator("footer").scrollIntoViewIfNeeded();
+        await page.waitForTimeout(200);
+        await page.screenshot({
+          path: path.join(SHOT_DIR, "footer-paper-1440x900.png"),
+        });
+        await page.keyboard.press("/");
+        await expect(page.getByRole("dialog")).toBeVisible();
+        await page.keyboard.type("resume");
+        await expect(page.getByRole("dialog").getByText("View résumé")).toBeVisible();
+        await page.waitForTimeout(200);
+        await page.screenshot({
+          path: path.join(SHOT_DIR, "command-palette-resume-paper-1440x900.png"),
         });
         await page.keyboard.press("Escape");
       }

@@ -2,13 +2,16 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { PROJECTS } from "@/data/portfolio";
+import { Download, FileText } from "lucide-react";
+import { PROJECTS, RESUME } from "@/data/portfolio";
 import styles from "./CommandPalette.module.css";
 
 interface PaletteItem {
   id: string;
   label: string;
   group: string;
+  keywords?: string[];
+  icon?: "view-resume" | "download-resume";
   action: () => void;
 }
 
@@ -27,6 +30,31 @@ export function CommandPalette() {
       { id: "about", label: "About", group: "Page", action: () => router.push("/about") },
       { id: "oss", label: "Open Source", group: "Page", action: () => router.push("/open-source") },
       { id: "contact", label: "Contact", group: "Section", action: () => router.push("/#contact") },
+      {
+        id: "resume-view",
+        label: "View résumé",
+        group: "Document",
+        keywords: ["resume", "résumé", "cv", "curriculum vitae", "pdf", "view"],
+        icon: "view-resume",
+        action: () => {
+          window.open(RESUME.url, "_blank", "noopener,noreferrer");
+        },
+      },
+      {
+        id: "resume-download",
+        label: "Download résumé",
+        group: "Document",
+        keywords: ["resume", "résumé", "cv", "curriculum vitae", "pdf", "download"],
+        icon: "download-resume",
+        action: () => {
+          const link = document.createElement("a");
+          link.href = RESUME.url;
+          link.download = RESUME.downloadFilename;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        },
+      },
       {
         id: "theme",
         label: "Toggle Paper / Ink theme",
@@ -58,10 +86,17 @@ export function CommandPalette() {
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return items;
+    const norm = (s: string) =>
+      s
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    const nq = norm(q);
     return items.filter(
       (item) =>
-        item.label.toLowerCase().includes(q) ||
-        item.group.toLowerCase().includes(q)
+        norm(item.label).includes(nq) ||
+        norm(item.group).includes(nq) ||
+        (item.keywords?.some((kw) => norm(kw).includes(nq)) ?? false)
     );
   }, [items, query]);
 
@@ -92,9 +127,8 @@ export function CommandPalette() {
   useEffect(() => {
     if (!open) return;
     document.body.style.overflow = "hidden";
-    const t = setTimeout(() => inputRef.current?.focus(), 16);
+    inputRef.current?.focus();
     return () => {
-      clearTimeout(t);
       document.body.style.overflow = "";
     };
   }, [open]);
@@ -190,7 +224,15 @@ export function CommandPalette() {
                       idx === activeIndex ? styles.itemActive : ""
                     }`}
                   >
-                    <span>{item.label}</span>
+                    <span className={styles.itemLabel}>
+                      {item.icon === "view-resume" && (
+                        <FileText size={14} className={styles.itemIcon} aria-hidden="true" />
+                      )}
+                      {item.icon === "download-resume" && (
+                        <Download size={14} className={styles.itemIcon} aria-hidden="true" />
+                      )}
+                      <span>{item.label}</span>
+                    </span>
                     <span className={styles.itemGroup}>{item.group}</span>
                   </button>
                 ))

@@ -17,6 +17,7 @@ import {
   FLAGSHIP_PROJECTS,
   OPEN_SOURCE_PRS,
   PROJECTS,
+  RESUME,
   SITE,
 } from "@/data/portfolio";
 import { SiteHeader } from "./SiteHeader";
@@ -82,10 +83,22 @@ export function HomePageV3() {
             </p>
 
             <div className={styles.actions}>
-              <a href="#work" className={styles.primaryBtn}>
-                View selected work
-                <ArrowRight size={16} aria-hidden="true" />
-              </a>
+              <div className={styles.primaryActions}>
+                <a href="#work" className={styles.primaryBtn}>
+                  View selected work
+                  <ArrowRight size={16} aria-hidden="true" />
+                </a>
+                <a
+                  href={RESUME.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.secondaryBtn}
+                >
+                  View résumé
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                  <span className="srOnly"> (opens PDF in new tab)</span>
+                </a>
+              </div>
 
               <div className={styles.inlineLinks}>
                 <a

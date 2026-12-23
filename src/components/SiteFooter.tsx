@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CommandPalette } from "./CommandPalette";
-import { SITE } from "@/data/portfolio";
+import { RESUME, SITE } from "@/data/portfolio";
 import styles from "./SiteFooter.module.css";
 
 export function SiteFooter() {
@@ -30,6 +30,15 @@ export function SiteFooter() {
             03 Open Source
           </Link>
           <a
+            href={RESUME.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.link}
+          >
+            {RESUME.label}
+            <span className="srOnly"> (opens PDF in new tab)</span>
+          </a>
+          <a
             href={SITE.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -53,9 +62,9 @@ export function SiteFooter() {
       </div>
 
       <div className={styles.bottomBar}>
-        <span>© 2026 {SITE.name}. Verified builds &amp; public source.</span>
+        <span>© 2026 {SITE.fullName}. Verified builds &amp; public source.</span>
         <span className={styles.metaEnd}>
-          <span>V3.3</span>
+          <span>V3.5</span>
           <span aria-hidden="true">·</span>
           <span className={styles.colophonMark} aria-hidden="true">
             完

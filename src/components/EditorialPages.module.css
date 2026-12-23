@@ -741,6 +741,42 @@
   display: inline-block;
 }
 
+.idResume {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.idResumeMeta {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.idResumeActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.idResumeLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text);
+  border-bottom: 1.5px solid var(--border-strong);
+  padding-bottom: 2px;
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.idResumeLink:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
 .philosophyQuote {
   padding: clamp(20px, 3vw, 28px) 0 clamp(20px, 3vw, 28px) clamp(20px, 3vw, 32px);
   border-left: 3.5px solid var(--accent);

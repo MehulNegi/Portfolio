@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { RESUME } from "@/data/portfolio";
 import styles from "./SiteHeader.module.css";
 
 const NAV_LINKS = [
@@ -106,6 +107,23 @@ export function SiteHeader() {
                 </Link>
               );
             })}
+            <a
+              href={RESUME.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.navLink}
+            >
+              <span className={styles.navNum} aria-hidden="true">
+                05
+              </span>
+              <span>{RESUME.label}</span>
+              <ArrowUpRight
+                size={13}
+                className={styles.navExtIcon}
+                aria-hidden="true"
+              />
+              <span className="srOnly"> (opens PDF in new tab)</span>
+            </a>
           </nav>
 
           <div
@@ -192,6 +210,24 @@ export function SiteHeader() {
               </Link>
             );
           })}
+          <a
+            href={RESUME.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMenuOpen(false)}
+            className={styles.mobileLink}
+          >
+            <span className={styles.mobileLeft}>
+              <span className={styles.mobileNum} aria-hidden="true">
+                05
+              </span>
+              <span>
+                {RESUME.label}
+                <span className="srOnly"> (opens PDF in new tab)</span>
+              </span>
+            </span>
+            <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
         </nav>
       )}
 

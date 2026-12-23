@@ -43,11 +43,13 @@ export const metadata: Metadata = {
     template: `%s — ${SITE.name}`,
   },
   description: SITE.description,
+  authors: [{ name: SITE.fullName, url: SITE.url }],
+  creator: SITE.fullName,
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: `${SITE.name} — Software Developer`,
+    title: `${SITE.fullName} — Software Developer`,
     description: SITE.description,
     url: SITE.url,
     siteName: SITE.name,
@@ -56,7 +58,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE.name} — Software Developer`,
+    title: `${SITE.fullName} — Software Developer`,
     description: SITE.description,
     creator: "@mehulnegi27",
   },
@@ -91,8 +93,8 @@ const themeInitScript = `
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: SITE.name,
-  alternateName: "MehulNegi",
+  name: SITE.fullName,
+  alternateName: [SITE.name, SITE.handle],
   url: SITE.url,
   email: `mailto:${SITE.email}`,
   jobTitle: "Software Developer",

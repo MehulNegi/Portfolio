@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import { EDUCATION_ENTRIES, SITE } from "@/data/portfolio";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Download } from "lucide-react";
+import { EDUCATION_ENTRIES, RESUME, SITE } from "@/data/portfolio";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
@@ -10,7 +10,7 @@ import styles from "@/components/EditorialPages.module.css";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Background, education, engineering philosophy, and contact details for Mehul Negi — CS undergraduate in Bangalore, India.",
+    "Background, education, engineering philosophy, résumé, and contact details for Mehul Pundir Negi — CS undergraduate in Bangalore, India.",
   alternates: { canonical: "/about" },
 };
 
@@ -115,7 +115,7 @@ export default function AboutPage() {
         <header className={styles.heroHeader}>
           <div className={styles.aboutHeroGrid}>
             <div>
-              <h1 className={styles.pageTitle}>{SITE.name}</h1>
+              <h1 className={styles.pageTitle}>{SITE.fullName}</h1>
               <p className={styles.pageLead}>
                 Computer science undergraduate at Newton School of Technology in
                 Bangalore, India. I build practical software across browser
@@ -130,6 +130,10 @@ export default function AboutPage() {
                 <span className={styles.idStamp} aria-hidden="true">
                   銘
                 </span>
+              </div>
+              <div className={styles.idRow}>
+                <span className={styles.idKey}>Name</span>
+                <span className={styles.idVal}>{SITE.fullName}</span>
               </div>
               <div className={styles.idRow}>
                 <span className={styles.idKey}>Location</span>
@@ -158,6 +162,34 @@ export default function AboutPage() {
                   <span className={styles.orgToken}>@sonamii</span> (collab) ·{" "}
                   <span className={styles.orgToken}>@Cotal-AI</span> (external PRs)
                 </span>
+              </div>
+              <div className={styles.idRow}>
+                <span className={styles.idKey}>Résumé</span>
+                <div className={styles.idResume}>
+                  <span className={styles.idResumeMeta}>
+                    {RESUME.fileType} · {RESUME.pages} page · {RESUME.sizeLabel}
+                  </span>
+                  <div className={styles.idResumeActions}>
+                    <a
+                      href={RESUME.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.idResumeLink}
+                    >
+                      View résumé
+                      <ArrowUpRight size={13} aria-hidden="true" />
+                      <span className="srOnly"> (opens PDF in new tab)</span>
+                    </a>
+                    <a
+                      href={RESUME.url}
+                      download={RESUME.downloadFilename}
+                      className={styles.idResumeLink}
+                    >
+                      Download PDF
+                      <Download size={12} aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
               </div>
             </aside>
           </div>
