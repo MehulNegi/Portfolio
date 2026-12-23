@@ -20,7 +20,7 @@
   --border-strong: rgba(21, 20, 18, 0.32);
   --border-solid: #151412;
   --dot-color: rgba(21, 20, 18, 0.09);
-  --header-bg: rgba(243, 240, 230, 0.96);
+  --header-bg: rgba(243, 240, 230, 0.985);
   --backdrop: rgba(21, 20, 18, 0.54);
   --grain-opacity: 0.036;
   --shadow-focus: rgba(200, 51, 36, 0.42);
@@ -65,7 +65,7 @@
   --border-strong: rgba(239, 237, 229, 0.3);
   --border-solid: #efede5;
   --dot-color: rgba(239, 237, 229, 0.075);
-  --header-bg: rgba(19, 19, 17, 0.96);
+  --header-bg: rgba(19, 19, 17, 0.985);
   --backdrop: rgba(0, 0, 0, 0.72);
   --grain-opacity: 0.042;
   --shadow-focus: rgba(240, 90, 71, 0.48);

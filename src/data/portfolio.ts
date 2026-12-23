@@ -46,6 +46,7 @@ export interface ProjectItem {
   liveUrl?: string;
   screenshotPath?: string;
   screenshotAlt?: string;
+  screenshotFit?: "cover" | "contain";
   gallery?: ProjectGalleryItem[];
   diagramType:
     | "algolab"
@@ -58,6 +59,13 @@ export interface ProjectItem {
     | "llm-pipeline";
 }
 
+export type PullRequestPurpose =
+  | "Bug fix"
+  | "Feature"
+  | "Testing & tooling"
+  | "Documentation"
+  | "Community";
+
 export interface PullRequestItem {
   id: string;
   repo: string;
@@ -65,9 +73,15 @@ export interface PullRequestItem {
   title: string;
   url: string;
   category: "Major OSS" | "AI & Robotics" | "Community";
+  purpose: PullRequestPurpose;
   impactTag: string;
   status: "Merged";
+  mergedAt: string;
+  filesChanged: number;
+  additions: number;
+  deletions: number;
   featured?: boolean;
+  highlight?: boolean;
   problem: string;
   outcome: string;
 }
@@ -534,7 +548,7 @@ export const PROJECTS: ProjectItem[] = [
     contribution:
       "Sole creator of the streaming client, prompt analyzer, telemetry display, and code snippet generator.",
     verification: [
-      "Zero build step required — runs directly from static HTML/CSS/JS source.",
+      "Zero build step required — deployed live on GitHub Pages at mehulnegi.github.io/llm-playground (HTTP 200).",
     ],
     limitations: [
       "Browser-side API keys restrict this tool to personal experimentation rather than shared multi-user deployments.",
@@ -545,6 +559,10 @@ export const PROJECTS: ProjectItem[] = [
     languages: [{ name: "HTML", pct: 100 }],
     stack: ["HTML5", "CSS3", "JavaScript", "Groq API", "SSE"],
     githubUrl: "https://github.com/MehulNegi/llm-playground",
+    liveUrl: "https://mehulnegi.github.io/llm-playground/",
+    screenshotPath: "/images/projects/llm-playground.png",
+    screenshotAlt:
+      "LLM Playground workbench showing model selector, Groq parameters sidebar, few-shot prompt editor, prompt analysis breakdown, and latency telemetry panels",
     diagramType: "llm-playground",
   },
   {
@@ -584,7 +602,7 @@ export const PROJECTS: ProjectItem[] = [
     contribution:
       "Sole creator of the tokenizer, embedding comparison pipeline, projection math, and 3D visualization interface.",
     verification: [
-      "Runs entirely client-side as a single `index.html` file with zero API keys.",
+      "Runs entirely client-side as a single index.html file — deployed live on GitHub Pages at mehulnegi.github.io/llm-pipeline-explorer (HTTP 200).",
     ],
     limitations: [
       "Initial browser download of the Transformers.js model weights depends on network speed before caching locally.",
@@ -595,6 +613,11 @@ export const PROJECTS: ProjectItem[] = [
     languages: [{ name: "HTML", pct: 100 }],
     stack: ["JavaScript", "Transformers.js", "Plotly.js", "HTML5"],
     githubUrl: "https://github.com/MehulNegi/llm-pipeline-explorer",
+    liveUrl: "https://mehulnegi.github.io/llm-pipeline-explorer/",
+    screenshotPath: "/images/projects/llm-pipeline-explorer.png",
+    screenshotAlt:
+      "LLM Pipeline Explorer interactive 3D Plotly embedding scatter plot alongside the closest sentence pairs cosine similarity table",
+    screenshotFit: "contain",
     diagramType: "llm-pipeline",
   },
 ];
@@ -611,13 +634,19 @@ export const OPEN_SOURCE_PRS: PullRequestItem[] = [
     title: "fix(cli): name a remedy the seed-store refusal actually accepts",
     url: "https://github.com/Cotal-AI/Cotal/pull/2490",
     category: "AI & Robotics",
+    purpose: "Bug fix",
     impactTag: "CLI Fix",
     status: "Merged",
+    mergedAt: "2026-10-07",
+    filesChanged: 7,
+    additions: 48,
+    deletions: 7,
     featured: true,
+    highlight: true,
     problem:
       "The seed-store refusal message suggested a remedy flag/action that the CLI itself rejected.",
     outcome:
-      "Updated the error message so the suggested remedy matches what the refusal handler actually accepts.",
+      "Updated the error message and related files so the suggested remedy matches what the refusal handler actually accepts.",
   },
   {
     id: "hflow-492",
@@ -626,13 +655,19 @@ export const OPEN_SOURCE_PRS: PullRequestItem[] = [
     title: "fix: validate camera FPS thresholds",
     url: "https://github.com/Hebbian-Robotics/hflow/pull/492",
     category: "AI & Robotics",
+    purpose: "Bug fix",
     impactTag: "Robotics",
     status: "Merged",
+    mergedAt: "2026-09-10",
+    filesChanged: 2,
+    additions: 72,
+    deletions: 4,
     featured: true,
+    highlight: true,
     problem:
       "Invalid camera FPS threshold values were not properly validated before use.",
     outcome:
-      "Added explicit threshold validation to prevent malformed camera frame-rate configurations.",
+      "Added explicit threshold validation to reject malformed camera frame-rate configurations.",
   },
   {
     id: "stdlib-14926",
@@ -641,11 +676,16 @@ export const OPEN_SOURCE_PRS: PullRequestItem[] = [
     title: "chore: fix EditorConfig lint errors",
     url: "https://github.com/stdlib-js/stdlib/pull/14926",
     category: "Major OSS",
+    purpose: "Testing & tooling",
     impactTag: "Linting",
     status: "Merged",
+    mergedAt: "2026-09-15",
+    filesChanged: 1,
+    additions: 11,
+    deletions: 11,
     featured: true,
     problem:
-      "Repository files failed EditorConfig formatting checks in stdlib's strict lint suite.",
+      "Repository file failed EditorConfig formatting checks in stdlib's strict lint suite.",
     outcome:
       "Resolved EditorConfig lint errors to restore repository formatting conformance.",
   },
@@ -656,8 +696,13 @@ export const OPEN_SOURCE_PRS: PullRequestItem[] = [
     title: "fix(curriculum): format business card lab",
     url: "https://github.com/freeCodeCamp/freeCodeCamp/pull/70318",
     category: "Major OSS",
+    purpose: "Testing & tooling",
     impactTag: "Curriculum",
     status: "Merged",
+    mergedAt: "2026-09-23",
+    filesChanged: 1,
+    additions: 51,
+    deletions: 51,
     featured: true,
     problem:
       "Formatting inconsistency inside the curriculum business card lab instructions.",
@@ -671,12 +716,17 @@ export const OPEN_SOURCE_PRS: PullRequestItem[] = [
     title: "docs(cli): say what running from a dev clone needs",
     url: "https://github.com/Cotal-AI/Cotal/pull/2383",
     category: "AI & Robotics",
+    purpose: "Documentation",
     impactTag: "Docs",
     status: "Merged",
+    mergedAt: "2026-10-10",
+    filesChanged: 3,
+    additions: 32,
+    deletions: 4,
     problem:
       "CLI documentation omitted requirements needed when running directly from a development clone.",
     outcome:
-      "Clarified local dev-clone setup requirements for contributors.",
+      "Clarified local dev-clone setup requirements across 3 documentation files.",
   },
   {
     id: "avoid-ai-192",
@@ -685,12 +735,18 @@ export const OPEN_SOURCE_PRS: PullRequestItem[] = [
     title: "ci: run detector tests for CLI changes",
     url: "https://github.com/conorbronsdon/avoid-ai-writing/pull/192",
     category: "AI & Robotics",
+    purpose: "Testing & tooling",
     impactTag: "CI / Tests",
     status: "Merged",
+    mergedAt: "2026-09-12",
+    filesChanged: 1,
+    additions: 6,
+    deletions: 0,
+    highlight: true,
     problem:
       "CLI-only pull requests did not trigger the detector test suite in CI.",
     outcome:
-      "Expanded CI path triggers so CLI changes run detector regression checks.",
+      "Expanded CI path triggers so CLI changes run detector regression checks automatically.",
   },
   {
     id: "archive-216",
@@ -699,12 +755,17 @@ export const OPEN_SOURCE_PRS: PullRequestItem[] = [
     title: "fix: limit search query length",
     url: "https://github.com/amponce/archive-movie-browser/pull/216",
     category: "Major OSS",
+    purpose: "Bug fix",
     impactTag: "Input Safety",
     status: "Merged",
+    mergedAt: "2026-09-22",
+    filesChanged: 4,
+    additions: 23,
+    deletions: 3,
     problem:
       "Unbounded search query inputs could be submitted to the archive browser.",
     outcome:
-      "Added a search query length limit to guard input handling.",
+      "Added a search query length limit across 4 files to guard input handling.",
   },
   {
     id: "archive-141",
@@ -713,8 +774,13 @@ export const OPEN_SOURCE_PRS: PullRequestItem[] = [
     title: "docs: add changelog",
     url: "https://github.com/amponce/archive-movie-browser/pull/141",
     category: "Major OSS",
+    purpose: "Documentation",
     impactTag: "Docs",
     status: "Merged",
+    mergedAt: "2026-09-21",
+    filesChanged: 3,
+    additions: 91,
+    deletions: 1,
     problem:
       "Repository lacked a centralized changelog documenting releases and changes.",
     outcome:
@@ -727,8 +793,13 @@ export const OPEN_SOURCE_PRS: PullRequestItem[] = [
     title: "fix: add missing routes to sitemap",
     url: "https://github.com/NST-DEVFORGE/DevForge/pull/151",
     category: "Community",
+    purpose: "Bug fix",
     impactTag: "SEO / Web",
     status: "Merged",
+    mergedAt: "2026-09-23",
+    filesChanged: 1,
+    additions: 2,
+    deletions: 0,
     problem:
       "Several live routes were absent from the generated club portal sitemap.",
     outcome:
@@ -741,8 +812,13 @@ export const OPEN_SOURCE_PRS: PullRequestItem[] = [
     title: "feat: display pomodoro sessions based on estimate",
     url: "https://github.com/anoopcodehack/DevBoard/pull/495",
     category: "Community",
+    purpose: "Feature",
     impactTag: "Feature",
     status: "Merged",
+    mergedAt: "2026-09-01",
+    filesChanged: 1,
+    additions: 26,
+    deletions: 1,
     problem:
       "Task estimates did not translate into visible Pomodoro session counts.",
     outcome:
@@ -755,12 +831,17 @@ export const OPEN_SOURCE_PRS: PullRequestItem[] = [
     title: "Updated the README file",
     url: "https://github.com/sonamii/next-bench/pull/34",
     category: "Community",
+    purpose: "Documentation",
     impactTag: "Docs",
     status: "Merged",
+    mergedAt: "2026-08-27",
+    filesChanged: 1,
+    additions: 0,
+    deletions: 10,
     problem:
-      "Repository README needed clearer project documentation.",
+      "Repository README contained outdated text that needed cleanup.",
     outcome:
-      "Updated the Next-Bench README for contributors and visitors.",
+      "Trimmed outdated content from the Next-Bench README.",
   },
   {
     id: "workbook-31",
@@ -769,8 +850,13 @@ export const OPEN_SOURCE_PRS: PullRequestItem[] = [
     title: "Sign the workbook: Mehul Negi",
     url: "https://github.com/NST-DEVFORGE/workbook/pull/31",
     category: "Community",
-    impactTag: "Community",
+    purpose: "Community",
+    impactTag: "Milestone",
     status: "Merged",
+    mergedAt: "2026-09-22",
+    filesChanged: 1,
+    additions: 6,
+    deletions: 0,
     problem: "Onboarding contribution to the NST DevForge member workbook.",
     outcome: "Added entry to the club workbook.",
   },
@@ -781,8 +867,13 @@ export const OPEN_SOURCE_PRS: PullRequestItem[] = [
     title: "Add Mehul Negi to Contributors list",
     url: "https://github.com/firstcontributions/first-contributions/pull/125305",
     category: "Community",
+    purpose: "Community",
     impactTag: "Milestone",
     status: "Merged",
+    mergedAt: "2026-09-22",
+    filesChanged: 1,
+    additions: 1,
+    deletions: 0,
     problem: "First open-source workflow practice PR.",
     outcome: "Added contributor entry via fork → branch → PR workflow.",
   },
@@ -793,8 +884,13 @@ export const OPEN_SOURCE_PRS: PullRequestItem[] = [
     title: "Added my profile",
     url: "https://github.com/ssagar1999/our-dev-wall/pull/4",
     category: "Community",
-    impactTag: "Community",
+    purpose: "Community",
+    impactTag: "Milestone",
     status: "Merged",
+    mergedAt: "2026-08-21",
+    filesChanged: 1,
+    additions: 7,
+    deletions: 0,
     problem: "Community developer wall profile submission.",
     outcome: "Added profile card to the shared directory.",
   },
@@ -886,9 +982,12 @@ export const CURRENT_WORK = [
   },
 ];
 
+export const HIGHLIGHTED_PRS = OPEN_SOURCE_PRS.filter((pr) => pr.highlight);
+
 export const EXPLORING_TOPICS = [
   "Running Python and Java cleanly inside isolated browser Web Workers",
-  "Designing transactional outbox pipelines to prevent overselling",
+  "Preventing overselling with concurrency-safe database inventory reservations",
+  "Guaranteeing reliable event propagation via a PostgreSQL transactional outbox",
   "Integrating local LLM inference with Ollama into developer CLIs",
-  "Lessons from shipping small, accurate open-source pull requests",
+  "Writing small, accurate, verifiable pull requests across public repositories",
 ];

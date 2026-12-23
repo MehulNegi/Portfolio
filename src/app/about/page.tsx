@@ -1,22 +1,97 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import {
-  EDUCATION_ENTRIES,
-  EXPLORING_TOPICS,
-  SITE,
-} from "@/data/portfolio";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { EDUCATION_ENTRIES, SITE } from "@/data/portfolio";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
-import styles from "@/components/InnerPage.module.css";
+import styles from "@/components/EditorialPages.module.css";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Background, education, engineering approach, and contact details for Mehul Negi — CS undergraduate in Bangalore, India.",
+    "Background, education, engineering philosophy, and contact details for Mehul Negi — CS undergraduate in Bangalore, India.",
   alternates: { canonical: "/about" },
 };
+
+const INTEREST_LINKS = [
+  {
+    topic: "Running real Python & Java inside browser Web Workers",
+    label: "AlgoLab",
+    href: "/projects/algolab",
+  },
+  {
+    topic: "Concurrency-safe reservations & event-driven inventory sync",
+    label: "Shelf-Sync",
+    href: "/projects/shelf-sync",
+  },
+  {
+    topic: "Local-first AI CLIs & AST mutation testing",
+    label: "Ghost-PR",
+    href: "/projects/ghost-pr",
+  },
+  {
+    topic: "Inspecting raw LLM SSE streams & 3D vector similarity",
+    label: "AI labs",
+    href: "/projects/llm-pipeline-explorer",
+  },
+  {
+    topic: "Verified upstream fixes in public repositories",
+    label: "Open Source",
+    href: "/open-source",
+  },
+];
+
+const JOURNEY_TIMELINE = [
+  {
+    period: "Completed",
+    title: EDUCATION_ENTRIES[1].institution,
+    detail: EDUCATION_ENTRIES[1].degree,
+    current: false,
+  },
+  {
+    period: "2026 – 2030",
+    title: EDUCATION_ENTRIES[0].institution,
+    detail: `${EDUCATION_ENTRIES[0].degree}. ${EDUCATION_ENTRIES[0].note ?? ""}`,
+    current: true,
+  },
+  {
+    period: "Aug – Oct 2026",
+    title: "Open source contributions",
+    detail:
+      "14 merged pull requests across Cotal-AI/Cotal, Hebbian-Robotics/hflow, stdlib-js/stdlib, freeCodeCamp, and developer tooling repositories.",
+    current: false,
+  },
+  {
+    period: "2026",
+    title: "Shipped builds & hackathons",
+    detail:
+      "Built AlgoLab, Ghost-PR, AniView, LLM Playground, and LLM Pipeline Explorer, and collaborated on Shelf-Sync, Next-Bench, and Kyrenis.",
+    current: false,
+  },
+];
+
+const OUTSIDE_CODE = [
+  {
+    num: "01",
+    title: "Anime & visual storytelling",
+    body: "Tracking shows and typography-heavy print aesthetics inspired both the Paper/Ink design system and AniView.",
+    linkLabel: "See AniView (Centaurus27)",
+    href: "/projects/aniview",
+  },
+  {
+    num: "02",
+    title: "Video games",
+    body: "Drawn to responsive game feel, tight feedback loops, and crisp UI states — habits that carry straight into interactive web tools.",
+  },
+  {
+    num: "03",
+    title: "Personal software craft",
+    body: "Tinkering with zero-dependency browser tools, local LLM workflows, and keyboard-first native macOS experiments.",
+    linkLabel: "Explore LLM Playground",
+    href: "/projects/llm-playground",
+  },
+];
 
 export default function AboutPage() {
   return (
@@ -24,97 +99,226 @@ export default function AboutPage() {
       <SiteHeader />
 
       <main id="main-content" className={styles.main}>
-        <Link href="/" className={styles.backLink}>
-          <ArrowLeft size={14} aria-hidden="true" />
-          Back home
-        </Link>
+        <div className={styles.topRow}>
+          <Link href="/" className={styles.backLink}>
+            <ArrowLeft size={14} aria-hidden="true" />
+            Back home
+          </Link>
+          <div className={styles.chapterRail}>
+            <span className={styles.chapterNum}>02</span>
+            <span className={styles.chapterLine} aria-hidden="true" />
+            <span className={styles.chapterLabel}>ABOUT &amp; PROFILE · ED.2026</span>
+          </div>
+        </div>
 
-        <header className={styles.pageHeader}>
-          <h1 className={styles.pageTitle}>Mehul Negi</h1>
-          <p className={styles.pageLead}>
-            Computer science undergraduate at Newton School of Technology in
-            Bangalore, India. I build practical software across browser
-            execution runtimes, backend systems, local-first AI tools, and
-            native macOS apps.
-          </p>
-        </header>
-
-        <article className={styles.csBody}>
-          <section className={styles.csRow}>
-            <h2 className={styles.csHeading}>Background</h2>
+        {/* Expressive Editorial Intro + Identity Specimen Plate */}
+        <header className={styles.heroHeader}>
+          <div className={styles.aboutHeroGrid}>
             <div>
-              <p className={styles.csProse}>
-                I got drawn into engineering by wanting to understand how tools
-                actually work beneath the interface — running real Python and
-                Java code inside Web Workers instead of faking animations, using
-                a PostgreSQL transactional outbox instead of hoping dual writes
-                stay in sync, and inspecting raw LLM SSE streams with zero
-                frameworks.
-              </p>
-              <p className={styles.csProse} style={{ marginTop: 14 }}>
-                I collaborate in public through GitHub across @sonamii,
-                @NST-DEVFORGE, and @Cotal-AI, and I value clean, accurate
-                upstream fixes as much as greenfield projects.
+              <h1 className={styles.pageTitle}>{SITE.name}</h1>
+              <p className={styles.pageLead}>
+                Computer science undergraduate at Newton School of Technology in
+                Bangalore, India. I build practical software across browser
+                execution runtimes, backend systems, local-first AI tools, and
+                native macOS interfaces.
               </p>
             </div>
-          </section>
 
-          <section className={styles.csRow}>
-            <h2 className={styles.csHeading}>Education</h2>
-            <ul className={styles.csList}>
-              {EDUCATION_ENTRIES.map((edu) => (
-                <li key={edu.id} className={styles.csListItem}>
-                  <strong style={{ color: "var(--text)" }}>
-                    {edu.institution}
-                  </strong>{" "}
-                  — {edu.degree} ({edu.period})
-                  {edu.note ? ` · ${edu.note}` : ""}
-                </li>
-              ))}
-            </ul>
-          </section>
+            <aside className={styles.idPlate} aria-label="Profile summary">
+              <div className={styles.idPlateHeader}>
+                <span>PROFILE · RECORD</span>
+                <span className={styles.idStamp} aria-hidden="true">
+                  銘
+                </span>
+              </div>
+              <div className={styles.idRow}>
+                <span className={styles.idKey}>Location</span>
+                <span className={styles.idVal}>{SITE.location}</span>
+              </div>
+              <div className={styles.idRow}>
+                <span className={styles.idKey}>Program</span>
+                <span className={styles.idVal}>
+                  B.Tech CS, AI &amp; Machine Learning
+                </span>
+              </div>
+              <div className={styles.idRow}>
+                <span className={styles.idKey}>Period</span>
+                <span className={styles.idVal}>2026 – 2030 (Current)</span>
+              </div>
+              <div className={styles.idRow}>
+                <span className={styles.idKey}>Orgs</span>
+                <span className={styles.idVal}>
+                  {SITE.orgs.map((o, idx) => (
+                    <span key={o}>
+                      {idx > 0 ? " · " : ""}
+                      <span className={styles.orgToken}>@{o}</span>
+                    </span>
+                  ))}
+                </span>
+              </div>
+            </aside>
+          </div>
+        </header>
 
-          <section className={styles.csRow}>
-            <h2 className={styles.csHeading}>Currently exploring</h2>
-            <ul className={styles.csList}>
-              {EXPLORING_TOPICS.map((topic) => (
-                <li key={topic} className={styles.csListItem}>
-                  {topic}
-                </li>
-              ))}
-            </ul>
-          </section>
+        {/* Engineering Philosophy Statement */}
+        <section className={styles.section} aria-label="Engineering philosophy">
+          <blockquote className={styles.philosophyQuote}>
+            Understand what happens beneath the interface — run real code inside
+            workers, keep writes consistent at the database boundary, and
+            document trade-offs honestly.
+          </blockquote>
+        </section>
 
-          <section className={styles.csRow}>
-            <h2 className={styles.csHeading}>Outside code</h2>
-            <p className={styles.csProse}>
-              When I&apos;m away from the editor, I spend time watching anime,
-              playing video games, and refining personal tools around them.
-            </p>
-          </section>
-
-          <section id="contact" className={styles.csRow}>
-            <h2 className={styles.csHeading}>Contact</h2>
+        {/* Narrative + Connected Interests */}
+        <section className={styles.section} aria-labelledby="background-heading">
+          <div className={styles.aboutTwoCol}>
             <div>
-              <p className={styles.csProse}>
-                Feel free to reach out for collaborations, open-source work,
+              <div className={styles.subHeader}>
+                <h2 id="background-heading" className={styles.subHeading}>
+                  How I build
+                </h2>
+              </div>
+              <p className={styles.prose}>
+                I got drawn into engineering by wanting to see how tools work
+                underneath the UI — running real Python and Java implementations
+                inside Web Workers instead of faking animations, separating
+                database reservation safety from asynchronous event propagation,
+                and inspecting raw LLM SSE streams without frameworks.
+              </p>
+              <p className={styles.prose}>
+                I collaborate in public on GitHub across{" "}
+                <strong>@sonamii</strong>, <strong>@NST-DEVFORGE</strong>, and{" "}
+                <strong>@Cotal-AI</strong>, treating small, verified upstream
+                fixes with the same care as greenfield builds.
+              </p>
+
+              {/* Accurate technical distinction: reservations vs transactional outbox */}
+              <div className={styles.distinctionGrid}>
+                <div className={styles.distinctionCard}>
+                  <span className={styles.distinctionTag}>Correctness</span>
+                  <h3 className={styles.distinctionTitle}>
+                    Concurrency-safe reservations
+                  </h3>
+                  <p className={styles.distinctionBody}>
+                    Database-layer 30-second holds prevent concurrent shoppers
+                    from claiming the same unit and stop overselling.
+                  </p>
+                </div>
+                <div className={styles.distinctionCard}>
+                  <span className={styles.distinctionTag}>Consistency</span>
+                  <h3 className={styles.distinctionTitle}>
+                    Transactional outbox
+                  </h3>
+                  <p className={styles.distinctionBody}>
+                    Commits inventory changes and outgoing event records in one
+                    PostgreSQL transaction so Kafka and OpenSearch stay reliably
+                    synced without dual-write drift.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div className={styles.subHeader}>
+                <h2 className={styles.subHeading}>Current interests</h2>
+              </div>
+              <div className={styles.interestGrid}>
+                {INTEREST_LINKS.map((item) => (
+                  <Link
+                    key={item.topic}
+                    href={item.href}
+                    className={styles.interestLinkRow}
+                  >
+                    <span className={styles.interestTitle}>{item.topic}</span>
+                    <span className={styles.interestProject}>
+                      {item.label}
+                      <ArrowRight size={12} aria-hidden="true" />
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Education & Journey Timeline */}
+        <section className={styles.section} aria-labelledby="journey-heading">
+          <div className={styles.subHeader}>
+            <h2 id="journey-heading" className={styles.subHeading}>
+              Education &amp; path so far
+            </h2>
+            <span className={styles.subMeta}>VERIFIED MILESTONES</span>
+          </div>
+
+          <div className={styles.timeline}>
+            {JOURNEY_TIMELINE.map((item) => (
+              <div key={item.title} className={styles.timelineItem}>
+                <span
+                  className={`${styles.timelineDot} ${
+                    item.current ? styles.timelineDotAccent : ""
+                  }`}
+                  aria-hidden="true"
+                />
+                <div className={styles.timelinePeriod}>
+                  <span>{item.period}</span>
+                  {item.current && (
+                    <span className={styles.timelineBadge}>CURRENT</span>
+                  )}
+                </div>
+                <h3 className={styles.timelineTitle}>{item.title}</h3>
+                <p className={styles.timelineSub}>{item.detail}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Expressive Outside Code Shelf */}
+        <section className={styles.sectionNoBorder} aria-labelledby="outside-heading">
+          <div className={styles.subHeader}>
+            <h2 id="outside-heading" className={styles.subHeading}>
+              Outside code
+            </h2>
+            <span className={styles.subMeta}>OFF-SCREEN</span>
+          </div>
+
+          <div className={styles.outsideGrid}>
+            {OUTSIDE_CODE.map((card) => (
+              <div key={card.num} className={styles.outsideCard}>
+                <span className={styles.outsideNum}>{card.num}</span>
+                <h3 className={styles.outsideTitle}>{card.title}</h3>
+                <p className={styles.outsideBody}>{card.body}</p>
+                {card.href && card.linkLabel && (
+                  <Link href={card.href} className={styles.outsideLink}>
+                    {card.linkLabel}
+                    <ArrowRight size={12} aria-hidden="true" />
+                  </Link>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Closing Contact Band */}
+        <section
+          id="contact"
+          className={styles.closingBand}
+          aria-labelledby="about-contact-heading"
+        >
+          <div className={styles.closingRow}>
+            <div>
+              <h2 id="about-contact-heading" className={styles.closingTitle}>
+                Let&apos;s build something worth shipping.
+              </h2>
+              <p className={styles.closingText}>
+                Reach out for collaborations, open-source contributions,
                 hackathons, or software engineering conversations.
               </p>
-              <div className={styles.btnRow}>
-                <a href={`mailto:${SITE.email}`} className={styles.primaryBtn}>
-                  Email Mehul
-                  <ArrowUpRight size={15} aria-hidden="true" />
-                </a>
-                <CopyEmailButton
-                  email={SITE.email}
-                  className={styles.secondaryBtn}
-                  label={SITE.email}
-                />
+              <div className={styles.closingLinks}>
                 <a
                   href={SITE.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={styles.secondaryBtn}
+                  className={styles.closingInlineLink}
                 >
                   GitHub
                   <ArrowUpRight size={14} aria-hidden="true" />
@@ -123,15 +327,39 @@ export default function AboutPage() {
                   href={SITE.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={styles.secondaryBtn}
+                  className={styles.closingInlineLink}
                 >
                   LinkedIn
                   <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
+                <a
+                  href={SITE.xUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.closingInlineLink}
+                >
+                  X
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
               </div>
             </div>
-          </section>
-        </article>
+
+            <div className={styles.closingActions}>
+              <a
+                href={`mailto:${SITE.email}`}
+                className={styles.closingPrimaryBtn}
+              >
+                Email Mehul
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+              <CopyEmailButton
+                email={SITE.email}
+                className={styles.closingSecondaryBtn}
+                label={SITE.email}
+              />
+            </div>
+          </div>
+        </section>
       </main>
 
       <SiteFooter />

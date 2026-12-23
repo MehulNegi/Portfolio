@@ -21,12 +21,17 @@ export function ProjectVisual({
   }`;
 
   if (project.screenshotPath) {
+    const isContain = project.screenshotFit === "contain";
     return (
-      <div className={frameClass}>
+      <div
+        className={`${frameClass} ${isContain ? styles.frameContain : ""}`}
+      >
         <img
           src={project.screenshotPath}
           alt={project.screenshotAlt ?? `${project.name} application interface`}
-          className={styles.screenshot}
+          className={`${styles.screenshot} ${
+            isContain ? styles.screenshotContain : ""
+          }`}
           loading={priority ? "eager" : "lazy"}
           decoding="async"
         />
