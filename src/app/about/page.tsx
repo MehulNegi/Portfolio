@@ -23,12 +23,12 @@ const INTERESTS_LEARNING = [
   {
     title: "Full-stack Development",
     description:
-      "Learning how frontend and backend technologies work together to create complete web applications.",
+      "Seeing how frontend and backend technologies connect to create complete web applications.",
   },
   {
     title: "Artificial Intelligence",
     description:
-      "Exploring AI models, developer tools, and practical applications of artificial intelligence.",
+      "Working with AI models, developer tools, and practical applications of artificial intelligence.",
   },
   {
     title: "Data Structures & Algorithms",
@@ -38,16 +38,16 @@ const INTERESTS_LEARNING = [
   {
     title: "Open-source Software",
     description:
-      "Learning from existing projects and contributing to public repositories where possible.",
+      "Reading existing codebases and contributing small fixes to public repositories where possible.",
   },
   {
     title: "Native macOS Development",
-    description: "Experimenting with applications and tools for macOS.",
+    description: "Building small prototype apps and utilities for macOS.",
   },
   {
     title: "UI/UX Design",
     description:
-      "Exploring intuitive interfaces, visual design, and better user experiences.",
+      "Paying attention to intuitive interfaces, visual hierarchy, and smoother user experiences.",
   },
 ];
 
@@ -159,17 +159,17 @@ export default function AboutPage() {
           </div>
           <p className={styles.prose}>
             I&apos;m currently in the early stages of my journey as a developer.
-            I enjoy learning through hands-on projects, experimenting with new
-            technologies, and understanding how software works.
+            I learn best through hands-on projects, trying out new tools, and
+            understanding how software works.
           </p>
           <p className={styles.prose}>
             I&apos;ve worked on web applications, educational tools, AI
-            experiments, and hackathon projects, both independently and as part
+            prototypes, and hackathon projects, both independently and as part
             of a team.
           </p>
           <p className={styles.prose}>
             I use documentation, open-source resources, and AI-assisted
-            development tools to explore ideas, build prototypes, and improve my
+            development tools to test ideas, build prototypes, and strengthen my
             understanding of programming.
           </p>
         </section>

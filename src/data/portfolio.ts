@@ -224,7 +224,7 @@ export const BEYOND_CODING: BeyondCodingItem[] = [
     id: "anime",
     title: "Anime",
     description:
-      "I enjoy watching anime and exploring different stories, characters, and animation styles.",
+      "I enjoy watching anime and appreciating different stories, characters, and animation styles.",
     linkLabel: "AniView",
     href: "/projects/aniview",
     enabled: true,
@@ -239,7 +239,7 @@ export const BEYOND_CODING: BeyondCodingItem[] = [
     id: "technology",
     title: "Technology",
     description:
-      "I enjoy exploring new software, hardware, operating systems, and interesting technologies.",
+      "I enjoy keeping up with new software, hardware, operating systems, and interesting technologies.",
     enabled: true,
   },
   {
@@ -247,7 +247,7 @@ export const BEYOND_CODING: BeyondCodingItem[] = [
     id: "photography",
     title: "Photography & Videography",
     description:
-      "I enjoy experimenting with photography, video recording, editing, and color grading.",
+      "I enjoy photography, video recording, editing, and color grading.",
     enabled: true,
   },
 ];
@@ -262,7 +262,7 @@ export const PROJECTS: ProjectItem[] = [
     featuredRank: 1,
     status: "In Development",
     year: "2026",
-    role: "Personal Project (AI-assisted development)",
+    role: "Personal Project",
     tagline:
       "Multi-language algorithm visualizer that executes real TypeScript, Python, and Java inside browser Web Workers.",
     challenge:
@@ -491,7 +491,7 @@ export const PROJECTS: ProjectItem[] = [
     featuredRank: 2,
     status: "Shipped",
     year: "2026",
-    role: "Personal Project (AI-assisted development)",
+    role: "Personal Project",
     tagline:
       "AniList profile viewer powered by GraphQL with runtime color theming derived from each user's profile.",
     challenge:
@@ -521,7 +521,7 @@ export const PROJECTS: ProjectItem[] = [
       "Personal project developed with AI-assisted tools to learn GraphQL query design, data normalization, dynamic CSS accent theming, and responsive collection filtering.",
     verification: [
       "Deployment reachable at ani-view.vercel.app (HTTP 200, zero failed GraphQL requests during lookup).",
-      "Demonstration lookup using public AniList profile Centaurus27 returned 419 titles, 8,099 episodes, and 8.15 mean score (profile-specific demo data, not platform-wide metrics).",
+      "A public AniList profile (Centaurus27) was used to demonstrate collection retrieval, filtering, and profile-based theming.",
     ],
     limitations: [
       "Read-only viewer for public profiles; authenticated list editing is intentionally out of scope.",
@@ -539,7 +539,7 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: "https://ani-view.vercel.app",
     screenshotPath: "/images/projects/aniview-collection.webp",
     screenshotAlt:
-      "AniView collection view for public AniList user Centaurus27 showing 419 titles, 8,099 episodes, 8.15 mean score, dynamic purple accent theme, status tabs, format filters, and anime poster grid",
+      "AniView collection view for a public AniList profile showing dynamic purple accent theme, status tabs, format filters, and anime poster grid",
     screenshotCaption:
       "Public AniList lookup for Centaurus27 (demonstration profile data) showing runtime profile-based accent theming, watch-status tabs, format filters, and collection cards.",
     screenshotWidth: 2000,
@@ -672,7 +672,7 @@ export const PROJECTS: ProjectItem[] = [
     categoryLabel: "AI Lab · Zero-Dependency Tool",
     status: "Experimental",
     year: "2026",
-    role: "Personal Project (AI-assisted development)",
+    role: "Personal Project",
     tagline:
       "Zero-dependency browser workbench for Groq SSE streaming, prompt engineering analysis, and live token telemetry.",
     challenge:
@@ -731,7 +731,7 @@ export const PROJECTS: ProjectItem[] = [
     categoryLabel: "AI Lab · Interactive Visualizer",
     status: "Experimental",
     year: "2026",
-    role: "Personal Project (AI-assisted development)",
+    role: "Personal Project",
     tagline:
       "Single-file client-side lab for exploring tokenization, trigram vs. semantic embeddings, and 3D vector similarity.",
     challenge:
@@ -1114,17 +1114,17 @@ export const EXPERTISE_GROUPS: ExpertiseGroup[] = [
 export const CURRENT_WORK = [
   {
     title: "AlgoLab",
-    note: "Exploring algorithm visualization and programming education.",
+    note: "Working on algorithm visualization and programming education.",
     href: "/projects/algolab",
     linkLabel: "View project",
   },
   {
     title: "Native macOS Development",
-    note: "Experimenting with native applications and AI-assisted tools.",
+    note: "Prototyping native applications with AI-assisted tools.",
   },
   {
     title: "Open Source",
-    note: "Learning from public repositories and contributing where possible.",
+    note: "Contributing fixes and documentation to public repositories where possible.",
     href: "/open-source",
     linkLabel: "View contributions",
   },

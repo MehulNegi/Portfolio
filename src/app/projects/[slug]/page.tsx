@@ -30,38 +30,38 @@ const PROJECT_STATS: Record<string, { value: string; label: string }[]> = {
   ],
   "shelf-sync": [
     { value: "30s", label: "DB cart reservation hold" },
-    { value: "59 / 22", label: "Commit split (Mehul / Umair)" },
-    { value: "04", label: "Sync pipeline stages" },
+    { value: "Outbox", label: "Transactional Kafka sync" },
+    { value: "Multi-city", label: "Storefront & shopkeeper UI" },
   ],
   "next-bench": [
-    { value: "21", label: "Commits by Mehul Negi" },
+    { value: "Next 16", label: "React 19 & TypeScript" },
+    { value: "Drizzle", label: "Typed PostgreSQL queries" },
     { value: "MIT", label: "Open-source license" },
-    { value: "Next 16", label: "Framework stack" },
   ],
   aniview: [
-    { value: "419", label: "Titles (demo: Centaurus27)" },
-    { value: "8,099", label: "Episodes (demo profile)" },
-    { value: "GraphQL", label: "Live AniList API" },
+    { value: "GraphQL", label: "Live AniList integration" },
+    { value: "Dynamic", label: "Profile-based theming" },
+    { value: "Anime & Manga", label: "Collection browsing" },
   ],
   "ghost-pr": [
-    { value: "100%", label: "Local execution" },
-    { value: "11 / 1", label: "Commit split (Mehul / Init)" },
+    { value: "Local CLI", label: "Diff scan & pytest runner" },
+    { value: "AST", label: "Isolated mutation testing" },
     { value: "MIT", label: "Open-source license" },
   ],
   kyrenis: [
-    { value: "05", label: "Hackathon team members" },
-    { value: "20 / 12", label: "Public repo commit split" },
+    { value: "RBAC", label: "Pharmacy & consumer views" },
+    { value: "FastAPI", label: "MongoDB Atlas backend" },
     { value: "OpenFDA", label: "Drug lookup integration" },
   ],
   "llm-playground": [
-    { value: "0", label: "Runtime dependencies" },
+    { value: "Vanilla JS", label: "Zero runtime dependencies" },
     { value: "SSE", label: "Direct Groq streaming" },
-    { value: "100%", label: "HTML / CSS / JS source" },
+    { value: "Rule-based", label: "Prompt technique analyzer" },
   ],
   "llm-pipeline-explorer": [
-    { value: "01", label: "Single index.html file" },
+    { value: "Single file", label: "Self-contained index.html" },
     { value: "64D vs 384D", label: "Lexical vs semantic vectors" },
-    { value: "3D", label: "Interactive Plotly space" },
+    { value: "3D Plotly", label: "Interactive vector space" },
   ],
 };
 
@@ -220,7 +220,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           </div>
 
           {stats.length > 0 && (
-            <div className={styles.statsRow} aria-label="Verified project metrics">
+            <div className={styles.statsRow} aria-label="Project highlights">
               {stats.map((st) => (
                 <div key={st.label}>
                   <div className={styles.statVal}>{st.value}</div>

@@ -25,9 +25,9 @@ const LAYERS: LayerSpec[] = [
     id: "interfaces",
     code: "L.04",
     title: "Interfaces",
-    subtitle: "Web & UI experiments",
+    subtitle: "Web & UI prototypes",
     description:
-      "Exploring accessible web interfaces, responsive layouts, and native macOS app ideas through student projects.",
+      "Practicing accessible web interfaces, responsive layouts, and native macOS app ideas through student projects.",
     technologies: ["React", "Next.js", "CSS", "Native macOS"],
     projectLabel: "Next-Bench",
     projectHref: "/projects/next-bench",
@@ -40,7 +40,7 @@ const LAYERS: LayerSpec[] = [
     title: "Execution",
     subtitle: "Code & visualization",
     description:
-      "Learning how code runs step by step by experimenting with TypeScript, Python, and Java visualizations in the browser.",
+      "Tracing how code runs step by step with TypeScript, Python, and Java visualizations in the browser.",
     technologies: ["TypeScript", "Python", "Java", "WebAssembly"],
     projectLabel: "AlgoLab",
     projectHref: "/projects/algolab",
@@ -53,7 +53,7 @@ const LAYERS: LayerSpec[] = [
     title: "Intelligence",
     subtitle: "AI exploration",
     description:
-      "Experimenting with local models, embeddings, and AI-assisted developer tools across coursework and hackathons.",
+      "Trying out local models, embeddings, and AI-assisted developer tools across coursework and hackathons.",
     technologies: ["Local LLMs", "Transformers.js", "Embeddings"],
     projectLabel: "Ghost-PR",
     projectHref: "/projects/ghost-pr",
@@ -66,7 +66,7 @@ const LAYERS: LayerSpec[] = [
     title: "Systems",
     subtitle: "APIs & data flow",
     description:
-      "Building foundational understanding of databases, APIs, and event-driven concepts explored in team projects.",
+      "Building foundational understanding of databases, APIs, and event-driven patterns encountered in team projects.",
     technologies: ["PostgreSQL", "Supabase", "GraphQL", "Kafka"],
     projectLabel: "Shelf-Sync",
     projectHref: "/projects/shelf-sync",

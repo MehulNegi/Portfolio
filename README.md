@@ -1,4 +1,4 @@
-# Mehul Pundir Negi — Portfolio V3.7
+# Mehul Pundir Negi — Portfolio V3.7.1
 
 Personal developer portfolio built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, and **pure Modular CSS** (zero Tailwind CSS).
 
@@ -38,6 +38,13 @@ Playwright regression and `@axe-core/playwright` suites (`tests/e2e/portfolio.sp
 - Automated axe WCAG 2.0/2.1 AA checks across all public routes in both themes
 - Functional regressions: skip link, theme persistence, `/projects` filters, `/open-source` filters/sorting, `/` command palette, screenshot lightbox, architecture diagram lightbox, case study TOC hash/back-forward navigation and mobile disclosure, reduced-motion, and copy-email control
 - Chromium-only acceptance screenshot capture (intentionally skipped in WebKit to avoid duplicate capture runs)
+
+## Release Notes — V3.7.1 Content Refinement
+
+- **AniView case study**: Removed demo-profile headline metrics (`419` titles, `8,099` episodes) and replaced them with factual feature highlights (`GraphQL` — Live AniList integration, `Dynamic` — Profile-based theming, `Anime & Manga` — Collection browsing). Simplified verification and screenshot `alt` wording while preserving `aniview-collection.webp`.
+- **Project role labels**: Simplified `"Personal Project (AI-assisted development)"` to `"Personal Project"` across role metadata while keeping AI-assisted disclosures in `Contribution & Scope` and `/about` and retaining team/hackathon labels.
+- **Project metrics audit**: Replaced commit-split and redundant percentage headline stats across `Shelf-Sync`, `Next-Bench`, `Ghost-PR`, `Kyrenis`, `LLM Playground`, and `LLM Pipeline Explorer` with factual feature summaries (keeping exact commit splits inside `Contribution & Scope` prose).
+- **Homepage & copy variety**: Updated Selected Work description to `"A selection of personal projects, collaborative builds, and hackathon experiments."` and reduced repetitive `"learning"`, `"exploring"`, and `"experimenting"` phrasing across `/`, `EngineeringInLayers`, `/about`, and `src/data/portfolio.ts`.
 
 ## Release Notes — V3.7 Personal Branding, Authenticity & Content Refinement
 

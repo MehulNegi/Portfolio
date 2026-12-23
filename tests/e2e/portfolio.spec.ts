@@ -435,6 +435,22 @@ test.describe("Functional regressions", () => {
     await expect(page.getByText("Build Bengaluru 2.0").first()).toBeVisible();
     await page.goto("/open-source", { waitUntil: "networkidle" });
     await expect(page.getByText("Last verified: Dec 2026")).toBeVisible();
+
+    // V3.7.1 AniView metrics, role labels, and homepage wording
+    await page.goto("/", { waitUntil: "networkidle" });
+    await expect(
+      page.getByText("A selection of personal projects, collaborative builds, and hackathon experiments.")
+    ).toBeVisible();
+    await expect(page.getByText("Personal Project (AI-assisted development)")).toHaveCount(0);
+
+    await page.goto("/projects/aniview", { waitUntil: "networkidle" });
+    await expect(page.getByText("Live AniList integration", { exact: true })).toBeVisible();
+    await expect(page.getByText("Profile-based theming", { exact: true })).toBeVisible();
+    await expect(page.getByText("Collection browsing", { exact: true })).toBeVisible();
+    await expect(page.getByText("419")).toHaveCount(0);
+    await expect(page.getByText("8,099")).toHaveCount(0);
+    await expect(page.getByText("Personal Project", { exact: true })).toBeVisible();
+    await expect(page.getByText("Personal Project (AI-assisted development)")).toHaveCount(0);
   });
 
   test("command palette opens with '/', filters, and closes with Escape", async ({

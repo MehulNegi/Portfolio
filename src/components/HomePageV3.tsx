@@ -186,8 +186,8 @@ export function HomePageV3() {
                 Selected work
               </h2>
               <p className={styles.sectionSub}>
-                Projects chosen for real engineering depth — browser runtimes,
-                transactional systems, and GraphQL apps.
+                A selection of personal projects, collaborative builds, and
+                hackathon experiments.
               </p>
             </div>
             <Link href="/projects" className={styles.sectionLink}>
@@ -537,14 +537,14 @@ export function HomePageV3() {
               <p className={styles.aboutCopy}>
                 I&apos;m interested in software development, artificial
                 intelligence, and building applications that solve practical
-                problems. I enjoy experimenting with new technologies,
+                problems. I enjoy trying out new technologies,
                 participating in hackathons, and contributing to open-source
                 projects.
               </p>
               <p className={styles.aboutCopy}>
                 I&apos;m currently strengthening my programming fundamentals
-                while exploring how different technologies come together to
-                create useful software.
+                while seeing how different tools fit together to create useful
+                software.
               </p>
 
               <div className={styles.interestBlock}>
@@ -716,8 +716,8 @@ export function HomePageV3() {
                 Skills &amp; technologies
               </h2>
               <p className={styles.sectionSub}>
-                Programming languages, development tools, and technologies
-                I&apos;m learning or have explored through projects.
+                Programming languages, development tools, and technologies used
+                across coursework and projects.
               </p>
             </div>
           </div>
@@ -782,7 +782,7 @@ export function HomePageV3() {
                 Current work
               </h2>
               <p className={styles.sectionSub}>
-                Current projects and areas of active learning.
+                What I&apos;m currently working on and studying.
               </p>
             </div>
           </div>
