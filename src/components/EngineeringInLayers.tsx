@@ -366,17 +366,32 @@ export function EngineeringInLayers() {
   const [hoveredId, setHoveredId] = useState<LayerId | null>(null);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [showInteractive, setShowInteractive] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const svgRefs = useRef<(SVGGElement | null)[]>([]);
 
   useEffect(() => {
     if (typeof window === "undefined" || !window.matchMedia) return;
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReducedMotion(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
-    mq.addEventListener?.("change", onChange);
-    return () => mq.removeEventListener?.("change", onChange);
+    const widthMq = window.matchMedia("(min-width: 768px)");
+    const motionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const sync = () => {
+      setShowInteractive(widthMq.matches);
+      setReducedMotion(motionMq.matches);
+      if (!widthMq.matches) {
+        setHoveredId(null);
+        setTilt({ x: 0, y: 0 });
+      }
+    };
+    sync();
+
+    widthMq.addEventListener?.("change", sync);
+    motionMq.addEventListener?.("change", sync);
+    return () => {
+      widthMq.removeEventListener?.("change", sync);
+      motionMq.removeEventListener?.("change", sync);
+    };
   }, []);
 
   const focusId = hoveredId ?? selectedId;
@@ -384,7 +399,7 @@ export function EngineeringInLayers() {
     LAYERS.find((layer) => layer.id === focusId) ?? LAYERS[0];
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (reducedMotion || e.pointerType !== "mouse" || !stageRef.current) return;
+    if (!showInteractive || reducedMotion || e.pointerType !== "mouse" || !stageRef.current) return;
     const rect = stageRef.current.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
@@ -458,8 +473,8 @@ export function EngineeringInLayers() {
       <div
         ref={stageRef}
         className={styles.stage}
-        onPointerMove={handlePointerMove}
-        onPointerLeave={handlePointerLeave}
+        onPointerMove={showInteractive && !reducedMotion ? handlePointerMove : undefined}
+        onPointerLeave={showInteractive ? handlePointerLeave : undefined}
       >
         <svg
           viewBox="0 0 540 478"
