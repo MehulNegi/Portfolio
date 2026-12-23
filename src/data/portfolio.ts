@@ -417,7 +417,7 @@ export const PROJECTS: ProjectItem[] = [
     challenge:
       "Running isolated AST mutations against temporary repository snapshots and optionally asking a local Ollama model to propose distinguishing tests.",
     overview:
-      "Ghost-PR gives open-source contributors two focused local commands: `ghost scan` inspects staged Git changes for whitespace issues and suspected secrets, while `ghost haunt` runs baseline pytest checks followed by AST-based mutations in isolated temporary snapshots. If a mutant survives, an optional local Ollama loop (using Gemma 4 structured output) attempts to propose and verify a test that kills it.",
+      "Ghost-PR gives open-source contributors two focused local commands: ghost scan inspects staged Git changes for whitespace issues and suspected secrets, while ghost haunt runs baseline pytest checks followed by AST-based mutations in isolated temporary snapshots. If a mutant survives, an optional local Ollama loop (using Gemma 4 structured output) attempts to propose and verify a test that kills it.",
     problem:
       "Contributors often rely on code coverage percentages that look high even when tests fail to catch subtle logic regressions, while cloud AI PR reviewers introduce privacy and API-cost friction.",
     motivation:
@@ -438,12 +438,13 @@ export const PROJECTS: ProjectItem[] = [
       "Mutation testing scales with test suite execution time; targeting staged diffs narrows scope enough to stay practical locally.",
     ],
     contribution:
-      "Mehul Negi authored all 11 feature, refactor, and documentation commits (`scan` and `haunt` commands, staged diff checks, snapshot-based AST mutation runner, Gemma 4 structured test synthesis, and verified test export); @rishabh1240 created the initial repository commit.",
+      "Mehul Negi authored all 11 feature, refactor, and documentation commits (scan and haunt commands, staged diff checks, snapshot-based AST mutation runner, Gemma 4 structured test synthesis, and verified test export); @rishabh1240 created the initial repository commit.",
     verification: [
-      "MIT-licensed Python 3.11+ CLI tested on macOS/Linux workflows with pytest.",
+      "MIT-licensed Python 3.11+ CLI with unittest suite (python -m unittest discover -s tests -v); README notes development validation on macOS.",
     ],
     limitations: [
-      "Test synthesis quality depends on the locally installed Ollama model capability and repository fixture complexity.",
+      "Disposable mutation directories are not security sandboxes — run only on trusted repositories.",
+      "Development validation covers macOS; Linux and Windows are not established by that evidence, and AI test synthesis quality depends on the local Ollama model (default gemma4:e2b-it-q4_K_M).",
     ],
     nextSteps: [
       "Add structured JSON/Markdown report output suitable for CI summaries.",
@@ -577,15 +578,15 @@ export const PROJECTS: ProjectItem[] = [
     tagline:
       "Single-file client-side lab for exploring tokenization, trigram vs. semantic embeddings, and 3D vector similarity.",
     challenge:
-      "Running `all-MiniLM-L6-v2` embeddings in-browser via Transformers.js and projecting 384D vectors into interactive 3D space with zero servers.",
+      "Running all-MiniLM-L6-v2 embeddings in-browser via Transformers.js and projecting 384D vectors into interactive 3D space with zero servers.",
     overview:
-      "LLM Pipeline Explorer packs an interactive educational pipeline into a single `index.html` file with no backend or API keys. Explore a custom frequency-based tokenizer with `[UNK]` fallback, compare 64D character trigram hashes (spelling) against 384D `all-MiniLM-L6-v2` embeddings (meaning), inspect cosine similarity, and orbit vectors in 3D via Plotly.js.",
+      "LLM Pipeline Explorer packs an interactive educational pipeline into a single index.html file with no backend or API keys. Explore a custom frequency-based tokenizer with [UNK] fallback, compare 64D character trigram hashes (spelling) against 384D all-MiniLM-L6-v2 embeddings (meaning), inspect cosine similarity, and orbit vectors in 3D via Plotly.js.",
     problem:
       "Beginners often treat tokenization, embeddings, and vector search as magical black boxes because running real models usually requires Python setups or paid APIs.",
     motivation:
       "Make the intuition gap between lexical similarity and semantic similarity tangible right inside a single shareable HTML file.",
     architectureSummary:
-      "A single-file HTML5 + Vanilla JS app combining a custom tokenizer, Transformers.js (`all-MiniLM-L6-v2`) running locally in-browser, random projection down to 3D, and Plotly.js interactive charts.",
+      "A single-file HTML5 + Vanilla JS app combining a custom tokenizer, Transformers.js (all-MiniLM-L6-v2) running locally in-browser, random projection down to 3D, and Plotly.js interactive charts.",
     architectureFlow: [
       { label: "Tokenizer", detail: "Frequency vocab + [UNK] fallback" },
       { label: "64D vs 384D", detail: "Trigram hashes vs. MiniLM-L6-v2" },

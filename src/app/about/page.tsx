@@ -146,14 +146,17 @@ export default function AboutPage() {
                 <span className={styles.idVal}>2026 – 2030 (Current)</span>
               </div>
               <div className={styles.idRow}>
-                <span className={styles.idKey}>Orgs</span>
+                <span className={styles.idKey}>Club</span>
                 <span className={styles.idVal}>
-                  {SITE.orgs.map((o, idx) => (
-                    <span key={o}>
-                      {idx > 0 ? " · " : ""}
-                      <span className={styles.orgToken}>@{o}</span>
-                    </span>
-                  ))}
+                  <span className={styles.orgToken}>@NST-DEVFORGE</span>{" "}
+                  (member &amp; contributor)
+                </span>
+              </div>
+              <div className={styles.idRow}>
+                <span className={styles.idKey}>OSS / Collab</span>
+                <span className={styles.idVal}>
+                  <span className={styles.orgToken}>@sonamii</span> (collab) ·{" "}
+                  <span className={styles.orgToken}>@Cotal-AI</span> (external PRs)
                 </span>
               </div>
             </aside>
@@ -186,10 +189,12 @@ export default function AboutPage() {
                 and inspecting raw LLM SSE streams without frameworks.
               </p>
               <p className={styles.prose}>
-                I collaborate in public on GitHub across{" "}
-                <strong>@sonamii</strong>, <strong>@NST-DEVFORGE</strong>, and{" "}
-                <strong>@Cotal-AI</strong>, treating small, verified upstream
-                fixes with the same care as greenfield builds.
+                I collaborate on student projects with{" "}
+                <strong>@sonamii</strong>, contribute as a member of{" "}
+                <strong>@NST-DEVFORGE</strong>, and submit external pull
+                requests to active repositories such as{" "}
+                <strong>Cotal-AI/Cotal</strong> and{" "}
+                <strong>Hebbian-Robotics/hflow</strong>.
               </p>
 
               {/* Accurate technical distinction: reservations vs transactional outbox */}

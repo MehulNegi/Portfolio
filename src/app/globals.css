@@ -20,7 +20,7 @@
   --border-strong: rgba(21, 20, 18, 0.32);
   --border-solid: #151412;
   --dot-color: rgba(21, 20, 18, 0.09);
-  --header-bg: rgba(243, 240, 230, 0.985);
+  --header-bg: #f3f0e6;
   --backdrop: rgba(21, 20, 18, 0.54);
   --grain-opacity: 0.036;
   --shadow-focus: rgba(200, 51, 36, 0.42);
@@ -65,7 +65,7 @@
   --border-strong: rgba(239, 237, 229, 0.3);
   --border-solid: #efede5;
   --dot-color: rgba(239, 237, 229, 0.075);
-  --header-bg: rgba(19, 19, 17, 0.985);
+  --header-bg: #131311;
   --backdrop: rgba(0, 0, 0, 0.72);
   --grain-opacity: 0.042;
   --shadow-focus: rgba(240, 90, 71, 0.48);
@@ -166,24 +166,37 @@ img {
   color: #fcfbf7;
 }
 
-/* Accessible skip link */
+/* Accessible skip link — strictly hidden until keyboard focus */
 .skipLink {
   position: fixed;
-  top: -100px;
+  top: 12px;
   left: 16px;
   z-index: 120;
-  padding: 10px 16px;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
   background-color: var(--text);
   color: var(--bg);
   font-family: var(--font-mono), monospace;
   font-size: 0.78rem;
   font-weight: 500;
   border-radius: var(--radius-sm);
-  transition: top 150ms ease;
 }
 
-.skipLink:focus {
-  top: 12px;
+.skipLink:focus,
+.skipLink:focus-visible {
+  width: auto;
+  height: auto;
+  padding: 10px 16px;
+  overflow: visible;
+  clip-path: none;
+  opacity: 1;
+  pointer-events: auto;
 }
 
 /* Minimal scrollbar */

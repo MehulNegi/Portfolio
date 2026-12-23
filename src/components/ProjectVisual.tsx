@@ -32,7 +32,7 @@ export function ProjectVisual({
           className={`${styles.screenshot} ${
             isContain ? styles.screenshotContain : ""
           }`}
-          loading={priority ? "eager" : "lazy"}
+          loading="eager"
           decoding="async"
         />
       </div>

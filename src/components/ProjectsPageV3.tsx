@@ -154,8 +154,8 @@ export function ProjectsPageV3() {
         {isAll && flagshipOne && (
           <section className={styles.section} aria-label="Flagship builds">
             <div className={styles.subHeader}>
-              <h2 className={styles.subHeading}>Flagship builds</h2>
-              <span className={styles.subMeta}>NO. 01 — NO. 04</span>
+              <h2 className={styles.subHeading}>Flagship &amp; featured builds</h2>
+              <span className={styles.subMeta}>NO. 01 PRIMARY FLAGSHIP · NO. 02–04 FEATURED</span>
             </div>
 
             <article className={styles.flagshipShowcase}>

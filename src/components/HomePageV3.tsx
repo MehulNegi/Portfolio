@@ -698,7 +698,7 @@ export function HomePageV3() {
           <div className={styles.chapterBar}>
             <span className={styles.chapterNum}>05</span>
             <span className={styles.chapterRule} aria-hidden="true" />
-            <span className={styles.chapterTag}>ACTIVE TRACKS</span>
+            <span className={styles.chapterTag}>ACTIVE TRACKS · UPDATED DEC 2026</span>
           </div>
 
           <div className={styles.sectionHeader}>

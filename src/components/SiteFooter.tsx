@@ -55,7 +55,7 @@ export function SiteFooter() {
       <div className={styles.bottomBar}>
         <span>© 2026 {SITE.name}. Verified builds &amp; public source.</span>
         <span className={styles.metaEnd}>
-          <span>V3.1</span>
+          <span>V3.2</span>
           <span aria-hidden="true">·</span>
           <span className={styles.colophonMark} aria-hidden="true">
             完

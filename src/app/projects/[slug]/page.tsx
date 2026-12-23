@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { PROJECTS } from "@/data/portfolio";
+import { PROJECTS, type ProjectItem } from "@/data/portfolio";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { ProjectVisual } from "@/components/ProjectVisual";
-import styles from "@/components/InnerPage.module.css";
+import { CaseStudyToc, type TocItem } from "@/components/CaseStudyToc";
+import { ImageLightbox, type LightboxSlide } from "@/components/ImageLightbox";
+import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
+import { GhostPrShowcase } from "@/components/GhostPrShowcase";
+import styles from "@/components/CaseStudy.module.css";
 
 interface CaseStudyPageProps {
   params: Promise<{ slug: string }>;
@@ -18,6 +21,66 @@ const LANG_COLORS = [
   "var(--text-secondary)",
   "var(--border-strong)",
 ];
+
+const PROJECT_STATS: Record<string, { value: string; label: string }[]> = {
+  algolab: [
+    { value: "12", label: "Curriculum categories" },
+    { value: "32", label: "Planned DSA topics" },
+    { value: "04", label: "Implemented algorithms" },
+    { value: "03", label: "Live browser runtimes" },
+  ],
+  "shelf-sync": [
+    { value: "30s", label: "DB cart reservation hold" },
+    { value: "59 / 22", label: "Commit split (Mehul / Umair)" },
+    { value: "04", label: "Sync pipeline stages" },
+  ],
+  "next-bench": [
+    { value: "21", label: "Commits by Mehul Negi" },
+    { value: "MIT", label: "Open-source license" },
+    { value: "Next 16", label: "Framework stack" },
+  ],
+  aniview: [
+    { value: "419", label: "Titles verified (Centaurus27)" },
+    { value: "8,099", label: "Episodes rendered" },
+    { value: "GraphQL", label: "Live AniList API" },
+  ],
+  "ghost-pr": [
+    { value: "100%", label: "Local execution" },
+    { value: "11 / 1", label: "Commit split (Mehul / Init)" },
+    { value: "MIT", label: "Open-source license" },
+  ],
+  kyrenis: [
+    { value: "05", label: "Hackathon team members" },
+    { value: "20 / 12", label: "Public repo commit split" },
+    { value: "OpenFDA", label: "Drug lookup integration" },
+  ],
+  "llm-playground": [
+    { value: "0", label: "Runtime dependencies" },
+    { value: "SSE", label: "Direct Groq streaming" },
+    { value: "100%", label: "HTML / CSS / JS source" },
+  ],
+  "llm-pipeline-explorer": [
+    { value: "01", label: "Single index.html file" },
+    { value: "64D vs 384D", label: "Lexical vs semantic vectors" },
+    { value: "3D", label: "Interactive Plotly space" },
+  ],
+};
+
+function heroMatClass(project: ProjectItem): string {
+  switch (project.slug) {
+    case "algolab":
+      return styles.heroMatDark;
+    case "shelf-sync":
+      return styles.heroMatShelf;
+    case "next-bench":
+      return styles.heroMatNext;
+    case "aniview":
+    case "llm-playground":
+      return styles.heroMatAni;
+    default:
+      return styles.heroMatNeutral;
+  }
+}
 
 export function generateStaticParams() {
   return PROJECTS.map((project) => ({ slug: project.slug }));
@@ -33,6 +96,12 @@ export async function generateMetadata({
     title: `${project.name} — Case Study`,
     description: project.tagline,
     alternates: { canonical: `/projects/${project.slug}` },
+    openGraph: {
+      title: `${project.name} — Mehul Negi`,
+      description: project.tagline,
+      url: `/projects/${project.slug}`,
+      type: "article",
+    },
   };
 }
 
@@ -42,165 +111,267 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
   if (index === -1) notFound();
 
   const project = PROJECTS[index];
+  const caseNum = String(index + 1).padStart(2, "0");
   const prevProject = index > 0 ? PROJECTS[index - 1] : null;
   const nextProject = index < PROJECTS.length - 1 ? PROJECTS[index + 1] : null;
+  const stats = PROJECT_STATS[project.slug] ?? [];
+
+  const allSlides: LightboxSlide[] = [];
+  if (project.screenshotPath) {
+    allSlides.push({
+      src: project.screenshotPath,
+      alt: project.screenshotAlt ?? `${project.name} interface`,
+      caption: project.screenshotAlt ?? `${project.name} application view`,
+    });
+  }
+  if (project.gallery) {
+    for (const g of project.gallery) {
+      allSlides.push({ src: g.src, alt: g.alt, caption: g.caption });
+    }
+  }
+
+  const tocItems: TocItem[] = [
+    { id: "overview", num: "01", label: "Overview" },
+    { id: "problem", num: "02", label: "Problem & motivation" },
+    { id: "architecture", num: "03", label: "Architecture" },
+    { id: "decisions", num: "04", label: "Key decisions" },
+    { id: "trade-offs", num: "05", label: "Trade-offs & limits" },
+    { id: "contribution", num: "06", label: "Contribution" },
+    { id: "verification", num: "07", label: "Verification & stack" },
+  ];
 
   return (
     <>
       <SiteHeader />
 
       <main id="main-content" className={styles.main}>
-        <Link href="/projects" className={styles.backLink}>
-          <ArrowLeft size={14} aria-hidden="true" />
-          All projects
-        </Link>
-
-        <header className={styles.csHeader}>
-          <h1 className={styles.pageTitle}>{project.name}</h1>
-          <p className={styles.pageLead}>{project.tagline}</p>
-
-          <div className={styles.btnRow}>
-            {project.liveUrl && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.primaryBtn}
-              >
-                Open live app
-                <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
-            )}
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.secondaryBtn}
-            >
-              View source code
-              <ArrowUpRight size={15} aria-hidden="true" />
-            </a>
+        <div className={styles.topRow}>
+          <Link href="/projects" className={styles.backLink}>
+            <ArrowLeft size={14} aria-hidden="true" />
+            All projects
+          </Link>
+          <div className={styles.chapterRail}>
+            <span className={styles.chapterNum}>CASE {caseNum}</span>
+            <span className={styles.chapterLine} aria-hidden="true" />
+            <span className={styles.chapterLabel}>
+              {project.categoryLabel.toUpperCase()}
+            </span>
           </div>
-
-          <div className={styles.csMetaGrid}>
-            <div>
-              <div className={styles.csMetaLabel}>Role</div>
-              <div className={styles.csMetaVal}>{project.role}</div>
-            </div>
-            <div>
-              <div className={styles.csMetaLabel}>Status</div>
-              <div className={styles.csMetaVal}>{project.status}</div>
-            </div>
-            <div>
-              <div className={styles.csMetaLabel}>Category</div>
-              <div className={styles.csMetaVal}>{project.categoryLabel}</div>
-            </div>
-            <div>
-              <div className={styles.csMetaLabel}>Repository</div>
-              <div className={styles.csMetaVal}>{project.repoSlug}</div>
-            </div>
-          </div>
-        </header>
-
-        <div className={styles.csVisual}>
-          <ProjectVisual project={project} size="large" priority />
         </div>
 
-        <article className={styles.csBody}>
-          <section className={styles.csRow}>
-            <h2 className={styles.csHeading}>Overview</h2>
-            <p className={styles.csProse}>{project.overview}</p>
-          </section>
-
-          <section className={styles.csRow}>
-            <h2 className={styles.csHeading}>Problem &amp; motivation</h2>
+        <header className={styles.header}>
+          <div className={styles.titleRow}>
             <div>
-              <p className={styles.csProse}>{project.problem}</p>
-              <p className={styles.csProse} style={{ marginTop: 14 }}>
-                {project.motivation}
-              </p>
+              <h1 className={styles.title}>{project.name}</h1>
+              <p className={styles.tagline}>{project.tagline}</p>
             </div>
-          </section>
 
-          <section className={styles.csRow}>
-            <h2 className={styles.csHeading}>Architecture</h2>
+            <div className={styles.btnRow}>
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.primaryBtn}
+                >
+                  Open live app
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              )}
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.secondaryBtn}
+              >
+                Source code
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          <div className={styles.metaGrid}>
             <div>
-              <p className={styles.csProse}>{project.architectureSummary}</p>
-              <div className={styles.archFlow} role="list">
-                {project.architectureFlow.map((step, i) => (
-                  <div key={step.label} className={styles.archNode} role="listitem">
-                    <div className={styles.archNum}>0{i + 1}</div>
-                    <div className={styles.archTitle}>{step.label}</div>
-                    <div className={styles.archDetail}>{step.detail}</div>
+              <div className={styles.metaLabel}>Role</div>
+              <div className={styles.metaVal}>{project.role}</div>
+            </div>
+            <div>
+              <div className={styles.metaLabel}>Status</div>
+              <div className={styles.metaVal}>{project.status}</div>
+            </div>
+            <div>
+              <div className={styles.metaLabel}>Year</div>
+              <div className={styles.metaVal}>{project.year}</div>
+            </div>
+            <div>
+              <div className={styles.metaLabel}>Repository</div>
+              <div className={styles.metaVal}>{project.repoSlug}</div>
+            </div>
+          </div>
+
+          {stats.length > 0 && (
+            <div className={styles.statsRow} aria-label="Verified project metrics">
+              {stats.map((st) => (
+                <div key={st.label}>
+                  <div className={styles.statVal}>{st.value}</div>
+                  <div className={styles.statLabel}>{st.label}</div>
+                </div>
+              ))}
+            </div>
+          )}
+        </header>
+
+        {/* Full-width Project Hero Media (no duplicated architecture diagram for Ghost-PR) */}
+        <div className={styles.heroMedia}>
+          {project.slug === "ghost-pr" ? (
+            <GhostPrShowcase />
+          ) : project.screenshotPath ? (
+            <div className={`${styles.heroMat} ${heroMatClass(project)}`}>
+              <ImageLightbox
+                slides={allSlides}
+                initialIndex={0}
+                contain={project.screenshotFit === "contain"}
+                priority
+              />
+            </div>
+          ) : null}
+        </div>
+
+        {/* Editorial Article Body with Sticky Contents Rail */}
+        <div className={styles.articleShell}>
+          <CaseStudyToc items={tocItems} projectName={project.name} />
+
+          <article className={styles.article}>
+            <section id="overview" className={styles.section}>
+              <div className={styles.sectionHead}>
+                <span className={styles.sectionNum}>01</span>
+                <h2 className={styles.sectionTitle}>Overview</h2>
+              </div>
+              <p className={styles.leadProse}>{project.overview}</p>
+            </section>
+
+            <section id="problem" className={styles.section}>
+              <div className={styles.sectionHead}>
+                <span className={styles.sectionNum}>02</span>
+                <h2 className={styles.sectionTitle}>Problem &amp; motivation</h2>
+              </div>
+              <div className={styles.duoGrid}>
+                <div className={`${styles.calloutCard} ${styles.calloutAccent}`}>
+                  <div className={styles.calloutLabel}>Problem</div>
+                  <p className={styles.calloutText}>{project.problem}</p>
+                </div>
+                <div className={styles.calloutCard}>
+                  <div className={styles.calloutLabel}>Motivation</div>
+                  <p className={styles.calloutText}>{project.motivation}</p>
+                </div>
+              </div>
+            </section>
+
+            <section id="architecture" className={styles.section}>
+              <div className={styles.sectionHead}>
+                <span className={styles.sectionNum}>03</span>
+                <h2 className={styles.sectionTitle}>Architecture &amp; data flow</h2>
+              </div>
+              <p className={styles.prose}>{project.architectureSummary}</p>
+
+              <ArchitectureDiagram project={project} />
+
+              {project.gallery && project.gallery.length > 0 && (
+                <div className={styles.gallery}>
+                  {project.gallery.map((item, gIdx) => (
+                    <figure key={item.src} className={styles.galleryFigure}>
+                      <ImageLightbox
+                        slides={allSlides}
+                        initialIndex={gIdx + 1}
+                        caption={item.caption}
+                      />
+                    </figure>
+                  ))}
+                </div>
+              )}
+            </section>
+
+            <section id="decisions" className={styles.section}>
+              <div className={styles.sectionHead}>
+                <span className={styles.sectionNum}>04</span>
+                <h2 className={styles.sectionTitle}>Key engineering decisions</h2>
+              </div>
+              <div className={styles.decisionsGrid}>
+                {project.decisions.map((decision, i) => (
+                  <div key={decision} className={styles.decisionCard}>
+                    <div className={styles.decisionNum}>
+                      D.0{i + 1}
+                    </div>
+                    <p className={styles.decisionText}>{decision}</p>
                   </div>
                 ))}
               </div>
-            </div>
-          </section>
+            </section>
 
-          {project.gallery && project.gallery.length > 0 && (
-            <section className={styles.csRow}>
-              <h2 className={styles.csHeading}>Product views</h2>
-              <div className={styles.csGallery}>
-                {project.gallery.map((item) => (
-                  <figure key={item.src} className={styles.csFigure}>
-                    <div className={styles.csFigureFrame}>
-                      <img
-                        src={item.src}
-                        alt={item.alt}
-                        className={styles.csFigureImg}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </div>
-                    <figcaption className={styles.csCaption}>
-                      {item.caption}
-                    </figcaption>
-                  </figure>
-                ))}
+            <section id="trade-offs" className={styles.section}>
+              <div className={styles.sectionHead}>
+                <span className={styles.sectionNum}>05</span>
+                <h2 className={styles.sectionTitle}>Trade-offs &amp; limitations</h2>
+              </div>
+              <div className={styles.duoGrid}>
+                <div className={styles.calloutCard}>
+                  <div className={styles.calloutLabel}>Trade-offs</div>
+                  <ul className={styles.list}>
+                    {project.tradeOffs.map((t) => (
+                      <li key={t} className={styles.listItem}>
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className={styles.calloutCard}>
+                  <div className={styles.calloutLabel}>Current limitations</div>
+                  <ul className={styles.list}>
+                    {project.limitations.map((l) => (
+                      <li key={l} className={styles.listItem}>
+                        {l}
+                      </li>
+                    ))}
+                    {project.nextSteps.map((n) => (
+                      <li key={n} className={styles.listItem}>
+                        Next: {n}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </section>
-          )}
 
-          <section className={styles.csRow}>
-            <h2 className={styles.csHeading}>Technical decisions</h2>
-            <ul className={styles.csList}>
-              {project.decisions.map((item) => (
-                <li key={item} className={styles.csListItem}>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </section>
+            <section id="contribution" className={styles.section}>
+              <div className={styles.sectionHead}>
+                <span className={styles.sectionNum}>06</span>
+                <h2 className={styles.sectionTitle}>Contribution &amp; scope</h2>
+              </div>
+              <div className={styles.contributionBox}>{project.contribution}</div>
+            </section>
 
-          <section className={styles.csRow}>
-            <h2 className={styles.csHeading}>Trade-offs</h2>
-            <ul className={styles.csList}>
-              {project.tradeOffs.map((item) => (
-                <li key={item} className={styles.csListItem}>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section className={styles.csRow}>
-            <h2 className={styles.csHeading}>Contribution &amp; scope</h2>
-            <p className={styles.csProse}>{project.contribution}</p>
-          </section>
-
-          <section className={styles.csRow}>
-            <h2 className={styles.csHeading}>Verification &amp; stack</h2>
-            <div>
-              <ul className={styles.csList}>
+            <section id="verification" className={styles.section}>
+              <div className={styles.sectionHead}>
+                <span className={styles.sectionNum}>07</span>
+                <h2 className={styles.sectionTitle}>Verification &amp; stack</h2>
+              </div>
+              <ul className={styles.list}>
                 {project.verification.map((item) => (
-                  <li key={item} className={styles.csListItem}>
+                  <li key={item} className={styles.listItem}>
                     {item}
                   </li>
                 ))}
               </ul>
 
-              <div style={{ marginTop: 22 }}>
+              <div className={styles.stackRow}>
+                {project.stack.map((tech) => (
+                  <span key={tech} className={styles.stackChip}>
+                    {tech}
+                  </span>
+                ))}
+              </div>
+
+              <div className={styles.langWrap}>
                 <div className={styles.langBar} aria-hidden="true">
                   {project.languages.map((lang, i) => (
                     <div
@@ -220,51 +391,47 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                   ))}
                 </div>
               </div>
-            </div>
-          </section>
+            </section>
+          </article>
+        </div>
 
-          <section className={styles.csRow}>
-            <h2 className={styles.csHeading}>Limitations &amp; next steps</h2>
-            <ul className={styles.csList}>
-              {project.limitations.map((item) => (
-                <li key={item} className={styles.csListItem}>
-                  {item}
-                </li>
-              ))}
-              {project.nextSteps.map((item) => (
-                <li key={item} className={styles.csListItem}>
-                  Next: {item}
-                </li>
-              ))}
-            </ul>
-          </section>
-        </article>
+        {/* Ending Previous / Next Navigation */}
+        <footer className={styles.ending}>
+          <nav className={styles.navCards} aria-label="Adjacent case studies">
+            {prevProject ? (
+              <Link
+                href={`/projects/${prevProject.slug}`}
+                className={styles.navCard}
+              >
+                <span className={styles.navLabel}>← Previous case study</span>
+                <span className={styles.navTitle}>{prevProject.name}</span>
+                <span className={styles.navDesc}>{prevProject.tagline}</span>
+              </Link>
+            ) : (
+              <div />
+            )}
 
-        <nav className={styles.csNav} aria-label="Adjacent case studies">
-          {prevProject ? (
-            <Link
-              href={`/projects/${prevProject.slug}`}
-              className={styles.csNavLink}
-            >
-              <span className={styles.csNavLabel}>← Previous</span>
-              <span className={styles.csNavTitle}>{prevProject.name}</span>
+            {nextProject ? (
+              <Link
+                href={`/projects/${nextProject.slug}`}
+                className={`${styles.navCard} ${styles.navCardRight}`}
+              >
+                <span className={styles.navLabel}>Next case study →</span>
+                <span className={styles.navTitle}>{nextProject.name}</span>
+                <span className={styles.navDesc}>{nextProject.tagline}</span>
+              </Link>
+            ) : (
+              <div />
+            )}
+          </nav>
+
+          <div className={styles.returnBar}>
+            <Link href="/projects" className={styles.secondaryBtn}>
+              <ArrowLeft size={14} aria-hidden="true" />
+              Back to all {PROJECTS.length} projects
             </Link>
-          ) : (
-            <div />
-          )}
-
-          {nextProject ? (
-            <Link
-              href={`/projects/${nextProject.slug}`}
-              className={`${styles.csNavLink} ${styles.csNavRight}`}
-            >
-              <span className={styles.csNavLabel}>Next →</span>
-              <span className={styles.csNavTitle}>{nextProject.name}</span>
-            </Link>
-          ) : (
-            <div />
-          )}
-        </nav>
+          </div>
+        </footer>
       </main>
 
       <SiteFooter />

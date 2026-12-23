@@ -1,0 +1,133 @@
+.desktopToc {
+  position: sticky;
+  top: calc(var(--header-height) + 28px);
+  align-self: start;
+  padding-right: 18px;
+  border-right: 1px solid var(--border);
+}
+
+.tocHeader {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.tocList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tocLink {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 0 6px 10px;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  color: var(--text-secondary);
+  border-left: 2px solid transparent;
+  margin-left: -1px;
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.tocLink:hover {
+  color: var(--text);
+}
+
+.tocLinkActive {
+  color: var(--text);
+  font-weight: 600;
+  border-left-color: var(--accent);
+}
+
+.tocNum {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.tocLinkActive .tocNum {
+  color: var(--accent);
+}
+
+/* Mobile collapsible contents */
+.mobileToc {
+  display: none;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  margin-bottom: 28px;
+}
+
+.mobileSummary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.mobileSummary::-webkit-details-marker {
+  display: none;
+}
+
+.chevron {
+  transition: transform 180ms ease;
+}
+
+.mobileToc[open] .chevron {
+  transform: rotate(180deg);
+}
+
+.mobileList {
+  list-style: none;
+  padding: 0 16px 12px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 16px;
+}
+
+.mobileLink {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 8px 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.mobileLink:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 980px) {
+  .desktopToc {
+    display: none;
+  }
+
+  .mobileToc {
+    display: block;
+  }
+}
+
+@media (max-width: 480px) {
+  .mobileList {
+    grid-template-columns: 1fr;
+  }
+}

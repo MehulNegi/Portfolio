@@ -98,7 +98,9 @@ export function OpenSourcePageV3() {
           <div className={styles.chapterRail}>
             <span className={styles.chapterNum}>03</span>
             <span className={styles.chapterLine} aria-hidden="true" />
-            <span className={styles.chapterLabel}>OPEN SOURCE LEDGER · ED.2026</span>
+            <span className={styles.chapterLabel}>
+              OPEN SOURCE LEDGER · VERIFIED DEC 2026
+            </span>
           </div>
         </div>
 
@@ -259,7 +261,7 @@ export function OpenSourcePageV3() {
                   sortBy === "signal" ? styles.sortBtnActive : ""
                 }`}
               >
-                Impact
+                Curated
               </button>
               <button
                 type="button"
@@ -332,6 +334,33 @@ export function OpenSourcePageV3() {
                 </a>
               );
             })}
+          </div>
+        </section>
+
+        {/* Restrained Closing GitHub PR CTA */}
+        <section className={styles.closingBand} aria-label="Full GitHub pull request history">
+          <div className={styles.closingRow}>
+            <div>
+              <h2 className={styles.closingTitle}>
+                Inspect every merged pull request on GitHub.
+              </h2>
+              <p className={styles.closingText}>
+                Dataset verified against the GitHub REST API in December 2026 —
+                view live status, diffs, and maintainer reviews directly
+                upstream.
+              </p>
+            </div>
+            <div className={styles.closingActions}>
+              <a
+                href="https://github.com/search?q=is%3Apr+author%3AMehulNegi+is%3Amerged&type=pullrequests"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.closingPrimaryBtn}
+              >
+                Search merged PRs
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </section>
       </main>

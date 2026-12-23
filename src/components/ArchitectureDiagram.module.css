@@ -1,0 +1,117 @@
+.wrap {
+  margin-top: 22px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--bg-subtle);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+.headerTag {
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.scrollStage {
+  width: 100%;
+  overflow-x: auto;
+  padding: 14px 12px;
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.svg {
+  width: 100%;
+  min-width: 640px;
+  height: auto;
+  display: block;
+}
+
+.boundary {
+  fill: var(--accent-subtle);
+  stroke: var(--accent-border);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+
+.node {
+  fill: var(--bg);
+  stroke: var(--border-strong);
+  stroke-width: 1.1;
+}
+
+.nodeAccent {
+  fill: var(--surface);
+  stroke: var(--accent);
+  stroke-width: 1.4;
+}
+
+.tag {
+  font-family: var(--font-mono), monospace;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  fill: var(--text-muted);
+}
+
+.tagAccent {
+  font-family: var(--font-mono), monospace;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  fill: var(--accent);
+}
+
+.title {
+  font-family: var(--font-display), sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  fill: var(--text);
+}
+
+.sub {
+  font-family: var(--font-mono), monospace;
+  font-size: 10.5px;
+  fill: var(--text-secondary);
+}
+
+.edge {
+  stroke: var(--text-secondary);
+  stroke-width: 1.3;
+}
+
+.edgeAccent {
+  stroke: var(--accent);
+  stroke-width: 1.45;
+}
+
+.edgeDashed {
+  stroke-dasharray: 4 3;
+}
+
+.arrowFill {
+  fill: var(--text-secondary);
+}
+
+.arrowFillAccent {
+  fill: var(--accent);
+}
+
+.edgeLabel {
+  font-family: var(--font-mono), monospace;
+  font-size: 9.5px;
+  fill: var(--accent);
+}
