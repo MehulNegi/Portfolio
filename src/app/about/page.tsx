@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Download } from "lucide-react";
-import { EDUCATION_ENTRIES, RESUME, SITE } from "@/data/portfolio";
+import { ACHIEVEMENTS, EDUCATION_ENTRIES, RESUME, SITE } from "@/data/portfolio";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
@@ -44,13 +44,19 @@ const INTEREST_LINKS = [
 
 const JOURNEY_TIMELINE = [
   {
-    period: "Completed",
-    title: EDUCATION_ENTRIES[1].institution,
-    detail: EDUCATION_ENTRIES[1].degree,
+    period: EDUCATION_ENTRIES[2].period,
+    title: `${EDUCATION_ENTRIES[2].institution} — Class X (ICSE)`,
+    detail: "Secondary Education · Grade: 92%",
     current: false,
   },
   {
-    period: "2026 – 2030",
+    period: EDUCATION_ENTRIES[1].period,
+    title: `${EDUCATION_ENTRIES[1].institution} — Class XII (ISC)`,
+    detail: "Higher Secondary Education · Grade: 92%",
+    current: false,
+  },
+  {
+    period: EDUCATION_ENTRIES[0].period,
     title: EDUCATION_ENTRIES[0].institution,
     detail: `${EDUCATION_ENTRIES[0].degree}. ${EDUCATION_ENTRIES[0].note ?? ""}`,
     current: true,
@@ -66,7 +72,7 @@ const JOURNEY_TIMELINE = [
     period: "2026",
     title: "Shipped builds & hackathons",
     detail:
-      "Built AlgoLab, Ghost-PR, AniView, LLM Playground, and LLM Pipeline Explorer, and collaborated on Shelf-Sync, Next-Bench, and Kyrenis.",
+      "Built AlgoLab, Ghost-PR (Top 10 — Hacktoberfest Hackathon), AniView, LLM Playground, and LLM Pipeline Explorer, and collaborated on Kyrenis (1st Place — NST Vanguard Hackathon), Shelf-Sync (Build Bengaluru 2.0), and Next-Bench.",
     current: false,
   },
 ];
@@ -117,10 +123,10 @@ export default function AboutPage() {
             <div>
               <h1 className={styles.pageTitle}>{SITE.fullName}</h1>
               <p className={styles.pageLead}>
-                Computer science undergraduate at Newton School of Technology in
-                Bangalore, India. I build practical software across browser
-                execution runtimes, backend systems, local-first AI tools, and
-                native macOS interfaces.
+                Computer science undergraduate at Newton School of Technology ×
+                S-VYASA University in Bangalore, India. I build practical
+                software across browser execution runtimes, backend systems,
+                local-first AI tools, and native macOS interfaces.
               </p>
             </div>
 
@@ -142,12 +148,12 @@ export default function AboutPage() {
               <div className={styles.idRow}>
                 <span className={styles.idKey}>Program</span>
                 <span className={styles.idVal}>
-                  B.Tech CS, AI &amp; Machine Learning
+                  B.Tech CS (AI/ML) · CGPA: Awaited
                 </span>
               </div>
               <div className={styles.idRow}>
                 <span className={styles.idKey}>Period</span>
-                <span className={styles.idVal}>2026 – 2030 (Current)</span>
+                <span className={styles.idVal}>2026 – 2030 (Expected)</span>
               </div>
               <div className={styles.idRow}>
                 <span className={styles.idKey}>Club</span>
@@ -304,6 +310,40 @@ export default function AboutPage() {
                 </div>
                 <h3 className={styles.timelineTitle}>{item.title}</h3>
                 <p className={styles.timelineSub}>{item.detail}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Achievements & Leadership */}
+        <section className={styles.section} aria-labelledby="achievements-heading">
+          <div className={styles.subHeader}>
+            <h2 id="achievements-heading" className={styles.subHeading}>
+              Achievements &amp; leadership
+            </h2>
+            <span className={styles.subMeta}>HACKATHONS &amp; ROLES</span>
+          </div>
+
+          <div className={styles.achLedger}>
+            {ACHIEVEMENTS.map((item) => (
+              <div key={item.id} className={styles.achRow}>
+                <div className={styles.achMain}>
+                  <span className={styles.achTitle}>{item.title}</span>
+                  <span className={styles.achContext}>{item.context}</span>
+                </div>
+                <div className={styles.achEnd}>
+                  {item.projectSlug && item.projectLabel ? (
+                    <Link
+                      href={`/projects/${item.projectSlug}`}
+                      className={styles.achLink}
+                    >
+                      {item.projectLabel}
+                      <ArrowRight size={12} aria-hidden="true" />
+                    </Link>
+                  ) : (
+                    <span className={styles.achYear}>{item.year}</span>
+                  )}
+                </div>
               </div>
             ))}
           </div>

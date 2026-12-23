@@ -955,6 +955,73 @@
   max-width: 64ch;
 }
 
+/* Restrained editorial Achievements & Leadership ledger */
+.achLedger {
+  border-top: 1px solid var(--border-strong);
+}
+
+.achRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.achMain {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.achTitle {
+  font-family: var(--font-display), sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.achContext {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.achEnd {
+  flex-shrink: 0;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.achLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.achLink:hover {
+  text-decoration: underline;
+}
+
+.achYear {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.recognitionNote {
+  margin-top: 8px;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+
 /* Outside Code Cards */
 .outsideGrid {
   display: grid;

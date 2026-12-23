@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowUpRight, GitMerge } from "lucide-react";
 import {
   HIGHLIGHTED_PRS,
   OPEN_SOURCE_PRS,
+  OSS_VERIFIED_DATE,
   type PullRequestPurpose,
 } from "@/data/portfolio";
 import { SiteHeader } from "./SiteHeader";
@@ -99,7 +100,7 @@ export function OpenSourcePageV3() {
             <span className={styles.chapterNum}>03</span>
             <span className={styles.chapterLine} aria-hidden="true" />
             <span className={styles.chapterLabel}>
-              OPEN SOURCE LEDGER · VERIFIED DEC 2026
+              OPEN SOURCE LEDGER · VERIFIED {OSS_VERIFIED_DATE.toUpperCase()}
             </span>
           </div>
         </div>
@@ -111,7 +112,7 @@ export function OpenSourcePageV3() {
               <p className={styles.pageLead}>
                 A verified record of merged pull requests across robotics, AI
                 CLIs, JavaScript standard libraries, developer tooling, and
-                learning platforms.
+                learning platforms. Last verified: {OSS_VERIFIED_DATE}.
               </p>
             </div>
 

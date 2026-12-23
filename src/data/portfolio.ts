@@ -3,6 +3,7 @@ export type ProjectCategory = "featured" | "systems" | "ai-lab";
 export type ProjectStatus =
   | "Active"
   | "Shipped"
+  | "Deployment Limited"
   | "In Development"
   | "Experimental";
 
@@ -25,6 +26,7 @@ export interface ProjectItem {
   categoryLabel: string;
   featuredRank?: number;
   status: ProjectStatus;
+  recognition?: string;
   year: string;
   role: string;
   tagline: string;
@@ -133,21 +135,75 @@ export const RESUME = {
   available: true,
 } as const;
 
+export interface AchievementItem {
+  id: string;
+  title: string;
+  context: string;
+  year?: string;
+  projectSlug?: string;
+  projectLabel?: string;
+}
+
+export const OSS_VERIFIED_DATE = "Dec 2026";
+
 export const EDUCATION_ENTRIES: EducationEntry[] = [
   {
     id: "nst",
-    institution: "Newton School of Technology",
-    degree: "B.Tech in Computer Science, AI & Machine Learning",
-    period: "2026 – 2030",
+    institution: "Newton School of Technology × S-VYASA University",
+    degree: "B.Tech in Computer Science (AI/ML) · CGPA: Awaited",
+    period: "2026 – 2030 (Expected)",
     status: "Current",
-    note: "Undergraduate program based in Bangalore, India. Active member and contributor with @NST-DEVFORGE.",
+    note: "Undergraduate program based in Bangalore, India. Member and contributor with @NST-DEVFORGE.",
   },
   {
-    id: "spicse",
-    institution: "St. Patrick's Academy (ICSE)",
-    degree: "High School — PCM (Physics, Chemistry, Mathematics)",
-    period: "Completed",
+    id: "spa-xii",
+    institution: "St. Patrick's Academy",
+    degree: "Class XII — ISC · Grade: 92%",
+    period: "2026",
     status: "Completed",
+  },
+  {
+    id: "spa-x",
+    institution: "St. Patrick's Academy",
+    degree: "Class X — ICSE · Grade: 92%",
+    period: "2024",
+    status: "Completed",
+  },
+];
+
+export const ACHIEVEMENTS: AchievementItem[] = [
+  {
+    id: "nst-vanguard",
+    title: "1st Place — NST Vanguard Hackathon",
+    context: "Kyrenis — pharmacy workflow and medicine batch verification prototype",
+    projectSlug: "kyrenis",
+    projectLabel: "Kyrenis",
+  },
+  {
+    id: "hacktoberfest",
+    title: "Top 10 Position — Hacktoberfest Hackathon",
+    context: "Ghost-PR — local staged-diff scanner and AST mutation testing CLI",
+    projectSlug: "ghost-pr",
+    projectLabel: "Ghost-PR",
+  },
+  {
+    id: "build-blr",
+    title: "Build Bengaluru 2.0",
+    context: "Shelf-Sync — city-based retail inventory and reservation system",
+    projectSlug: "shelf-sync",
+    projectLabel: "Shelf-Sync",
+  },
+  {
+    id: "vice-sports-captain",
+    title: "Vice Sports Captain",
+    context: "St. Patrick's Academy",
+    year: "2025",
+  },
+  {
+    id: "tech-board",
+    title: "Tech Board Member",
+    context: "St. Patrick's Academy",
+    year: "2026",
   },
 ];
 
@@ -167,7 +223,7 @@ export const PROJECTS: ProjectItem[] = [
     challenge:
       "Executing three real language runtimes client-side without freezing the UI, emitting unified immutable trace frames for step-by-step scrubbing.",
     overview:
-      "AlgoLab is an interactive data structures and algorithms workspace spanning 12 curriculum categories and 32 topics, with 4 sorting algorithms fully implemented across 3 live runtimes: Bubble Sort, Selection Sort, Insertion Sort, and Merge Sort. Instead of faking animations with pre-recorded keyframes, real implementations execute inside isolated browser Web Workers.",
+      "AlgoLab is an interactive data structures and algorithms workspace spanning 12 curriculum categories and 32 planned topics, with 4 sorting algorithms implemented across 3 live browser runtimes: Bubble Sort, Selection Sort, Insertion Sort, and Merge Sort. Real TypeScript, Python (Pyodide), and Java (TeaVM) code executes inside isolated Web Workers, driving synchronized execution traces, live source-code highlighting, variable inspection, and step-by-step playback controls.",
     problem:
       "Most algorithm visualizers either hard-code one animation sequence detached from actual source code, or require a backend sandbox to compile languages like Python and Java.",
     motivation:
@@ -251,8 +307,9 @@ export const PROJECTS: ProjectItem[] = [
     repoSlug: "MehulNegi/Shelf-Sync",
     category: "systems",
     categoryLabel: "Hackathon · Distributed Systems",
-    featuredRank: 2,
-    status: "Shipped",
+    featuredRank: 4,
+    status: "Deployment Limited",
+    recognition: "Build Bengaluru 2.0",
     year: "2026",
     role: "Co-Builder — Frontend & Product (2-person team)",
     tagline:
@@ -285,10 +342,11 @@ export const PROJECTS: ProjectItem[] = [
     contribution:
       "2-person collaborative hackathon build with @umairkai. Verified from repository commits — Mehul Negi (59 commits): monorepo setup, API contract documentation, React/TypeScript storefront and checkout UI, inventory command center UI, order history/tracking UI, ProfitOS / My Earnings shopkeeper dashboard, reservation countdown UI, Vercel same-origin API proxy, signed reservation gateway integration, and branch merges. @umairkai (22 commits): Fastify API and PostgreSQL schema, atomic checkout and transactional outbox, Kafka outbox publisher, OpenSearch projection consumer, persisted order tracking API, profitability backend foundation/tests, demo-only recent order feed, and Render deployment configuration.",
     verification: [
-      "Frontend shell reachable on Vercel at shelf-sync-tau.vercel.app (HTTP 200 availability only — live backend API routes were unhealthy during audit, so end-to-end checkout is not verified live).",
+      "Re-verified Dec 23, 2026: frontend shell at shelf-sync-tau.vercel.app returned HTTP 200 (0.50s), while GET /api/products?city=pune returned HTTP 502 (0.50s).",
+      "End-to-end live checkout and shopkeeper API mutations are not currently verified online due to the unhealthy external backend service.",
     ],
     limitations: [
-      "Built as a hackathon prototype; during release audit, GET /api/products?city=pune returned HTTP 502 (and previously hung for 55+ seconds), and the shopkeeper routes (#/admin, #/admin/products, #/admin/profit-os, #/admin/orders) stayed stuck on loading skeletons while /api/admin/* endpoints remained pending.",
+      "Built as a Build Bengaluru 2.0 hackathon prototype; external backend API routes remain unavailable (HTTP 502 on /api/products?city=pune during Dec 23, 2026 check), causing storefront cards and shopkeeper routes to stay on loading skeletons.",
     ],
     nextSteps: [
       "Restore or wake the hosted backend API service, add request timeouts with an explicit error/retry state in the UI, and run automated load tests around the 30-second reservation boundary.",
@@ -328,7 +386,7 @@ export const PROJECTS: ProjectItem[] = [
     challenge:
       "Rendering structured MDX-like institutional profiles from PostgreSQL via Drizzle ORM alongside authenticated student goal tracking.",
     overview:
-      "Hosted under the @sonamii organization, Next-Bench helps students explore institutions through dynamic /edu/[slug] profile pages backed by Supabase and PostgreSQL. Authenticated /me dashboards let students save admission goals and track up to three target universities with persistent themes.",
+      "Hosted under the @sonamii organization, Next-Bench structures academic planning and institution comparison in one application. Students browse university, college, and tuition provider profiles through dynamic /edu/[slug] routes backed by Supabase and PostgreSQL via Drizzle ORM, compare options side by side, and track up to three target universities inside authenticated /me workspaces.",
     problem:
       "Students comparing colleges and tuition providers often juggle scattered spreadsheets, outdated brochures, and inconsistent comparison criteria.",
     motivation:
@@ -385,7 +443,7 @@ export const PROJECTS: ProjectItem[] = [
     repoSlug: "MehulNegi/AniView",
     category: "featured",
     categoryLabel: "Flagship · GraphQL UI",
-    featuredRank: 4,
+    featuredRank: 2,
     status: "Shipped",
     year: "2026",
     role: "Creator & Sole Developer",
@@ -451,6 +509,7 @@ export const PROJECTS: ProjectItem[] = [
     category: "systems",
     categoryLabel: "Hackathon · Developer CLI",
     status: "Shipped",
+    recognition: "Top 10 Position — Hacktoberfest Hackathon",
     year: "2026",
     role: "Creator & Primary Developer",
     tagline:
@@ -502,14 +561,15 @@ export const PROJECTS: ProjectItem[] = [
     category: "systems",
     categoryLabel: "Hackathon · Team Build",
     status: "Shipped",
+    recognition: "1st Place — NST Vanguard Hackathon",
     year: "2026",
     role: "Team Member (5-person hackathon team)",
     tagline:
-      "AI-powered pharmacy operating system with batch expiry tracking, OpenFDA lookup, and counterfeit reporting.",
+      "Pharmacy workflow and medicine batch verification platform with expiry tracking, OCR-assisted lookup, and OpenFDA integration.",
     challenge:
-      "Uniting role-based pharmacy operations, MongoDB batch tracking, OpenFDA verification, and a consumer authenticity portal under hackathon deadlines.",
+      "Uniting role-based pharmacy operations, batch expiry monitoring, OCR/batch verification workflows, and OpenFDA drug lookup under hackathon deadlines.",
     overview:
-      "Built collaboratively by a 5-member team, Kyrenis addresses medicine safety and pharmacy workflow bottlenecks. It combines role-based authentication, a pharmacy analytics dashboard, batch-wise inventory and expiry tracking, distributor management, OpenFDA drug lookup, and a consumer portal for verifying batch IDs and reporting suspicious medicines.",
+      "Built collaboratively by a 5-member team for the NST Vanguard Hackathon (1st Place), Kyrenis addresses medicine safety and pharmacy workflow bottlenecks. It combines role-based pharmacy dashboards, batch-wise inventory and expiry tracking, distributor records, OpenFDA drug lookup, OCR/scanning workflow concepts for batch intake, and a consumer portal for verifying batch IDs and reporting suspicious medicines.",
     problem:
       "Pharmacies struggle with fragmented expiry monitoring and lack simple consumer-facing flows to verify medicine batch authenticity.",
     motivation:
@@ -573,7 +633,7 @@ export const PROJECTS: ProjectItem[] = [
     challenge:
       "Implementing real-time Server-Sent Events streaming, token-rate telemetry, and code snippet generation in pure HTML, CSS, and Vanilla JS.",
     overview:
-      "A lightweight, single-purpose LLM playground built with zero frameworks, backend, or build tools. Connects directly to the Groq API over SSE streaming, supports dynamic model discovery and multi-turn history, analyzes prompts for techniques like few-shot or chain-of-thought, exports cURL/Python snippets, and displays TTFT, total latency, and tokens/sec.",
+      "A single-purpose LLM workbench built with zero frameworks, backend, or build tools. Connects directly to the Groq API over SSE streaming with configurable model selection, temperature, max tokens, and stop sequences. A deterministic rule-based analyzer flags prompt techniques (such as few-shot or chain-of-thought), exports equivalent cURL/Python snippets, and tracks time-to-first-token (TTFT), total latency, and tokens/sec when a request runs.",
     problem:
       "Heavy playground web apps hide raw HTTP payloads, streaming mechanics, and timing metrics behind opaque UI abstractions.",
     motivation:
@@ -632,7 +692,7 @@ export const PROJECTS: ProjectItem[] = [
     challenge:
       "Running all-MiniLM-L6-v2 embeddings in-browser via Transformers.js and projecting 384D vectors into interactive 3D space with zero servers.",
     overview:
-      "LLM Pipeline Explorer packs an interactive educational pipeline into a single index.html file with no backend or API keys. Explore a custom frequency-based tokenizer with [UNK] fallback, compare 64D character trigram hashes (spelling) against 384D all-MiniLM-L6-v2 embeddings (meaning), inspect cosine similarity, and orbit vectors in 3D via Plotly.js.",
+      "LLM Pipeline Explorer packs an interactive educational pipeline into a single index.html file with no backend or API keys. A frequency-based tokenizer with [UNK] fallback feeds side-by-side 64D character trigram hashes (lexical spelling similarity) and 384D all-MiniLM-L6-v2 embeddings (semantic meaning). In the captured trigram comparison, spelling overlap drives \"The cat sat on the mat.\" / \"The bat sat on the mat.\" (0.857) higher than \"I love programming in Python.\" / \"Coding in Python is my passion.\" (0.556)—illustrating why semantic embeddings matter—all inspectable in a 3D Plotly.js projection.",
     problem:
       "Beginners often treat tokenization, embeddings, and vector search as magical black boxes because running real models usually requires Python setups or paid APIs.",
     motivation:

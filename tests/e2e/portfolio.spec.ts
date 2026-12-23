@@ -20,6 +20,7 @@ const PUBLIC_ROUTES = [
 
 const VIEWPORTS = [
   { width: 320, height: 640 },
+  { width: 360, height: 740 },
   { width: 375, height: 812 },
   { width: 390, height: 844 },
   { width: 430, height: 932 },
@@ -95,9 +96,10 @@ test.describe("Evidence wording & canonical data", () => {
 });
 
 test.describe("Responsive 9-viewport audit across all routes (Paper & Ink)", () => {
-  test("every public route has zero overflow and valid media across 9 viewports", async ({
+  test("every public route has zero overflow and valid media across 10 viewports", async ({
     page,
   }) => {
+    test.setTimeout(90_000);
     const consoleErrors: string[] = [];
     page.on("console", (msg) => {
       if (msg.type() === "error") consoleErrors.push(msg.text());
@@ -320,10 +322,25 @@ test.describe("Functional regressions", () => {
 
     const footer = page.locator("footer");
     await expect(footer).toContainText("© 2026 Mehul Pundir Negi.");
-    await expect(footer).toContainText("V3.5");
+    await expect(footer).toContainText("V3.6");
     const footerResume = footer.locator("a").filter({ hasText: "Résumé" });
     await expect(footerResume).toHaveAttribute("href", resumePath);
     await expect(footerResume).toHaveAttribute("target", "_blank");
+
+    // V3.6 Hero full name, Download résumé link, and featured order
+    await expect(page.locator("main").getByText("Mehul Pundir Negi").first()).toBeVisible();
+    const heroDownload = page.locator("main a").filter({ hasText: "Download résumé" });
+    await expect(heroDownload).toHaveAttribute("href", resumePath);
+    await expect(heroDownload).toHaveAttribute("download", "Mehul_Pundir_Negi_Resume.pdf");
+
+    const featuredHeadings = await page.locator("#work h3").allInnerTexts();
+    expect(featuredHeadings).toEqual(["AlgoLab", "AniView", "Next-Bench", "Shelf-Sync"]);
+
+    // Genuine browser download check from homepage link
+    const downloadPromise = page.waitForEvent("download");
+    await heroDownload.click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toBe("Mehul_Pundir_Negi_Resume.pdf");
 
     // Mobile nav drawer Résumé link
     await page.setViewportSize({ width: 390, height: 844 });
@@ -374,6 +391,33 @@ test.describe("Functional regressions", () => {
     await expect(dialog.getByText("Download résumé")).toBeVisible();
     await page.keyboard.press("Enter");
     await expect(dialog).toHaveCount(0);
+
+    // V3.6 Education & Achievements accuracy on /about
+    await page.goto("/about", { waitUntil: "networkidle" });
+    await expect(page.getByText("Newton School of Technology × S-VYASA University").first()).toBeVisible();
+    await expect(page.getByText("Class XII (ISC)").first()).toBeVisible();
+    await expect(page.getByText("Class X (ICSE)").first()).toBeVisible();
+    await expect(page.getByText("CGPA: Awaited").first()).toBeVisible();
+    await expect(
+      page.getByText("1st Place — NST Vanguard Hackathon", { exact: true })
+    ).toBeVisible();
+    await expect(
+      page.getByText("Top 10 Position — Hacktoberfest Hackathon", { exact: true })
+    ).toBeVisible();
+    await expect(page.getByText("Build Bengaluru 2.0").first()).toBeVisible();
+    await expect(page.getByText("Vice Sports Captain")).toBeVisible();
+    await expect(page.getByText("Tech Board Member")).toBeVisible();
+
+    // V3.6 Case study recognitions, Shelf-Sync status, and Open Source verified date
+    await page.goto("/projects/kyrenis", { waitUntil: "networkidle" });
+    await expect(page.getByText("1st Place — NST Vanguard Hackathon")).toBeVisible();
+    await page.goto("/projects/ghost-pr", { waitUntil: "networkidle" });
+    await expect(page.getByText("Top 10 Position — Hacktoberfest Hackathon")).toBeVisible();
+    await page.goto("/projects/shelf-sync", { waitUntil: "networkidle" });
+    await expect(page.getByText("Deployment Limited")).toBeVisible();
+    await expect(page.getByText("Build Bengaluru 2.0").first()).toBeVisible();
+    await page.goto("/open-source", { waitUntil: "networkidle" });
+    await expect(page.getByText("Last verified: Dec 2026")).toBeVisible();
   });
 
   test("command palette opens with '/', filters, and closes with Escape", async ({

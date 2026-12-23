@@ -1,4 +1,4 @@
-# Mehul Negi — Portfolio V3.3.1
+# Mehul Pundir Negi — Portfolio V3.6
 
 Personal developer portfolio built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, and **pure Modular CSS** (zero Tailwind CSS).
 
@@ -38,6 +38,14 @@ Playwright regression and `@axe-core/playwright` suites (`tests/e2e/portfolio.sp
 - Automated axe WCAG 2.0/2.1 AA checks across all public routes in both themes
 - Functional regressions: skip link, theme persistence, `/projects` filters, `/open-source` filters/sorting, `/` command palette, screenshot lightbox, architecture diagram lightbox, case study TOC hash/back-forward navigation and mobile disclosure, reduced-motion, and copy-email control
 - Chromium-only acceptance screenshot capture (intentionally skipped in WebKit to avoid duplicate capture runs)
+
+## Release Notes — V3.6 Editorial Refinement
+
+- **Homepage**: Promoted full name (`Mehul Pundir Negi`) in the hero, tightened desktop hero vertical footprint (~12–15%) so Selected Work appears closer to the first viewport, added inline **`Download résumé`** alongside **`View résumé`**, and reordered featured projects to **`AlgoLab → AniView → Next-Bench → Shelf-Sync`**.
+- **Education & Achievements**: Updated About page to accurately list **Newton School of Technology × S-VYASA University** (`B.Tech in Computer Science (AI/ML) · 2026–2030 (Expected) · CGPA: Awaited`) and separate **Class XII — ISC (2026 · 92%)** and **Class X — ICSE (2024 · 92%)**, plus restrained editorial **Achievements & leadership** ledger (NST Vanguard 1st Place, Hacktoberfest Top 10, Build Bengaluru 2.0, Vice Sports Captain 2025, Tech Board Member 2026).
+- **Case Studies**: Updated **Shelf-Sync** status to **`Deployment Limited`** following live Dec 23, 2026 verification (`HTTP 200` frontend, `HTTP 502` `/api/products?city=pune`); added tasteful recognition metadata on **Kyrenis**, **Ghost-PR**, and **Shelf-Sync**; sharpened technical clarity across **AlgoLab**, **Next-Bench**, **LLM Playground**, and **LLM Pipeline Explorer** while preserving all existing media and Ghost-PR unchanged.
+- **Open Source**: Added explicit **`Last verified: Dec 2026`** freshness indicator driven by `OSS_VERIFIED_DATE` in `src/data/portfolio.ts`.
+- **Footer**: Edition stamp updated to **`V3.6`**.
 
 ## Release Notes — V3.3 / V3.3.1
 

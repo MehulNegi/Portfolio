@@ -10,7 +10,7 @@
   grid-template-columns: minmax(0, 1.02fr) minmax(380px, 0.98fr);
   gap: clamp(28px, 4vw, 60px);
   align-items: center;
-  padding: clamp(36px, 5vw, 68px) 0 clamp(40px, 5.5vw, 64px);
+  padding: clamp(26px, 3.6vw, 48px) 0 clamp(28px, 4vw, 48px);
   border-bottom: 1px solid var(--border);
 }
 
@@ -30,7 +30,7 @@
   font-size: 0.74rem;
   letter-spacing: 0.025em;
   color: var(--text-secondary);
-  margin-bottom: 20px;
+  margin-bottom: 14px;
 }
 
 .eyebrowDot {
@@ -43,16 +43,17 @@
 
 .identityLine {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  gap: 6px 14px;
   margin-bottom: 14px;
 }
 
 .heroName {
   font-family: var(--font-display), sans-serif;
-  font-size: clamp(1.12rem, 1.55vw, 1.32rem);
+  font-size: clamp(1.24rem, 1.85vw, 1.56rem);
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   color: var(--text);
 }
 
@@ -81,15 +82,15 @@
 }
 
 .lead {
-  margin-top: 22px;
+  margin-top: 16px;
   font-size: clamp(1rem, 1.3vw, 1.12rem);
-  line-height: 1.62;
+  line-height: 1.58;
   color: var(--text-secondary);
   max-width: 48ch;
 }
 
 .actions {
-  margin-top: 30px;
+  margin-top: 22px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -161,7 +162,7 @@
   display: flex;
   align-items: baseline;
   gap: 10px;
-  padding: 18px 20px;
+  padding: 14px 20px;
   border-right: 1px solid var(--border);
   transition: background-color 150ms var(--ease-out);
 }
@@ -209,9 +210,10 @@
 }
 
 .inlineLinks {
-  display: inline-flex;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 20px;
+  gap: 10px 20px;
 }
 
 .inlineLink {
@@ -523,6 +525,10 @@
   background-color: var(--mat-nextbench);
 }
 
+.cardMatAniView {
+  background-color: var(--mat-aniview);
+}
+
 .matTopLight {
   display: flex;
   align-items: center;
@@ -624,6 +630,11 @@
   padding: 8px;
   border-radius: var(--radius-sm);
   background-color: var(--mat-aniview);
+}
+
+.compactMat.cardMatShelfSync {
+  background-color: var(--mat-shelfsync);
+  border: 1px solid var(--border);
 }
 
 .matIndexInline {

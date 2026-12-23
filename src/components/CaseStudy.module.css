@@ -159,6 +159,23 @@
   line-height: 1.4;
 }
 
+.metaRecognition {
+  grid-column: 1 / -1;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+}
+
+.metaRecognitionVal {
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
 .statsRow {
   margin-top: 20px;
   padding-top: 18px;

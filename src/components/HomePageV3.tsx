@@ -4,6 +4,7 @@ import {
   ArrowUpRight,
   Code2,
   Cpu,
+  Download,
   GitMerge,
   Globe,
   Server,
@@ -67,7 +68,7 @@ export function HomePageV3() {
             </div>
 
             <div className={styles.identityLine}>
-              <span className={styles.heroName}>{SITE.name}</span>
+              <span className={styles.heroName}>{SITE.fullName}</span>
               <span className={styles.identityRule} aria-hidden="true" />
               <span className={styles.identityRole}>CS · AI &amp; ML</span>
             </div>
@@ -122,6 +123,14 @@ export function HomePageV3() {
                 <a href={`mailto:${SITE.email}`} className={styles.inlineLink}>
                   Email
                   <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+                <a
+                  href={RESUME.url}
+                  download={RESUME.downloadFilename}
+                  className={styles.inlineLink}
+                >
+                  Download résumé
+                  <Download size={13} aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -282,18 +291,33 @@ export function HomePageV3() {
           {/* NO. 02 & NO. 03 — Project-specific tonal surfaces */}
           <div className={styles.workGrid}>
             {[secondProject, thirdProject].filter(Boolean).map((project, idx) => {
-              const isShelfSync = project.slug === "shelf-sync";
-              const matClass = isShelfSync
-                ? styles.cardMatShelfSync
-                : styles.cardMatNextBench;
+              const isDarkMat = project.slug === "aniview";
+              const matClass =
+                project.slug === "aniview"
+                  ? styles.cardMatAniView
+                  : project.slug === "shelf-sync"
+                    ? styles.cardMatShelfSync
+                    : styles.cardMatNextBench;
               return (
                 <article key={project.slug} className={styles.workCard}>
                   <div className={`${styles.cardMat} ${matClass}`}>
-                    <div className={styles.matTopLight}>
-                      <span className={styles.matIndexLight}>
+                    <div
+                      className={
+                        isDarkMat ? styles.matTop : styles.matTopLight
+                      }
+                    >
+                      <span
+                        className={
+                          isDarkMat ? styles.matIndex : styles.matIndexLight
+                        }
+                      >
                         NO. 0{idx + 2}
                       </span>
-                      <span className={styles.matSlugLight}>
+                      <span
+                        className={
+                          isDarkMat ? styles.matSlug : styles.matSlugLight
+                        }
+                      >
                         {project.repoSlug}
                       </span>
                     </div>
@@ -304,28 +328,6 @@ export function HomePageV3() {
                     >
                       <ProjectVisual project={project} size="card" />
                     </Link>
-
-                    {/* Shelf-Sync architectural flow strip alongside storefront */}
-                    {isShelfSync && (
-                      <div
-                        className={styles.archStrip}
-                        aria-label="Shelf-Sync event-driven inventory pipeline"
-                      >
-                        {project.architectureFlow.map((step, sIdx) => (
-                          <span key={step.label} className={styles.archPill}>
-                            {sIdx > 0 && (
-                              <span
-                                className={styles.archArrow}
-                                aria-hidden="true"
-                              >
-                                →
-                              </span>
-                            )}
-                            <span>{step.label}</span>
-                          </span>
-                        ))}
-                      </div>
-                    )}
                   </div>
 
                   <div className={styles.workCardBody}>
@@ -391,12 +393,16 @@ export function HomePageV3() {
             })}
           </div>
 
-          {/* NO. 04 — Proper visual showcase for AniView */}
+          {/* NO. 04 — Wide showcase (Shelf-Sync) */}
           {fourthProject && (
             <article className={styles.compactFeature}>
               <Link
                 href={`/projects/${fourthProject.slug}`}
-                className={styles.compactMat}
+                className={`${styles.compactMat} ${
+                  fourthProject.slug === "shelf-sync"
+                    ? styles.cardMatShelfSync
+                    : ""
+                }`}
               >
                 <ProjectVisual project={fourthProject} size="card" />
               </Link>
@@ -404,13 +410,20 @@ export function HomePageV3() {
               <div className={styles.compactBody}>
                 <div className={styles.metaRow}>
                   <span className={styles.matIndexInline}>NO. 04</span>
-                  <span className={styles.statusText}>
+                  <span className={styles.statusPill}>
                     {fourthProject.status}
                   </span>
-                  <span className={styles.metaSep}>·</span>
                   <span className={styles.metaPlain}>
                     {fourthProject.categoryLabel}
                   </span>
+                  {fourthProject.recognition && (
+                    <>
+                      <span className={styles.metaSep}>·</span>
+                      <span className={styles.metaPlain}>
+                        {fourthProject.recognition}
+                      </span>
+                    </>
+                  )}
                   <span className={styles.metaSep}>·</span>
                   <span className={styles.metaPlain}>{fourthProject.year}</span>
                 </div>
@@ -423,6 +436,27 @@ export function HomePageV3() {
                 </Link>
 
                 <p className={styles.workCardDesc}>{fourthProject.tagline}</p>
+
+                {fourthProject.slug === "shelf-sync" && (
+                  <div
+                    className={styles.archStrip}
+                    aria-label="Shelf-Sync event-driven inventory pipeline"
+                  >
+                    {fourthProject.architectureFlow.map((step, sIdx) => (
+                      <span key={step.label} className={styles.archPill}>
+                        {sIdx > 0 && (
+                          <span
+                            className={styles.archArrow}
+                            aria-hidden="true"
+                          >
+                            →
+                          </span>
+                        )}
+                        <span>{step.label}</span>
+                      </span>
+                    ))}
+                  </div>
+                )}
 
                 <div className={styles.compactFooter}>
                   <div className={styles.techRow}>
@@ -498,10 +532,10 @@ export function HomePageV3() {
               </p>
               <p className={styles.aboutCopy}>
                 I&apos;m a computer science undergraduate at{" "}
-                <strong>Newton School of Technology</strong> in Bangalore,
-                focused on running real language runtimes inside browser
-                workers, designing local-first CLI tools, and contributing
-                precise fixes to public open-source repositories.
+                <strong>Newton School of Technology × S-VYASA University</strong>{" "}
+                in Bangalore, focused on running real language runtimes inside
+                browser workers, designing local-first CLI tools, and
+                contributing precise fixes to public open-source repositories.
               </p>
               <p className={styles.aboutCopy}>
                 I learn fastest by shipping complete systems, reading upstream

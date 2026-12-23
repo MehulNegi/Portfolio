@@ -210,6 +210,14 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
               <div className={styles.metaLabel}>Repository</div>
               <div className={styles.metaVal}>{project.repoSlug}</div>
             </div>
+            {project.recognition && (
+              <div className={styles.metaRecognition}>
+                <div className={styles.metaLabel}>Recognition</div>
+                <div className={styles.metaRecognitionVal}>
+                  {project.recognition}
+                </div>
+              </div>
+            )}
           </div>
 
           {stats.length > 0 && (

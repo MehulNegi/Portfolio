@@ -258,11 +258,23 @@ export function ProjectsPageV3() {
 
                     <div className={styles.projectCardBody}>
                       <div className={styles.metaRow}>
-                        <span className={styles.statusBadge}>
+                        <span
+                          className={`${styles.statusBadge} ${
+                            project.status === "Deployment Limited"
+                              ? styles.statusBadgeWip
+                              : ""
+                          }`}
+                        >
                           {project.status}
                         </span>
                         <span>{project.role}</span>
                       </div>
+
+                      {project.recognition && (
+                        <div className={styles.recognitionNote}>
+                          {project.recognition}
+                        </div>
+                      )}
 
                       <Link
                         href={`/projects/${project.slug}`}
@@ -428,7 +440,8 @@ export function ProjectsPageV3() {
                 project.slug === "llm-playground";
               const isWip =
                 project.status === "In Development" ||
-                project.status === "Experimental";
+                project.status === "Experimental" ||
+                project.status === "Deployment Limited";
               const numLabel = isAll
                 ? `NO. 0${idx + 5}`
                 : `NO. 0${PROJECTS.findIndex((p) => p.slug === project.slug) + 1}`;
@@ -482,6 +495,11 @@ export function ProjectsPageV3() {
                     >
                       <h3 className={styles.cardTitle}>{project.name}</h3>
                     </Link>
+                    {project.recognition && (
+                      <div className={styles.recognitionNote}>
+                        {project.recognition}
+                      </div>
+                    )}
                     <p className={styles.cardDesc}>{project.tagline}</p>
 
                     <div className={styles.chipRow}>
