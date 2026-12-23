@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { PROJECTS, type ProjectItem } from "@/data/portfolio";
 import { SiteHeader } from "@/components/SiteHeader";
-import { SiteFooter } from "@/components/SiteFooter";
 import { CaseStudyToc, type TocItem } from "@/components/CaseStudyToc";
 import { ImageLightbox, type LightboxSlide } from "@/components/ImageLightbox";
 import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
@@ -447,8 +446,6 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           </div>
         </footer>
       </main>
-
-      <SiteFooter />
     </>
   );
 }

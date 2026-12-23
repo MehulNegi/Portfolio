@@ -1,105 +1,59 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Download } from "lucide-react";
-import { ACHIEVEMENTS, EDUCATION_ENTRIES, RESUME, SITE } from "@/data/portfolio";
+import {
+  ACHIEVEMENTS,
+  BEYOND_CODING,
+  EDUCATION_ENTRIES,
+  RESUME,
+  SITE,
+} from "@/data/portfolio";
 import { SiteHeader } from "@/components/SiteHeader";
-import { SiteFooter } from "@/components/SiteFooter";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
 import styles from "@/components/EditorialPages.module.css";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Background, education, engineering philosophy, résumé, and contact details for Mehul Pundir Negi — CS undergraduate in Bangalore, India.",
+    "About Mehul Pundir Negi — computer science undergraduate at Newton School of Technology × S-VYASA University in Bangalore, India.",
   alternates: { canonical: "/about" },
 };
 
-const INTEREST_LINKS = [
+const INTERESTS_LEARNING = [
   {
-    topic: "Running real Python & Java inside browser Web Workers",
-    label: "AlgoLab",
-    href: "/projects/algolab",
+    title: "Full-stack Development",
+    description:
+      "Learning how frontend and backend technologies work together to create complete web applications.",
   },
   {
-    topic: "Concurrency-safe reservations & event-driven inventory sync",
-    label: "Shelf-Sync",
-    href: "/projects/shelf-sync",
+    title: "Artificial Intelligence",
+    description:
+      "Exploring AI models, developer tools, and practical applications of artificial intelligence.",
   },
   {
-    topic: "Local-first AI CLIs & AST mutation testing",
-    label: "Ghost-PR",
-    href: "/projects/ghost-pr",
+    title: "Data Structures & Algorithms",
+    description:
+      "Strengthening programming fundamentals, problem-solving skills, and algorithmic thinking.",
   },
   {
-    topic: "Inspecting raw LLM SSE streams & 3D vector similarity",
-    label: "AI labs",
-    href: "/projects/llm-pipeline-explorer",
+    title: "Open-source Software",
+    description:
+      "Learning from existing projects and contributing to public repositories where possible.",
   },
   {
-    topic: "Verified upstream fixes in public repositories",
-    label: "Open Source",
-    href: "/open-source",
-  },
-];
-
-const JOURNEY_TIMELINE = [
-  {
-    period: EDUCATION_ENTRIES[2].period,
-    title: `${EDUCATION_ENTRIES[2].institution} — Class X (ICSE)`,
-    detail: "Secondary Education · Grade: 92%",
-    current: false,
+    title: "Native macOS Development",
+    description: "Experimenting with applications and tools for macOS.",
   },
   {
-    period: EDUCATION_ENTRIES[1].period,
-    title: `${EDUCATION_ENTRIES[1].institution} — Class XII (ISC)`,
-    detail: "Higher Secondary Education · Grade: 92%",
-    current: false,
-  },
-  {
-    period: EDUCATION_ENTRIES[0].period,
-    title: EDUCATION_ENTRIES[0].institution,
-    detail: `${EDUCATION_ENTRIES[0].degree}. ${EDUCATION_ENTRIES[0].note ?? ""}`,
-    current: true,
-  },
-  {
-    period: "Aug – Oct 2026",
-    title: "Open source contributions",
-    detail:
-      "14 merged pull requests across Cotal-AI/Cotal, Hebbian-Robotics/hflow, stdlib-js/stdlib, freeCodeCamp, and developer tooling repositories.",
-    current: false,
-  },
-  {
-    period: "2026",
-    title: "Shipped builds & hackathons",
-    detail:
-      "Built AlgoLab, Ghost-PR (Top 10 — Hacktoberfest Hackathon), AniView, LLM Playground, and LLM Pipeline Explorer, and collaborated on Kyrenis (1st Place — NST Vanguard Hackathon), Shelf-Sync (Build Bengaluru 2.0), and Next-Bench.",
-    current: false,
-  },
-];
-
-const OUTSIDE_CODE = [
-  {
-    num: "01",
-    title: "Anime & visual storytelling",
-    body: "Tracking shows and typography-heavy print aesthetics inspired both the Paper/Ink design system and AniView.",
-    linkLabel: "See AniView (Centaurus27)",
-    href: "/projects/aniview",
-  },
-  {
-    num: "02",
-    title: "Video games",
-    body: "Drawn to responsive game feel, tight feedback loops, and crisp UI states — habits that carry straight into interactive web tools.",
-  },
-  {
-    num: "03",
-    title: "Personal software craft",
-    body: "Tinkering with zero-dependency browser tools, local LLM workflows, and keyboard-first native macOS experiments.",
-    linkLabel: "Explore LLM Playground",
-    href: "/projects/llm-playground",
+    title: "UI/UX Design",
+    description:
+      "Exploring intuitive interfaces, visual design, and better user experiences.",
   },
 ];
 
 export default function AboutPage() {
+  const visibleBeyond = BEYOND_CODING.filter((item) => item.enabled);
+
   return (
     <>
       <SiteHeader />
@@ -113,26 +67,31 @@ export default function AboutPage() {
           <div className={styles.chapterRail}>
             <span className={styles.chapterNum}>02</span>
             <span className={styles.chapterLine} aria-hidden="true" />
-            <span className={styles.chapterLabel}>ABOUT &amp; PROFILE · ED.2026</span>
+            <span className={styles.chapterLabel}>ABOUT</span>
           </div>
         </div>
 
-        {/* Expressive Editorial Intro + Identity Specimen Plate */}
-        <header className={styles.heroHeader}>
+        {/* 1. Introduction + Simplified Profile Record */}
+        <header className={styles.heroHeader} aria-labelledby="about-name">
           <div className={styles.aboutHeroGrid}>
             <div>
-              <h1 className={styles.pageTitle}>{SITE.fullName}</h1>
+              <h1 id="about-name" className={styles.pageTitle}>
+                {SITE.fullName}
+              </h1>
               <p className={styles.pageLead}>
-                Computer science undergraduate at Newton School of Technology ×
-                S-VYASA University in Bangalore, India. I build practical
-                software across browser execution runtimes, backend systems,
-                local-first AI tools, and native macOS interfaces.
+                Hi, I&apos;m Mehul Pundir Negi, a computer science undergraduate
+                pursuing a B.Tech in Computer Science (AI/ML) at Newton School
+                of Technology × S-VYASA University in Bangalore, India.
+              </p>
+              <p className={styles.prose} style={{ marginTop: 14 }}>
+                I&apos;m passionate about technology, software development, and
+                exploring how ideas can be turned into useful applications.
               </p>
             </div>
 
             <aside className={styles.idPlate} aria-label="Profile summary">
               <div className={styles.idPlateHeader}>
-                <span>PROFILE · RECORD</span>
+                <span>PROFILE</span>
                 <span className={styles.idStamp} aria-hidden="true">
                   銘
                 </span>
@@ -146,9 +105,9 @@ export default function AboutPage() {
                 <span className={styles.idVal}>{SITE.location}</span>
               </div>
               <div className={styles.idRow}>
-                <span className={styles.idKey}>Program</span>
+                <span className={styles.idKey}>Education</span>
                 <span className={styles.idVal}>
-                  B.Tech CS (AI/ML) · CGPA: Awaited
+                  B.Tech in Computer Science (AI/ML)
                 </span>
               </div>
               <div className={styles.idRow}>
@@ -157,17 +116,7 @@ export default function AboutPage() {
               </div>
               <div className={styles.idRow}>
                 <span className={styles.idKey}>Club</span>
-                <span className={styles.idVal}>
-                  <span className={styles.orgToken}>@NST-DEVFORGE</span>{" "}
-                  (member &amp; contributor)
-                </span>
-              </div>
-              <div className={styles.idRow}>
-                <span className={styles.idKey}>OSS / Collab</span>
-                <span className={styles.idVal}>
-                  <span className={styles.orgToken}>@sonamii</span> (collab) ·{" "}
-                  <span className={styles.orgToken}>@Cotal-AI</span> (external PRs)
-                </span>
+                <span className={styles.idVal}>NST-DEVFORGE</span>
               </div>
               <div className={styles.idRow}>
                 <span className={styles.idKey}>Résumé</span>
@@ -201,127 +150,94 @@ export default function AboutPage() {
           </div>
         </header>
 
-        {/* Engineering Philosophy Statement */}
-        <section className={styles.section} aria-label="Engineering philosophy">
-          <blockquote className={styles.philosophyQuote}>
-            Understand what happens beneath the interface — run real code inside
-            workers, keep writes consistent at the database boundary, and
-            document trade-offs honestly.
-          </blockquote>
-        </section>
-
-        {/* Narrative + Connected Interests */}
-        <section className={styles.section} aria-labelledby="background-heading">
-          <div className={styles.aboutTwoCol}>
-            <div>
-              <div className={styles.subHeader}>
-                <h2 id="background-heading" className={styles.subHeading}>
-                  How I build
-                </h2>
-              </div>
-              <p className={styles.prose}>
-                I got drawn into engineering by wanting to see how tools work
-                underneath the UI — running real Python and Java implementations
-                inside Web Workers instead of faking animations, separating
-                database reservation safety from asynchronous event propagation,
-                and inspecting raw LLM SSE streams without frameworks.
-              </p>
-              <p className={styles.prose}>
-                I collaborate on student projects with{" "}
-                <strong>@sonamii</strong>, contribute as a member of{" "}
-                <strong>@NST-DEVFORGE</strong>, and submit external pull
-                requests to active repositories such as{" "}
-                <strong>Cotal-AI/Cotal</strong> and{" "}
-                <strong>Hebbian-Robotics/hflow</strong>.
-              </p>
-
-              {/* Accurate technical distinction: reservations vs transactional outbox */}
-              <div className={styles.distinctionGrid}>
-                <div className={styles.distinctionCard}>
-                  <span className={styles.distinctionTag}>Correctness</span>
-                  <h3 className={styles.distinctionTitle}>
-                    Concurrency-safe reservations
-                  </h3>
-                  <p className={styles.distinctionBody}>
-                    Database-layer 30-second holds prevent concurrent shoppers
-                    from claiming the same unit and stop overselling.
-                  </p>
-                </div>
-                <div className={styles.distinctionCard}>
-                  <span className={styles.distinctionTag}>Consistency</span>
-                  <h3 className={styles.distinctionTitle}>
-                    Transactional outbox
-                  </h3>
-                  <p className={styles.distinctionBody}>
-                    Commits inventory changes and outgoing event records in one
-                    PostgreSQL transaction so Kafka and OpenSearch stay reliably
-                    synced without dual-write drift.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <div className={styles.subHeader}>
-                <h2 className={styles.subHeading}>Current interests</h2>
-              </div>
-              <div className={styles.interestGrid}>
-                {INTEREST_LINKS.map((item) => (
-                  <Link
-                    key={item.topic}
-                    href={item.href}
-                    className={styles.interestLinkRow}
-                  >
-                    <span className={styles.interestTitle}>{item.topic}</span>
-                    <span className={styles.interestProject}>
-                      {item.label}
-                      <ArrowRight size={12} aria-hidden="true" />
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Education & Journey Timeline */}
+        {/* 2. My Journey */}
         <section className={styles.section} aria-labelledby="journey-heading">
           <div className={styles.subHeader}>
             <h2 id="journey-heading" className={styles.subHeading}>
-              Education &amp; path so far
+              My Journey
             </h2>
-            <span className={styles.subMeta}>VERIFIED MILESTONES</span>
           </div>
+          <p className={styles.prose}>
+            I&apos;m currently in the early stages of my journey as a developer.
+            I enjoy learning through hands-on projects, experimenting with new
+            technologies, and understanding how software works.
+          </p>
+          <p className={styles.prose}>
+            I&apos;ve worked on web applications, educational tools, AI
+            experiments, and hackathon projects, both independently and as part
+            of a team.
+          </p>
+          <p className={styles.prose}>
+            I use documentation, open-source resources, and AI-assisted
+            development tools to explore ideas, build prototypes, and improve my
+            understanding of programming.
+          </p>
+        </section>
 
-          <div className={styles.timeline}>
-            {JOURNEY_TIMELINE.map((item) => (
-              <div key={item.title} className={styles.timelineItem}>
-                <span
-                  className={`${styles.timelineDot} ${
-                    item.current ? styles.timelineDotAccent : ""
-                  }`}
-                  aria-hidden="true"
-                />
-                <div className={styles.timelinePeriod}>
-                  <span>{item.period}</span>
-                  {item.current && (
-                    <span className={styles.timelineBadge}>CURRENT</span>
-                  )}
-                </div>
-                <h3 className={styles.timelineTitle}>{item.title}</h3>
-                <p className={styles.timelineSub}>{item.detail}</p>
+        {/* 3. Interests & Learning */}
+        <section className={styles.section} aria-labelledby="interests-heading">
+          <div className={styles.subHeader}>
+            <h2 id="interests-heading" className={styles.subHeading}>
+              Interests &amp; Learning
+            </h2>
+          </div>
+          <div className={styles.outsideGrid}>
+            {INTERESTS_LEARNING.map((item) => (
+              <div key={item.title} className={styles.outsideCard}>
+                <h3 className={styles.outsideTitle} style={{ marginTop: 0 }}>
+                  {item.title}
+                </h3>
+                <p className={styles.outsideBody}>{item.description}</p>
               </div>
             ))}
           </div>
         </section>
 
-        {/* Achievements & Leadership */}
-        <section className={styles.section} aria-labelledby="achievements-heading">
+        {/* 4. Education & Journey (Reverse chronological) */}
+        <section className={styles.section} aria-labelledby="education-heading">
+          <div className={styles.subHeader}>
+            <h2 id="education-heading" className={styles.subHeading}>
+              Education &amp; Journey
+            </h2>
+          </div>
+
+          <div className={styles.timeline}>
+            {EDUCATION_ENTRIES.map((entry) => {
+              const isCurrent = entry.status === "Current";
+              return (
+                <div key={entry.id} className={styles.timelineItem}>
+                  <span
+                    className={`${styles.timelineDot} ${
+                      isCurrent ? styles.timelineDotAccent : ""
+                    }`}
+                    aria-hidden="true"
+                  />
+                  <div className={styles.timelinePeriod}>
+                    <span>{entry.period}</span>
+                    {isCurrent && (
+                      <span className={styles.timelineBadge}>CURRENT</span>
+                    )}
+                  </div>
+                  <h3 className={styles.timelineTitle}>{entry.institution}</h3>
+                  <p className={styles.timelineSub}>
+                    {entry.degree}
+                    {entry.note ? ` · ${entry.note}` : ""}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* 5. Achievements & Leadership */}
+        <section
+          className={styles.section}
+          aria-labelledby="achievements-heading"
+        >
           <div className={styles.subHeader}>
             <h2 id="achievements-heading" className={styles.subHeading}>
-              Achievements &amp; leadership
+              Achievements &amp; Leadership
             </h2>
-            <span className={styles.subMeta}>HACKATHONS &amp; ROLES</span>
           </div>
 
           <div className={styles.achLedger}>
@@ -329,7 +245,10 @@ export default function AboutPage() {
               <div key={item.id} className={styles.achRow}>
                 <div className={styles.achMain}>
                   <span className={styles.achTitle}>{item.title}</span>
-                  <span className={styles.achContext}>{item.context}</span>
+                  <span className={styles.achContext}>
+                    {item.context}
+                    {item.year ? ` · ${item.year}` : ""}
+                  </span>
                 </div>
                 <div className={styles.achEnd}>
                   {item.projectSlug && item.projectLabel ? (
@@ -349,24 +268,24 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Expressive Outside Code Shelf */}
-        <section className={styles.sectionNoBorder} aria-labelledby="outside-heading">
+        {/* 6. Beyond Coding */}
+        <section className={styles.sectionNoBorder} aria-labelledby="beyond-heading">
           <div className={styles.subHeader}>
-            <h2 id="outside-heading" className={styles.subHeading}>
-              Outside code
+            <h2 id="beyond-heading" className={styles.subHeading}>
+              Beyond Coding
             </h2>
-            <span className={styles.subMeta}>OFF-SCREEN</span>
           </div>
 
-          <div className={styles.outsideGrid}>
-            {OUTSIDE_CODE.map((card) => (
-              <div key={card.num} className={styles.outsideCard}>
-                <span className={styles.outsideNum}>{card.num}</span>
-                <h3 className={styles.outsideTitle}>{card.title}</h3>
-                <p className={styles.outsideBody}>{card.body}</p>
-                {card.href && card.linkLabel && (
-                  <Link href={card.href} className={styles.outsideLink}>
-                    {card.linkLabel}
+          <div className={styles.distinctionGrid}>
+            {visibleBeyond.map((item) => (
+              <div key={item.id} className={styles.outsideCard}>
+                <h3 className={styles.outsideTitle} style={{ marginTop: 0 }}>
+                  {item.title}
+                </h3>
+                <p className={styles.outsideBody}>{item.description}</p>
+                {item.href && item.linkLabel && (
+                  <Link href={item.href} className={styles.outsideLink}>
+                    {item.linkLabel}
                     <ArrowRight size={12} aria-hidden="true" />
                   </Link>
                 )}
@@ -375,7 +294,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Closing Contact Band */}
+        {/* 7. Contact */}
         <section
           id="contact"
           className={styles.closingBand}
@@ -384,11 +303,12 @@ export default function AboutPage() {
           <div className={styles.closingRow}>
             <div>
               <h2 id="about-contact-heading" className={styles.closingTitle}>
-                Let&apos;s build something worth shipping.
+                Let&apos;s connect.
               </h2>
               <p className={styles.closingText}>
-                Reach out for collaborations, open-source contributions,
-                hackathons, or software engineering conversations.
+                I&apos;m open to learning opportunities, internships, student
+                collaborations, hackathons, open-source contributions, and
+                conversations about technology.
               </p>
               <div className={styles.closingLinks}>
                 <a
@@ -438,8 +358,6 @@ export default function AboutPage() {
           </div>
         </section>
       </main>
-
-      <SiteFooter />
     </>
   );
 }

@@ -10,7 +10,6 @@ import {
   type PullRequestPurpose,
 } from "@/data/portfolio";
 import { SiteHeader } from "./SiteHeader";
-import { SiteFooter } from "./SiteFooter";
 import styles from "./EditorialPages.module.css";
 
 const PURPOSE_FILTERS: { id: "all" | PullRequestPurpose; label: string }[] = [
@@ -110,9 +109,9 @@ export function OpenSourcePageV3() {
             <div>
               <h1 className={styles.pageTitle}>Open source contributions</h1>
               <p className={styles.pageLead}>
-                A verified record of merged pull requests across robotics, AI
-                CLIs, JavaScript standard libraries, developer tooling, and
-                learning platforms. Last verified: {OSS_VERIFIED_DATE}.
+                A record of {OPEN_SOURCE_PRS.length} merged pull requests across
+                public repositories, including documentation, validation, and
+                community contributions. Last verified: {OSS_VERIFIED_DATE}.
               </p>
             </div>
 
@@ -370,8 +369,6 @@ export function OpenSourcePageV3() {
           </div>
         </section>
       </main>
-
-      <SiteFooter />
     </>
   );
 }

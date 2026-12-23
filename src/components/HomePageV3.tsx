@@ -22,7 +22,6 @@ import {
   SITE,
 } from "@/data/portfolio";
 import { SiteHeader } from "./SiteHeader";
-import { SiteFooter } from "./SiteFooter";
 import { ProjectVisual } from "./ProjectVisual";
 import { CopyEmailButton } from "./CopyEmailButton";
 import { EngineeringInLayers } from "./EngineeringInLayers";
@@ -31,10 +30,12 @@ import styles from "./HomePageV3.module.css";
 const EXPERTISE_ICONS = [Code2, Globe, Server, Cpu, Terminal];
 
 const INTERESTS = [
-  "Browser execution runtimes",
-  "Event-driven backends",
-  "Local-first AI tooling",
-  "Native macOS software",
+  "Software development",
+  "Web development",
+  "Artificial intelligence",
+  "Open-source software",
+  "Native macOS development",
+  "UI/UX design",
 ];
 
 const WORK_STATUS = ["ACTIVE", "EXPLORING", "ACTIVE"];
@@ -62,9 +63,7 @@ export function HomePageV3() {
           <div className={styles.heroLeft}>
             <div className={styles.eyebrow}>
               <span className={styles.eyebrowDot} aria-hidden="true" />
-              <span>
-                Bangalore, India · Building AlgoLab &amp; open-source tooling
-              </span>
+              <span>Bangalore, India · Learning, building &amp; exploring</span>
             </div>
 
             <div className={styles.identityLine}>
@@ -78,9 +77,10 @@ export function HomePageV3() {
             </h1>
 
             <p className={styles.lead}>
-              Computer science student and software developer building browser
-              execution runtimes, event-driven backends, local-first AI tools,
-              and native macOS software.
+              Computer science undergraduate interested in software development,
+              artificial intelligence, and building useful applications.
+              Currently learning through personal projects, hackathons, and
+              open-source contributions.
             </p>
 
             <div className={styles.actions}>
@@ -148,7 +148,7 @@ export function HomePageV3() {
             <span className={styles.evidenceSep} aria-hidden="true">
               —
             </span>
-            <span className={styles.evidenceLabel}>Documented builds</span>
+            <span className={styles.evidenceLabel}>Documented Projects</span>
           </Link>
           <Link href="/open-source" className={styles.evidenceItem}>
             <span className={`${styles.evidenceNum} ${styles.evidenceNumAccent}`}>
@@ -157,14 +157,14 @@ export function HomePageV3() {
             <span className={styles.evidenceSep} aria-hidden="true">
               —
             </span>
-            <span className={styles.evidenceLabel}>Merged pull requests</span>
+            <span className={styles.evidenceLabel}>Merged Pull Requests</span>
           </Link>
           <Link href="/projects" className={styles.evidenceItem}>
             <span className={styles.evidenceNum}>{liveDeployCount}</span>
             <span className={styles.evidenceSep} aria-hidden="true">
               —
             </span>
-            <span className={styles.evidenceLabel}>Live deployments</span>
+            <span className={styles.evidenceLabel}>Deployed Projects</span>
           </Link>
         </div>
 
@@ -527,25 +527,28 @@ export function HomePageV3() {
           <div className={styles.aboutGrid}>
             <div className={styles.aboutLeadCol}>
               <p className={styles.aboutPull}>
-                I enjoy software where the engineering underneath is as
-                considered as the interface in front of you.
+                Curious by nature. Learning by building.
               </p>
               <p className={styles.aboutCopy}>
                 I&apos;m a computer science undergraduate at{" "}
                 <strong>Newton School of Technology × S-VYASA University</strong>{" "}
-                in Bangalore, focused on running real language runtimes inside
-                browser workers, designing local-first CLI tools, and
-                contributing precise fixes to public open-source repositories.
+                in Bangalore, India.
               </p>
               <p className={styles.aboutCopy}>
-                I learn fastest by shipping complete systems, reading upstream
-                source code, and documenting trade-offs honestly.
+                I&apos;m interested in software development, artificial
+                intelligence, and building applications that solve practical
+                problems. I enjoy experimenting with new technologies,
+                participating in hackathons, and contributing to open-source
+                projects.
+              </p>
+              <p className={styles.aboutCopy}>
+                I&apos;m currently strengthening my programming fundamentals
+                while exploring how different technologies come together to
+                create useful software.
               </p>
 
               <div className={styles.interestBlock}>
-                <span className={styles.interestLabel}>
-                  Engineering interests
-                </span>
+                <span className={styles.interestLabel}>Areas of interest</span>
                 <div className={styles.interestRow}>
                   {INTERESTS.map((topic) => (
                     <span key={topic} className={styles.interestTag}>
@@ -558,7 +561,7 @@ export function HomePageV3() {
 
             <div className={styles.eduPanel}>
               <div className={styles.eduPanelHeader}>
-                <span>Education &amp; affiliation</span>
+                <span>Education</span>
                 <span className={styles.eduMeta}>{SITE.location}</span>
               </div>
 
@@ -582,15 +585,6 @@ export function HomePageV3() {
                   <div className={styles.eduPeriod}>{entry.period}</div>
                 </div>
               ))}
-
-              <div className={styles.eduRow}>
-                <div className={styles.eduTop}>
-                  <span className={styles.eduSchool}>Collaborations</span>
-                </div>
-                <div className={styles.eduDegree}>
-                  {SITE.orgs.map((o) => `@${o}`).join(" · ")}
-                </div>
-              </div>
             </div>
           </div>
         </section>
@@ -704,7 +698,7 @@ export function HomePageV3() {
           </div>
         </section>
 
-        {/* ================= 04 / TECHNICAL FOCUS ================= */}
+        {/* ================= 04 / SKILLS & TECHNOLOGIES ================= */}
         <section
           id="expertise"
           className={styles.section}
@@ -713,17 +707,17 @@ export function HomePageV3() {
           <div className={styles.chapterBar}>
             <span className={styles.chapterNum}>04</span>
             <span className={styles.chapterRule} aria-hidden="true" />
-            <span className={styles.chapterTag}>TECHNICAL FOCUS</span>
+            <span className={styles.chapterTag}>SKILLS &amp; TECHNOLOGIES</span>
           </div>
 
           <div className={styles.sectionHeader}>
             <div>
               <h2 id="expertise-heading" className={styles.sectionHeading}>
-                Technical focus
+                Skills &amp; technologies
               </h2>
               <p className={styles.sectionSub}>
-                Tools and runtimes paired directly with shipped projects and
-                public repositories.
+                Programming languages, development tools, and technologies
+                I&apos;m learning or have explored through projects.
               </p>
             </div>
           </div>
@@ -752,7 +746,7 @@ export function HomePageV3() {
                   </div>
 
                   <div className={styles.expertiseEvidence}>
-                    <span className={styles.evidenceLabel}>Verified in</span>
+                    <span className={styles.evidenceLabel}>Used in projects</span>
                     <div className={styles.evidenceLinks}>
                       {group.evidence.map((ref) => (
                         <Link
@@ -788,8 +782,7 @@ export function HomePageV3() {
                 Current work
               </h2>
               <p className={styles.sectionSub}>
-                Ongoing engineering tracks without fabricated timelines or
-                placeholder percentages.
+                Current projects and areas of active learning.
               </p>
             </div>
           </div>
@@ -852,9 +845,9 @@ export function HomePageV3() {
                   Let&apos;s build something worth shipping.
                 </h2>
                 <p className={styles.contactLead}>
-                  Open to collaborating on ambitious software projects,
-                  open-source contributions, hackathons, and engineering
-                  conversations.
+                  I&apos;m open to learning opportunities, internships, student
+                  collaborations, hackathons, open-source contributions, and
+                  conversations about technology.
                 </p>
 
                 <div className={styles.contactActions}>
@@ -910,8 +903,6 @@ export function HomePageV3() {
           </div>
         </section>
       </main>
-
-      <SiteFooter />
     </>
   );
 }

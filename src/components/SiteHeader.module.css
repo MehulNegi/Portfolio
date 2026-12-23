@@ -75,7 +75,12 @@
 .controls {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 20px;
+}
+
+.paletteWrap {
+  display: inline-flex;
+  align-items: center;
 }
 
 .nav {
@@ -208,13 +213,17 @@
   display: none;
 }
 
-@media (max-width: 1040px) {
+@media (max-width: 1080px) {
   .controls {
-    gap: 18px;
+    gap: 14px;
   }
 
   .nav {
-    gap: 18px;
+    gap: 16px;
+  }
+
+  .paletteWrap {
+    display: none;
   }
 }
 

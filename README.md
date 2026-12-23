@@ -1,4 +1,4 @@
-# Mehul Pundir Negi — Portfolio V3.6
+# Mehul Pundir Negi — Portfolio V3.7
 
 Personal developer portfolio built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, and **pure Modular CSS** (zero Tailwind CSS).
 
@@ -38,6 +38,15 @@ Playwright regression and `@axe-core/playwright` suites (`tests/e2e/portfolio.sp
 - Automated axe WCAG 2.0/2.1 AA checks across all public routes in both themes
 - Functional regressions: skip link, theme persistence, `/projects` filters, `/open-source` filters/sorting, `/` command palette, screenshot lightbox, architecture diagram lightbox, case study TOC hash/back-forward navigation and mobile disclosure, reduced-motion, and copy-email control
 - Chromium-only acceptance screenshot capture (intentionally skipped in WebKit to avoid duplicate capture runs)
+
+## Release Notes — V3.7 Personal Branding, Authenticity & Content Refinement
+
+- **Authentic student framing**: Updated hero, biography, SEO/JSON-LD (`Computer Science Undergraduate & Student Developer`), *Engineering in Layers* layer descriptions, and **Current work** to accurately reflect a first-year CS undergraduate learning through projects, hackathons, open source, and AI-assisted development tools.
+- **Footer removal + persistent Command Palette**: Removed the redundant global `<SiteFooter />` across all routes and mounted `<CommandPalette />` inside `SiteHeader` (desktop `Jump /` trigger; global `/` shortcut active everywhere).
+- **Statistics labels**: Refined to `Documented Projects`, `Merged Pull Requests`, and `Deployed Projects`.
+- **About page restructuring**: Simplified to 7 sections (`Introduction`, `My Journey`, `Interests & Learning`, `Education & Journey`, `Achievements & Leadership`, `Beyond Coding`, `Contact`); removed `CGPA: Awaited` from the website (preserved in the PDF), removed `OSS / COLLAB` metadata, pull quote, and `Concurrency-safe reservations` / `Transactional outbox` cards from personal biography (kept in Shelf-Sync case study).
+- **Skills & Technologies**: Reorganized into 3 honest groups (`Languages & Foundations`, `Frameworks & Development Tools`, `Technologies Explored Through Projects`) with `Used in projects` links.
+- **AI-assisted development transparency**: Revised all 8 project `role` and `contribution` statements to remove overstated `Sole Developer` wording and distinguish repository commit activity, team work, and AI-assisted implementation.
 
 ## Release Notes — V3.6 Editorial Refinement
 

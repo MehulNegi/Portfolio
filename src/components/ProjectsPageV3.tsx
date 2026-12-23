@@ -5,7 +5,6 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { PROJECTS, SITE, type ProjectCategory, type ProjectItem } from "@/data/portfolio";
 import { SiteHeader } from "./SiteHeader";
-import { SiteFooter } from "./SiteFooter";
 import { ProjectVisual } from "./ProjectVisual";
 import styles from "./EditorialPages.module.css";
 
@@ -573,8 +572,6 @@ export function ProjectsPageV3() {
           </div>
         </section>
       </main>
-
-      <SiteFooter />
     </>
   );
 }

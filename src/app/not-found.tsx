@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
-import { SiteFooter } from "@/components/SiteFooter";
 import styles from "@/components/InnerPage.module.css";
 
 export default function NotFound() {
@@ -36,7 +35,6 @@ export default function NotFound() {
           </div>
         </header>
       </main>
-      <SiteFooter />
     </>
   );
 }

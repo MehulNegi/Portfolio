@@ -39,8 +39,8 @@ const notoSansJP = Noto_Sans_JP({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `${SITE.name} — Software Developer`,
-    template: `%s — ${SITE.name}`,
+    default: `${SITE.fullName} — Computer Science Undergraduate & Student Developer`,
+    template: `%s — ${SITE.fullName}`,
   },
   description: SITE.description,
   authors: [{ name: SITE.fullName, url: SITE.url }],
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: `${SITE.fullName} — Software Developer`,
+    title: `${SITE.fullName} — Computer Science Undergraduate & Student Developer`,
     description: SITE.description,
     url: SITE.url,
     siteName: SITE.name,
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE.fullName} — Software Developer`,
+    title: `${SITE.fullName} — Computer Science Undergraduate & Student Developer`,
     description: SITE.description,
     creator: "@mehulnegi27",
   },
@@ -97,7 +97,7 @@ const jsonLd = {
   alternateName: [SITE.name, SITE.handle],
   url: SITE.url,
   email: `mailto:${SITE.email}`,
-  jobTitle: "Software Developer",
+  jobTitle: "Computer Science Undergraduate & Student Developer",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Bangalore",

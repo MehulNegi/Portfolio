@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { RESUME } from "@/data/portfolio";
+import { CommandPalette } from "./CommandPalette";
 import styles from "./SiteHeader.module.css";
 
 const NAV_LINKS = [
@@ -125,6 +126,10 @@ export function SiteHeader() {
               <span className="srOnly"> (opens PDF in new tab)</span>
             </a>
           </nav>
+
+          <div className={styles.paletteWrap}>
+            <CommandPalette />
+          </div>
 
           <div
             className={styles.themeSwitch}

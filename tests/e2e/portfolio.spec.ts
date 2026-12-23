@@ -86,12 +86,16 @@ async function assertNoOverflowOrBrokenMedia(page: Page) {
 }
 
 test.describe("Evidence wording & canonical data", () => {
-  test("uses 'Live deployments' label without overclaiming", async ({ page }) => {
-    for (const route of ["/", "/projects"]) {
-      await page.goto(route, { waitUntil: "networkidle" });
-      await expect(page.getByText("Verified live deployments")).toHaveCount(0);
-      await expect(page.getByText("Live deployments").first()).toBeVisible();
-    }
+  test("uses honest deployment labels without overclaiming", async ({ page }) => {
+    await page.goto("/", { waitUntil: "networkidle" });
+    await expect(page.getByText("Verified live deployments")).toHaveCount(0);
+    await expect(page.getByText("Documented Projects")).toBeVisible();
+    await expect(page.getByText("Merged Pull Requests", { exact: true })).toBeVisible();
+    await expect(page.getByText("Deployed Projects")).toBeVisible();
+
+    await page.goto("/projects", { waitUntil: "networkidle" });
+    await expect(page.getByText("Verified live deployments")).toHaveCount(0);
+    await expect(page.getByText("Live deployments").first()).toBeVisible();
   });
 });
 
@@ -320,15 +324,18 @@ test.describe("Functional regressions", () => {
     await expect(heroResume).toHaveAttribute("target", "_blank");
     await expect(heroResume).toHaveAttribute("rel", /noopener/);
 
-    const footer = page.locator("footer");
-    await expect(footer).toContainText("© 2026 Mehul Pundir Negi.");
-    await expect(footer).toContainText("V3.6");
-    const footerResume = footer.locator("a").filter({ hasText: "Résumé" });
-    await expect(footerResume).toHaveAttribute("href", resumePath);
-    await expect(footerResume).toHaveAttribute("target", "_blank");
+    // V3.7: Redundant global footer removed; CommandPalette trigger lives in desktop header
+    await expect(page.locator("footer")).toHaveCount(0);
+    await expect(page.locator("header").getByRole("button", { name: /Jump/i })).toBeVisible();
 
-    // V3.6 Hero full name, Download résumé link, and featured order
+    // V3.7 Hero authentic framing, full name, Download résumé link, and featured order
     await expect(page.locator("main").getByText("Mehul Pundir Negi").first()).toBeVisible();
+    await expect(page.getByText("Curious by nature. Learning by building.")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Skills & technologies" })).toBeVisible();
+    await expect(page.getByText("Used in projects").first()).toBeVisible();
+    await expect(page.getByText("CGPA: Awaited")).toHaveCount(0);
+    await expect(page.getByText("Sole Developer")).toHaveCount(0);
+    await expect(page.getByText("Ongoing engineering tracks")).toHaveCount(0);
     const heroDownload = page.locator("main a").filter({ hasText: "Download résumé" });
     await expect(heroDownload).toHaveAttribute("href", resumePath);
     await expect(heroDownload).toHaveAttribute("download", "Mehul_Pundir_Negi_Resume.pdf");
@@ -392,12 +399,20 @@ test.describe("Functional regressions", () => {
     await page.keyboard.press("Enter");
     await expect(dialog).toHaveCount(0);
 
-    // V3.6 Education & Achievements accuracy on /about
+    // V3.7 Education, My Journey, Achievements & Beyond Coding accuracy on /about
     await page.goto("/about", { waitUntil: "networkidle" });
+    await expect(page.getByRole("heading", { name: "My Journey" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Interests & Learning" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Education & Journey" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Achievements & Leadership" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Beyond Coding" })).toBeVisible();
+    await expect(page.getByText("Concurrency-safe reservations")).toHaveCount(0);
+    await expect(page.getByText("Transactional outbox")).toHaveCount(0);
+    await expect(page.getByText("CGPA: Awaited")).toHaveCount(0);
+    await expect(page.getByText("VERIFIED MILESTONES")).toHaveCount(0);
     await expect(page.getByText("Newton School of Technology × S-VYASA University").first()).toBeVisible();
-    await expect(page.getByText("Class XII (ISC)").first()).toBeVisible();
-    await expect(page.getByText("Class X (ICSE)").first()).toBeVisible();
-    await expect(page.getByText("CGPA: Awaited").first()).toBeVisible();
+    await expect(page.getByText("Class XII — ISC · 92%")).toBeVisible();
+    await expect(page.getByText("Class X — ICSE · 92%")).toBeVisible();
     await expect(
       page.getByText("1st Place — NST Vanguard Hackathon", { exact: true })
     ).toBeVisible();
@@ -407,6 +422,8 @@ test.describe("Functional regressions", () => {
     await expect(page.getByText("Build Bengaluru 2.0").first()).toBeVisible();
     await expect(page.getByText("Vice Sports Captain")).toBeVisible();
     await expect(page.getByText("Tech Board Member")).toBeVisible();
+    await expect(page.getByText("Photography & Videography")).toBeVisible();
+    await expect(page.locator("footer")).toHaveCount(0);
 
     // V3.6 Case study recognitions, Shelf-Sync status, and Open Source verified date
     await page.goto("/projects/kyrenis", { waitUntil: "networkidle" });
@@ -591,10 +608,10 @@ test.describe("Visual acceptance screenshot capture (Chromium only)", () => {
         await page.keyboard.press("Escape");
 
         await page.setViewportSize({ width: 1440, height: 900 });
-        await page.locator("footer").scrollIntoViewIfNeeded();
+        await page.locator("#contact").scrollIntoViewIfNeeded();
         await page.waitForTimeout(200);
         await page.screenshot({
-          path: path.join(SHOT_DIR, "footer-paper-1440x900.png"),
+          path: path.join(SHOT_DIR, "contact-paper-1440x900.png"),
         });
         await page.keyboard.press("/");
         await expect(page.getByRole("dialog")).toBeVisible();

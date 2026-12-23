@@ -116,7 +116,7 @@ export const SITE = {
   email: "mehulnegi2008@gmail.com",
   location: "Bangalore, India",
   description:
-    "Software developer and computer science student in Bangalore building interactive execution environments, event-driven backends, local-first AI tools, and open-source software.",
+    "Computer science undergraduate and student developer in Bangalore learning through personal projects, hackathons, and open-source contributions.",
   githubUrl: "https://github.com/MehulNegi",
   linkedinUrl: "https://www.linkedin.com/in/mehul-negi",
   xUrl: "https://x.com/mehulnegi27",
@@ -150,22 +150,22 @@ export const EDUCATION_ENTRIES: EducationEntry[] = [
   {
     id: "nst",
     institution: "Newton School of Technology × S-VYASA University",
-    degree: "B.Tech in Computer Science (AI/ML) · CGPA: Awaited",
+    degree: "Bachelor of Technology in Computer Science (AI/ML)",
     period: "2026 – 2030 (Expected)",
     status: "Current",
-    note: "Undergraduate program based in Bangalore, India. Member and contributor with @NST-DEVFORGE.",
+    note: "Bangalore, India",
   },
   {
     id: "spa-xii",
     institution: "St. Patrick's Academy",
-    degree: "Class XII — ISC · Grade: 92%",
+    degree: "Class XII — ISC · 92%",
     period: "2026",
     status: "Completed",
   },
   {
     id: "spa-x",
     institution: "St. Patrick's Academy",
-    degree: "Class X — ICSE · Grade: 92%",
+    degree: "Class X — ICSE · 92%",
     period: "2024",
     status: "Completed",
   },
@@ -175,21 +175,23 @@ export const ACHIEVEMENTS: AchievementItem[] = [
   {
     id: "nst-vanguard",
     title: "1st Place — NST Vanguard Hackathon",
-    context: "Kyrenis — pharmacy workflow and medicine batch verification prototype",
+    context: "Team project: Kyrenis",
+    year: "2026",
     projectSlug: "kyrenis",
     projectLabel: "Kyrenis",
   },
   {
     id: "hacktoberfest",
     title: "Top 10 Position — Hacktoberfest Hackathon",
-    context: "Ghost-PR — local staged-diff scanner and AST mutation testing CLI",
+    context: "Project: Ghost-PR",
+    year: "2026",
     projectSlug: "ghost-pr",
     projectLabel: "Ghost-PR",
   },
   {
     id: "build-blr",
     title: "Build Bengaluru 2.0",
-    context: "Shelf-Sync — city-based retail inventory and reservation system",
+    context: "Participant · Team project: Shelf-Sync",
     projectSlug: "shelf-sync",
     projectLabel: "Shelf-Sync",
   },
@@ -207,6 +209,49 @@ export const ACHIEVEMENTS: AchievementItem[] = [
   },
 ];
 
+export interface BeyondCodingItem {
+  id: string;
+  title: string;
+  description: string;
+  linkLabel?: string;
+  href?: string;
+  /** Set to false to hide a provisional item without editing layout code. */
+  enabled: boolean;
+}
+
+export const BEYOND_CODING: BeyondCodingItem[] = [
+  {
+    id: "anime",
+    title: "Anime",
+    description:
+      "I enjoy watching anime and exploring different stories, characters, and animation styles.",
+    linkLabel: "AniView",
+    href: "/projects/aniview",
+    enabled: true,
+  },
+  {
+    id: "gaming",
+    title: "Gaming",
+    description: "I enjoy playing video games in my free time.",
+    enabled: true,
+  },
+  {
+    id: "technology",
+    title: "Technology",
+    description:
+      "I enjoy exploring new software, hardware, operating systems, and interesting technologies.",
+    enabled: true,
+  },
+  {
+    // Provisional — confirm before keeping permanently
+    id: "photography",
+    title: "Photography & Videography",
+    description:
+      "I enjoy experimenting with photography, video recording, editing, and color grading.",
+    enabled: true,
+  },
+];
+
 export const PROJECTS: ProjectItem[] = [
   {
     slug: "algolab",
@@ -217,7 +262,7 @@ export const PROJECTS: ProjectItem[] = [
     featuredRank: 1,
     status: "In Development",
     year: "2026",
-    role: "Creator & Sole Developer",
+    role: "Personal Project (AI-assisted development)",
     tagline:
       "Multi-language algorithm visualizer that executes real TypeScript, Python, and Java inside browser Web Workers.",
     challenge:
@@ -246,7 +291,7 @@ export const PROJECTS: ProjectItem[] = [
       "Trace-based execution prioritizes educational clarity and deterministic scrubbing over raw algorithmic benchmarking speed.",
     ],
     contribution:
-      "Sole creator (8/8 commits in repository): designed and implemented the application architecture, curriculum structure, worker execution bridges, trace frame schema, and interactive playback UI.",
+      "Personal project developed with AI-assisted tools (8/8 commits in repository). Commit counts reflect repository activity rather than independent hand-authoring of every runtime integration. Used to explore browser-based execution runtimes, trace frames, and interactive algorithm visualization.",
     verification: [
       "Deployment reachable on Vercel at algolab-app.vercel.app (HTTP 200; worker assets loaded without network errors).",
       "Live worker execution spot-checked across all three runtimes: TypeScript Merge Sort (116 steps), Python/Pyodide Bubble Sort (198 steps on 8 values), and Java/TeaVM Bubble Sort (125 steps on 6 values).",
@@ -311,7 +356,7 @@ export const PROJECTS: ProjectItem[] = [
     status: "Deployment Limited",
     recognition: "Build Bengaluru 2.0",
     year: "2026",
-    role: "Co-Builder — Frontend & Product (2-person team)",
+    role: "Team Member — Build Bengaluru 2.0 (2-person team)",
     tagline:
       "Multi-city retail storefront with concurrency-safe 30-second cart reservations and event-driven inventory sync.",
     challenge:
@@ -340,7 +385,7 @@ export const PROJECTS: ProjectItem[] = [
       "The shopkeeper earnings scenario simulator intentionally runs in browser memory rather than persisting speculative forecasts to PostgreSQL.",
     ],
     contribution:
-      "2-person collaborative hackathon build with @umairkai. Verified from repository commits — Mehul Negi (59 commits): monorepo setup, API contract documentation, React/TypeScript storefront and checkout UI, inventory command center UI, order history/tracking UI, ProfitOS / My Earnings shopkeeper dashboard, reservation countdown UI, Vercel same-origin API proxy, signed reservation gateway integration, and branch merges. @umairkai (22 commits): Fastify API and PostgreSQL schema, atomic checkout and transactional outbox, Kafka outbox publisher, OpenSearch projection consumer, persisted order tracking API, profitability backend foundation/tests, demo-only recent order feed, and Render deployment configuration.",
+      "Collaborative 2-person Build Bengaluru 2.0 hackathon project with @umairkai, built with AI-assisted development tools. Repository commit activity shows 59 commits under MehulNegi (focused around frontend, storefront/checkout views, shopkeeper dashboards, API contract docs, and Vercel proxy setup) and 22 commits under @umairkai (Fastify API, PostgreSQL schema/outbox, Kafka publisher, OpenSearch consumer, and Render config). Exact split of personal vs. AI-assisted code is documented at the repo level.",
     verification: [
       "Re-verified Dec 23, 2026: frontend shell at shelf-sync-tau.vercel.app returned HTTP 200 (0.50s), while GET /api/products?city=pune returned HTTP 502 (0.50s).",
       "End-to-end live checkout and shopkeeper API mutations are not currently verified online due to the unhealthy external backend service.",
@@ -380,7 +425,7 @@ export const PROJECTS: ProjectItem[] = [
     featuredRank: 3,
     status: "Active",
     year: "2026",
-    role: "Collaborator & Contributor (@sonamii)",
+    role: "Student Collaborator (@sonamii)",
     tagline:
       "Student discovery and academic planning platform for researching universities, colleges, and tuition providers.",
     challenge:
@@ -408,7 +453,7 @@ export const PROJECTS: ProjectItem[] = [
       "Structured MDX-like content stored in PostgreSQL requires deliberate schema discipline compared to loose markdown files, in exchange for queryability and dynamic filtering.",
     ],
     contribution:
-      "Collaborative project under @sonamii led by @divyanshudhruv (299 commits). Mehul Negi contributed 21 commits including creating and redesigning the NextAI page, adding the comparison page, updating About Us and home page sections, fixing responsiveness and cross-page navigation links, and updating the README (PR #34).",
+      "Collaborative student project under @sonamii led by @divyanshudhruv (299 commits). Repository activity includes 21 commits under MehulNegi covering work on the NextAI page, comparison page, About Us and home page sections, responsiveness/navigation fixes, and README updates (PR #34). Developed in a collaborative setting with documentation and AI-assisted tooling.",
     verification: [
       "Landing page reachable at next-bench-dev.vercel.app (HTTP 200; unauthenticated state rendered cleanly, while authenticated /me flows were not tested in this audit).",
     ],
@@ -446,7 +491,7 @@ export const PROJECTS: ProjectItem[] = [
     featuredRank: 2,
     status: "Shipped",
     year: "2026",
-    role: "Creator & Sole Developer",
+    role: "Personal Project (AI-assisted development)",
     tagline:
       "AniList profile viewer powered by GraphQL with runtime color theming derived from each user's profile.",
     challenge:
@@ -473,7 +518,7 @@ export const PROJECTS: ProjectItem[] = [
       "Depends directly on the public AniList GraphQL API rate limits and availability, with no custom caching proxy layer.",
     ],
     contribution:
-      "Designed and built the entire frontend, GraphQL query layer, dynamic theming behavior, filtering UX, and detail modal.",
+      "Personal project developed with AI-assisted tools to learn GraphQL query design, data normalization, dynamic CSS accent theming, and responsive collection filtering.",
     verification: [
       "Deployment reachable at ani-view.vercel.app (HTTP 200, zero failed GraphQL requests during lookup).",
       "Demonstration lookup using public AniList profile Centaurus27 returned 419 titles, 8,099 episodes, and 8.15 mean score (profile-specific demo data, not platform-wide metrics).",
@@ -511,7 +556,7 @@ export const PROJECTS: ProjectItem[] = [
     status: "Shipped",
     recognition: "Top 10 Position — Hacktoberfest Hackathon",
     year: "2026",
-    role: "Creator & Primary Developer",
+    role: "Student Project — Hacktoberfest Hackathon",
     tagline:
       "100% local Python CLI that scans staged Git diffs for issues and runs AST mutation testing on your tests.",
     challenge:
@@ -538,7 +583,7 @@ export const PROJECTS: ProjectItem[] = [
       "Mutation testing scales with test suite execution time; targeting staged diffs narrows scope enough to stay practical locally.",
     ],
     contribution:
-      "Mehul Negi authored all 11 feature, refactor, and documentation commits (scan and haunt commands, staged diff checks, snapshot-based AST mutation runner, Gemma 4 structured test synthesis, and verified test export); @rishabh1240 created the initial repository commit.",
+      "Hacktoberfest Hackathon project developed with AI-assisted tools. Repository activity includes 11 commits under MehulNegi (covering scan/haunt CLI commands, staged diff checks, snapshot-based AST mutation runner, optional Ollama test synthesis, and docs), following an initial repository commit by @rishabh1240.",
     verification: [
       "MIT-licensed Python 3.11+ CLI with unittest suite (python -m unittest discover -s tests -v); README notes development validation on macOS.",
     ],
@@ -563,7 +608,7 @@ export const PROJECTS: ProjectItem[] = [
     status: "Shipped",
     recognition: "1st Place — NST Vanguard Hackathon",
     year: "2026",
-    role: "Team Member (5-person hackathon team)",
+    role: "Team Member — NST Vanguard Hackathon (5-person team)",
     tagline:
       "Pharmacy workflow and medicine batch verification platform with expiry tracking, OCR-assisted lookup, and OpenFDA integration.",
     challenge:
@@ -590,7 +635,7 @@ export const PROJECTS: ProjectItem[] = [
       "Built rapidly by a 5-person team for a hackathon; Render free-tier cold starts can introduce initial API wake latency.",
     ],
     contribution:
-      "Collaborative hackathon build with a 5-person team; public repository commits are split between Mehul Negi (20 commits) and @emergent-agent-e1 (12 commits). Ownership is shared across team members rather than solo authorship.",
+      "Collaborative 5-person NST Vanguard Hackathon team project (1st Place). Public repository commits are split between MehulNegi (20 commits) and @emergent-agent-e1 (12 commits), reflecting shared team and AI-assisted development rather than solo authorship.",
     verification: [
       "Frontend landing page reachable on Vercel at kyrenis.vercel.app (HTTP 200; backend batch-verification mutations and pharmacy RBAC workflows were not exercised live in this audit).",
     ],
@@ -627,7 +672,7 @@ export const PROJECTS: ProjectItem[] = [
     categoryLabel: "AI Lab · Zero-Dependency Tool",
     status: "Experimental",
     year: "2026",
-    role: "Creator & Sole Developer",
+    role: "Personal Project (AI-assisted development)",
     tagline:
       "Zero-dependency browser workbench for Groq SSE streaming, prompt engineering analysis, and live token telemetry.",
     challenge:
@@ -654,7 +699,7 @@ export const PROJECTS: ProjectItem[] = [
       "Users supply their own Groq API key client-side via Session Storage since there is intentionally no backend proxy.",
     ],
     contribution:
-      "Sole creator of the streaming client, prompt analyzer, telemetry display, and code snippet generator.",
+      "Personal project developed with AI-assisted tools to explore direct Fetch SSE streaming, rule-based prompt inspection, and basic request telemetry in plain HTML, CSS, and JavaScript.",
     verification: [
       "Static page reachable on GitHub Pages at mehulnegi.github.io/llm-playground (HTTP 200; live Groq inference requires supplying your own API key client-side).",
     ],
@@ -686,7 +731,7 @@ export const PROJECTS: ProjectItem[] = [
     categoryLabel: "AI Lab · Interactive Visualizer",
     status: "Experimental",
     year: "2026",
-    role: "Creator & Sole Developer",
+    role: "Personal Project (AI-assisted development)",
     tagline:
       "Single-file client-side lab for exploring tokenization, trigram vs. semantic embeddings, and 3D vector similarity.",
     challenge:
@@ -713,7 +758,7 @@ export const PROJECTS: ProjectItem[] = [
       "Random projection is a fast visual approximation and does not preserve all semantic relationships or local cluster fidelity the way higher-order methods like UMAP can, traded for zero heavy dependencies and instant recalculation.",
     ],
     contribution:
-      "Sole creator of the tokenizer, embedding comparison pipeline, projection math, and 3D visualization interface.",
+      "Personal learning experiment developed with AI-assisted tools to visualize tokenization, lexical vs. semantic embeddings, and cosine similarity in the browser.",
     verification: [
       "Static page reachable on GitHub Pages at mehulnegi.github.io/llm-pipeline-explorer (HTTP 200); spelling-based trigram tokenization and 3D Plotly plotting exercised live in-browser.",
     ],
@@ -1018,83 +1063,68 @@ export const FEATURED_PRS = OPEN_SOURCE_PRS.filter((pr) => pr.featured);
 
 export const EXPERTISE_GROUPS: ExpertiseGroup[] = [
   {
-    title: "Languages",
-    summary: "Typed apps, Python CLIs, and browser runtimes.",
-    items: ["TypeScript", "Python", "JavaScript", "Java 17", "SQL", "HTML & CSS"],
+    title: "Languages & Foundations",
+    summary: "Core languages I am actively learning and practicing.",
+    items: ["Python", "JavaScript", "TypeScript", "Java", "HTML", "CSS"],
     evidence: [
       { label: "AlgoLab", slug: "algolab" },
       { label: "Ghost-PR", slug: "ghost-pr" },
     ],
   },
   {
-    title: "Web Engineering",
-    summary: "Accessible, server-rendered React interfaces.",
-    items: ["Next.js", "React", "Vite", "Modular CSS", "GraphQL", "Radix UI"],
+    title: "Frameworks & Development Tools",
+    summary: "Tools and libraries used across student and hackathon projects.",
+    items: [
+      "React",
+      "Next.js",
+      "Node.js",
+      "Vite",
+      "Tailwind CSS",
+      "Git",
+      "GitHub",
+      "Vercel",
+    ],
     evidence: [
       { label: "Next-Bench", slug: "next-bench" },
       { label: "AniView", slug: "aniview" },
     ],
   },
   {
-    title: "Backend & Systems",
-    summary: "APIs, relational stores, and event pipelines.",
+    title: "Technologies Explored Through Projects",
+    summary: "Systems and runtimes encountered through coursework, teams, and experiments.",
     items: [
-      "Node.js",
-      "Fastify",
-      "FastAPI",
       "PostgreSQL",
       "Supabase",
-      "Drizzle ORM",
+      "GraphQL",
       "Kafka",
       "OpenSearch",
-      "MongoDB Atlas",
+      "Local LLMs",
+      "WebAssembly",
+      "Pyodide",
+      "TeaVM",
     ],
     evidence: [
       { label: "Shelf-Sync", slug: "shelf-sync" },
-      { label: "Kyrenis", slug: "kyrenis" },
-    ],
-  },
-  {
-    title: "AI & Execution Runtimes",
-    summary: "In-browser sandboxes, local models, and embeddings.",
-    items: [
-      "Pyodide",
-      "TeaVM",
-      "WebAssembly",
-      "Ollama",
-      "Transformers.js",
-      "Groq SSE",
-    ],
-    evidence: [
       { label: "AlgoLab", slug: "algolab" },
       { label: "LLM Pipeline Explorer", slug: "llm-pipeline-explorer" },
-    ],
-  },
-  {
-    title: "Developer Tooling",
-    summary: "Testing, CLI automation, and cross-platform git.",
-    items: ["Git & GitHub", "Vitest", "pytest", "AST Mutation Testing", "Linux & macOS"],
-    evidence: [
-      { label: "Ghost-PR", slug: "ghost-pr" },
-      { label: "LLM Playground", slug: "llm-playground" },
     ],
   },
 ];
 
 export const CURRENT_WORK = [
   {
-    title: "AlgoLab execution traces",
-    note: "Expanding real multi-language Web Worker lessons beyond core sorting algorithms.",
+    title: "AlgoLab",
+    note: "Exploring algorithm visualization and programming education.",
     href: "/projects/algolab",
-    linkLabel: "Read case study",
+    linkLabel: "View project",
   },
   {
-    title: "Native macOS software",
-    note: "Exploring keyboard-first native macOS apps and local-first AI developer workflows.",
+    title: "Native macOS Development",
+    note: "Experimenting with native applications and AI-assisted tools.",
   },
   {
-    title: "Upstream open source",
-    note: "Contributing focused CLI, validation, and documentation fixes across active public repositories.",
+    title: "Open Source",
+    note: "Learning from public repositories and contributing where possible.",
     href: "/open-source",
     linkLabel: "View contributions",
   },
