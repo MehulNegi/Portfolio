@@ -1,4 +1,4 @@
-# Mehul Negi — Portfolio V3
+# Mehul Negi — Portfolio V3.3.1
 
 Personal developer portfolio built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, and **pure Modular CSS** (zero Tailwind CSS).
 
@@ -7,13 +7,13 @@ Personal developer portfolio built with **Next.js 16 (App Router)**, **React 19*
 - **Design system**: Independent **Paper** (light) and **Ink** (dark) themes defined via CSS custom properties in `src/app/globals.css`. Pre-paint theme initialization prevents flash on load and respects `prefers-color-scheme`.
 - **Typography**: `Space Grotesk` (display), `Inter` (body), `JetBrains Mono` (metadata), and `Noto Sans JP` (used sparingly for the brand mark and colophon).
 - **Routes**:
-  - `/` — Hero, Selected Work (`AlgoLab`, `Shelf-Sync`, `Next-Bench`, `AniView`), concise About, curated Open Source highlights, evidence-backed Technical Focus, Current Work, and Contact.
-  - `/projects` — Filterable catalog of all 8 verified projects.
-  - `/projects/[slug]` — Static-prerendered engineering case studies (overview, problem/motivation, architecture flow, decisions, trade-offs, contribution clarity, limitations, and next steps).
-  - `/about` — Background, education (`Newton School of Technology 2026–2030`, `St. Patrick's Academy ICSE`), current explorations, and contact actions.
-  - `/open-source` — Filterable ledger of all 14 verified merged pull requests with problem/outcome summaries.
-- **Navigation & Accessibility**: Sticky header with active route state, subtle scroll-progress hairline, skip-to-content link, accessible mobile drawer, visible `:focus-visible` outlines, reduced-motion support, and `/` command palette.
-- **SEO & Security**: Dynamic `opengraph-image.tsx`, `icon.svg`, `sitemap.ts`, `robots.ts`, JSON-LD `Person` schema, custom `not-found.tsx`, and security headers configured in `next.config.ts`.
+  - `/` — Editorial hero with interactive **Engineering in Layers** axonometric illustration (hidden below `768px`), evidence strip derived from canonical data (`08` builds, `14` merged PRs, `07` live deployments), Selected Work (`AlgoLab`, `Shelf-Sync`, `Next-Bench`, `AniView`), concise About, curated Open Source highlights, evidence-backed Technical Focus, Current Work, and inverted Contact panel.
+  - `/projects` — Filterable catalog of all 8 verified projects with screenshot lightbox inspection.
+  - `/projects/[slug]` — Static-prerendered engineering case studies featuring a sticky table of contents (with mobile disclosure), project-specific responsive SVG architecture diagrams with modal zoom, screenshot lightbox, contribution clarity, limitations, and previous/next navigation.
+  - `/about` — Profile record, engineering philosophy, education timeline (`Newton School of Technology 2026–2030`, `St. Patrick's Academy ICSE`), current explorations, Outside Code, and contact actions.
+  - `/open-source` — Filterable, sortable (`Curated` / `Newest`) ledger of all 14 verified merged pull requests distinguishing engineering fixes from community milestones.
+- **Navigation & Accessibility**: Sticky header with numbered routes and active state, scroll-progress hairline, skip-to-content link, accessible mobile drawer, visible `:focus-visible` outlines, reduced-motion support, modal focus trapping, and `/` command palette.
+- **SEO & Security**: Dynamic site and per-project `opengraph-image.tsx`, `icon.svg`, `sitemap.ts`, `robots.ts`, JSON-LD `Person` schema, custom `not-found.tsx`, and security headers configured in `next.config.ts`.
 
 ## Local Development
 
@@ -22,12 +22,42 @@ npm install
 npm run dev
 ```
 
-## Production Build
+## Production Build & Automated Testing
 
 ```bash
+npx tsc --noEmit
 npm run build
 npm run start
+npm run test:e2e
 ```
+
+Playwright regression and `@axe-core/playwright` suites (`tests/e2e/portfolio.spec.ts`, `playwright.config.ts`) run against `http://localhost:3000` in **Chromium** and **WebKit** (`devDependencies` only):
+
+- Evidence wording & canonical stats check (`Live deployments`)
+- Zero horizontal overflow, broken media, or missing `alt` attributes across **12 routes × 9 viewports (`320–1920px`) × Paper/Ink themes**, plus custom `404`
+- Automated axe WCAG 2.0/2.1 AA checks across all public routes in both themes
+- Functional regressions: skip link, theme persistence, `/projects` filters, `/open-source` filters/sorting, `/` command palette, screenshot lightbox, architecture diagram lightbox, case study TOC hash/back-forward navigation and mobile disclosure, reduced-motion, and copy-email control
+- Chromium-only acceptance screenshot capture (intentionally skipped in WebKit to avoid duplicate capture runs)
+
+## Release Notes — V3.3 / V3.3.1
+
+### V3.3 Editorial Refinements (`ca28ab7`)
+- Refined Paper & Ink contrast tokens, typographic rhythm, and hero **evidence strip** derived from `src/data/portfolio.ts`.
+- Added interactive architecture diagram enlargement lightbox and refined project-specific SVG data-flow diagrams across all eight case studies.
+- Polished sticky case study table of contents, Open Source sorting/filtering, and recruiter navigation hierarchy while preserving existing screenshots and routes.
+
+### V3.3.1 Validation & Targeted Fixes (`293403d`)
+- **Evidence wording**: Updated public statistic label from `"Verified live deployments"` to **`"Live deployments"`** so deployment reachability is not equated with full end-to-end functional verification.
+- **Responsive (`320px`)**: Fixed horizontal overflow on `/` flagship card (`minmax(0, 1fr)` single-column tracks, `min-width: 0`, `.matTop` wrapping at `<= 480px`).
+- **Contrast**: Removed `opacity: 0.86` from `.ossRowMilestone` in Paper theme (`3.98:1` → AA) and tuned Ink `--accent-subtle` alpha (`0.13` → `0.08`, raising `.eduBadgeCurrent` contrast from `4.34:1` to `4.65:1`).
+- **ARIA & keyboard focus**: Changed `EngineeringInLayers` `<svg>` from `role="img"` to `role="group"`, aligned visible/accessible labels across `SiteHeader`, `CommandPalette`, `ArchitectureDiagram`, and `EngineeringInLayers` (`<tspan>` separator), and updated `ImageLightbox` to cycle `Tab` / `Shift+Tab` inside the modal for reliable WebKit focus trapping.
+- **Final validation results**: `tsc --noEmit` (0 errors), `next build` (26/26 static pages, `.next/static/chunks/` `1008 KB`), `npm audit --audit-level=moderate` (0 vulnerabilities), `npm run test:e2e` (**31 passed, 1 skipped, 0 failed**; 0 serious/critical axe violations across 24 route×theme checks in both Chromium and WebKit).
+
+## Known & Outstanding Limitations
+
+- **Shelf-Sync backend (external)**: Shelf-Sync's backend availability remains an external limitation (previously observed as HTTP 502 / pending); the external Shelf-Sync repository was not modified as part of this portfolio release.
+- **Accessibility caveat**: Automated axe scans do **not** establish complete WCAG AA compliance; comprehensive manual screen reader testing (VoiceOver / NVDA) remains outstanding.
+- **Unrun checks**: Lighthouse desktop/mobile audits (`lighthouse` CLI not installed), ESLint (no repository ESLint config present), and **physical iOS/macOS Safari** verification (tested via Playwright WebKit, not physical hardware) remain manual follow-ups.
 
 ## Content
 
