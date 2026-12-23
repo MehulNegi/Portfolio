@@ -7,10 +7,10 @@ import { Menu, X } from "lucide-react";
 import styles from "./SiteHeader.module.css";
 
 const NAV_LINKS = [
-  { label: "Work", href: "/projects", matchPrefix: "/projects" },
-  { label: "About", href: "/about", matchPrefix: "/about" },
-  { label: "Open Source", href: "/open-source", matchPrefix: "/open-source" },
-  { label: "Contact", href: "/#contact", matchPrefix: "" },
+  { num: "01", label: "Work", href: "/projects", matchPrefix: "/projects" },
+  { num: "02", label: "About", href: "/about", matchPrefix: "/about" },
+  { num: "03", label: "Open Source", href: "/open-source", matchPrefix: "/open-source" },
+  { num: "04", label: "Contact", href: "/#contact", matchPrefix: "" },
 ];
 
 type Theme = "paper" | "ink";
@@ -58,8 +58,7 @@ export function SiteHeader() {
     return () => window.removeEventListener("keydown", onKey);
   }, [menuOpen]);
 
-  const toggleTheme = () => {
-    const next: Theme = theme === "paper" ? "ink" : "paper";
+  const setExactTheme = (next: Theme) => {
     setTheme(next);
     document.documentElement.setAttribute("data-theme", next);
     try {
@@ -76,7 +75,12 @@ export function SiteHeader() {
           <span className={styles.stamp} aria-hidden="true">
             銘
           </span>
-          <span>Mehul Negi</span>
+          <span className={styles.brandText}>
+            <span className={styles.brandName}>Mehul Negi</span>
+            <span className={styles.brandMeta} aria-hidden="true">
+              ED.2026
+            </span>
+          </span>
         </Link>
 
         <div className={styles.controls}>
@@ -94,27 +98,41 @@ export function SiteHeader() {
                   }`}
                   aria-current={isActive ? "page" : undefined}
                 >
-                  {item.label}
+                  <span className={styles.navNum} aria-hidden="true">
+                    {item.num}
+                  </span>
+                  <span>{item.label}</span>
                 </Link>
               );
             })}
           </nav>
 
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className={styles.themeButton}
-            aria-pressed={theme === "ink"}
-            aria-label={`Switch theme to ${theme === "paper" ? "Ink dark" : "Paper light"} mode`}
+          <div
+            className={styles.themeSwitch}
+            role="group"
+            aria-label="Color theme"
           >
-            <span
-              className={`${styles.themeDot} ${
-                theme === "ink" ? styles.themeDotInk : ""
+            <button
+              type="button"
+              onClick={() => setExactTheme("paper")}
+              aria-pressed={theme === "paper"}
+              className={`${styles.themeOption} ${
+                theme === "paper" ? styles.themeOptionActive : ""
               }`}
-              aria-hidden="true"
-            />
-            <span>{theme === "paper" ? "Paper" : "Ink"}</span>
-          </button>
+            >
+              Paper
+            </button>
+            <button
+              type="button"
+              onClick={() => setExactTheme("ink")}
+              aria-pressed={theme === "ink"}
+              className={`${styles.themeOption} ${
+                theme === "ink" ? styles.themeOptionActive : ""
+              }`}
+            >
+              Ink
+            </button>
+          </div>
 
           <button
             type="button"
@@ -142,7 +160,12 @@ export function SiteHeader() {
               pathname === "/" ? styles.mobileLinkActive : ""
             }`}
           >
-            <span>Home</span>
+            <span className={styles.mobileLeft}>
+              <span className={styles.mobileNum} aria-hidden="true">
+                00
+              </span>
+              <span>Home</span>
+            </span>
             <span aria-hidden="true">→</span>
           </Link>
           {NAV_LINKS.map((item) => {
@@ -158,7 +181,12 @@ export function SiteHeader() {
                   isActive ? styles.mobileLinkActive : ""
                 }`}
               >
-                <span>{item.label}</span>
+                <span className={styles.mobileLeft}>
+                  <span className={styles.mobileNum} aria-hidden="true">
+                    {item.num}
+                  </span>
+                  <span>{item.label}</span>
+                </span>
                 <span aria-hidden="true">→</span>
               </Link>
             );

@@ -6,17 +6,28 @@ import styles from "./SiteFooter.module.css";
 export function SiteFooter() {
   return (
     <footer className={styles.footer}>
-      <div className={styles.left}>
-        <span className={styles.copyright}>© 2026 {SITE.name}</span>
+      <div className={styles.colophon}>
+        <div className={styles.identity}>
+          <span className={styles.stamp} aria-hidden="true">
+            銘
+          </span>
+          <div>
+            <div className={styles.name}>{SITE.name}</div>
+            <div className={styles.edition}>
+              Editorial Engineering · Paper &amp; Ink · Bangalore, India
+            </div>
+          </div>
+        </div>
+
         <nav className={styles.navLinks} aria-label="Footer">
           <Link href="/projects" className={styles.link}>
-            Work
+            01 Work
           </Link>
           <Link href="/about" className={styles.link}>
-            About
+            02 About
           </Link>
           <Link href="/open-source" className={styles.link}>
-            Open Source
+            03 Open Source
           </Link>
           <a
             href={SITE.githubUrl}
@@ -35,12 +46,20 @@ export function SiteFooter() {
             LinkedIn
           </a>
         </nav>
+
+        <div className={styles.right}>
+          <CommandPalette />
+        </div>
       </div>
 
-      <div className={styles.right}>
-        <CommandPalette />
-        <span className={styles.colophonMark} aria-hidden="true">
-          完
+      <div className={styles.bottomBar}>
+        <span>© 2026 {SITE.name}. Verified builds &amp; public source.</span>
+        <span className={styles.metaEnd}>
+          <span>V3.1</span>
+          <span aria-hidden="true">·</span>
+          <span className={styles.colophonMark} aria-hidden="true">
+            完
+          </span>
         </span>
       </div>
     </footer>

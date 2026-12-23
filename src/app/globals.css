@@ -1,31 +1,48 @@
 /* ============================================================
-   Portfolio V3 — Design System Tokens & Base Layer
-   Pure Modular CSS · Paper (Light) & Ink (Dark)
+   Portfolio V3.1 — Editorial Engineering Design Tokens
+   Swiss × Japanese Craftsmanship · Paper (Light) & Ink (Dark)
    ============================================================ */
 
 :root,
 :root[data-theme="paper"] {
-  --bg: #f3f1e9;
-  --bg-subtle: #eae7dd;
-  --surface: #fcfbf7;
-  --surface-hover: #f7f5ee;
-  --text: #171714;
-  --text-secondary: #595750;
-  --text-muted: #66645d;
-  --accent: #c63829;
-  --accent-hover: #a92b1e;
-  --accent-subtle: rgba(198, 56, 41, 0.08);
-  --border: rgba(23, 23, 20, 0.14);
-  --border-strong: rgba(23, 23, 20, 0.34);
-  --border-solid: #171714;
-  --header-bg: rgba(243, 241, 233, 0.97);
-  --backdrop: rgba(23, 23, 20, 0.52);
-  --grain-opacity: 0.026;
-  --shadow-focus: rgba(198, 56, 41, 0.38);
-  --img-bg: #e7e4d8;
-  --max-width: 1200px;
+  --bg: #f3f0e6;
+  --bg-subtle: #e9e4d7;
+  --surface: #fcfbf6;
+  --surface-hover: #f6f3ea;
+  --text: #151412;
+  --text-secondary: #535048;
+  --text-muted: #656259;
+  --accent: #c83324;
+  --accent-hover: #a6271b;
+  --accent-subtle: rgba(200, 51, 36, 0.09);
+  --accent-border: rgba(200, 51, 36, 0.38);
+  --border: rgba(21, 20, 18, 0.14);
+  --border-strong: rgba(21, 20, 18, 0.32);
+  --border-solid: #151412;
+  --dot-color: rgba(21, 20, 18, 0.09);
+  --header-bg: rgba(243, 240, 230, 0.96);
+  --backdrop: rgba(21, 20, 18, 0.54);
+  --grain-opacity: 0.036;
+  --shadow-focus: rgba(200, 51, 36, 0.42);
+  --shadow-hard: 4px 4px 0 #151412;
+  --img-bg: #e5e1d4;
+  /* Project-specific subtle editorial mat surfaces */
+  --mat-algolab: #121118;
+  --mat-shelfsync: #ebe7f3;
+  --mat-nextbench: #ebf0ea;
+  --mat-aniview: #18191e;
+  /* Inverted Contact Panel (deep ink band inside Paper mode) */
+  --inv-bg: #151412;
+  --inv-surface: #201f1c;
+  --inv-text: #f3f0e6;
+  --inv-secondary: #b9b5a9;
+  --inv-muted: #9b978c;
+  --inv-border: rgba(243, 240, 230, 0.16);
+  --inv-border-strong: rgba(243, 240, 230, 0.38);
+  --inv-accent: #f05a47;
+  --max-width: 1260px;
   --gutter: clamp(20px, 4vw, 48px);
-  --header-height: 64px;
+  --header-height: 68px;
   --radius-sm: 2px;
   --radius-md: 4px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -33,24 +50,40 @@
 }
 
 :root[data-theme="ink"] {
-  --bg: #141413;
-  --bg-subtle: #1b1b19;
-  --surface: #1e1e1c;
-  --surface-hover: #242421;
-  --text: #eeece4;
-  --text-secondary: #b0aea5;
-  --text-muted: #9a988f;
+  --bg: #131311;
+  --bg-subtle: #1a1a17;
+  --surface: #1c1c19;
+  --surface-hover: #232320;
+  --text: #efede5;
+  --text-secondary: #b5b2a8;
+  --text-muted: #9b988e;
   --accent: #f05a47;
   --accent-hover: #ff715f;
-  --accent-subtle: rgba(240, 90, 71, 0.12);
-  --border: rgba(238, 236, 228, 0.13);
-  --border-strong: rgba(238, 236, 228, 0.32);
-  --border-solid: #eeece4;
-  --header-bg: rgba(20, 20, 19, 0.97);
+  --accent-subtle: rgba(240, 90, 71, 0.13);
+  --accent-border: rgba(240, 90, 71, 0.44);
+  --border: rgba(239, 237, 229, 0.13);
+  --border-strong: rgba(239, 237, 229, 0.3);
+  --border-solid: #efede5;
+  --dot-color: rgba(239, 237, 229, 0.075);
+  --header-bg: rgba(19, 19, 17, 0.96);
   --backdrop: rgba(0, 0, 0, 0.72);
-  --grain-opacity: 0.036;
-  --shadow-focus: rgba(240, 90, 71, 0.45);
-  --img-bg: #262623;
+  --grain-opacity: 0.042;
+  --shadow-focus: rgba(240, 90, 71, 0.48);
+  --shadow-hard: 4px 4px 0 #f05a47;
+  --img-bg: #252521;
+  --mat-algolab: #0e0d14;
+  --mat-shelfsync: #24212d;
+  --mat-nextbench: #1e251f;
+  --mat-aniview: #111216;
+  /* Inverted Contact Panel inside Ink mode: warm bone print block */
+  --inv-bg: #23211e;
+  --inv-surface: #2d2b26;
+  --inv-text: #f3f0e6;
+  --inv-secondary: #c7c3b7;
+  --inv-muted: #a6a296;
+  --inv-border: rgba(243, 240, 230, 0.18);
+  --inv-border-strong: rgba(243, 240, 230, 0.4);
+  --inv-accent: #f05a47;
   color-scheme: dark;
 }
 
@@ -64,6 +97,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 16px);
   background-color: var(--bg);
   color: var(--text);
   font-size: 16px;

@@ -250,7 +250,7 @@ export const PROJECTS: ProjectItem[] = [
       "Frontend UI deployed and verified live on Vercel at shelf-sync-tau.vercel.app (HTTP 200).",
     ],
     limitations: [
-      "Built as a hackathon prototype; during final audit, GET /api/products?city=pune hung in-flight for 55+ seconds in-browser (and curl checks to /api/products and /api/health timed out after 15s), leaving the storefront catalog stuck in its loading skeleton without an error banner.",
+      "Built as a hackathon prototype; during release audit, GET /api/products?city=pune returned HTTP 502 (and previously hung for 55+ seconds), and the shopkeeper routes (#/admin, #/admin/products, #/admin/profit-os, #/admin/orders) stayed stuck on loading skeletons while /api/admin/* endpoints remained pending.",
     ],
     nextSteps: [
       "Restore or wake the hosted backend API service, add request timeouts with an explicit error/retry state in the UI, and run automated load tests around the 30-second reservation boundary.",
@@ -367,7 +367,8 @@ export const PROJECTS: ProjectItem[] = [
     contribution:
       "Designed and built the entire frontend, GraphQL query layer, dynamic theming behavior, filtering UX, and detail modal.",
     verification: [
-      "Live deployment verified on Vercel at ani-view.vercel.app.",
+      "Live deployment verified on Vercel at ani-view.vercel.app (HTTP 200, zero failed GraphQL requests).",
+      "Collection browsing verified with AniList user Centaurus27: 419 titles, 8,099 episodes, 8.15 mean score, dynamic purple accent theming, status tabs, and format filters.",
     ],
     limitations: [
       "Read-only viewer for public profiles; authenticated list editing is intentionally out of scope.",
@@ -384,7 +385,8 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl: "https://github.com/MehulNegi/AniView",
     liveUrl: "https://ani-view.vercel.app",
     screenshotPath: "/images/projects/aniview.png",
-    screenshotAlt: "AniView AniList profile viewer interface showing dark search view with Anime and Mangas toggle and username lookup input",
+    screenshotAlt:
+      "AniView collection view for AniList user Centaurus27 showing 419 titles, 8,099 episodes, 8.15 mean score, dynamic purple accent theme, status tabs, format filters, and anime grid",
     diagramType: "aniview",
   },
   {
@@ -803,7 +805,7 @@ export const FEATURED_PRS = OPEN_SOURCE_PRS.filter((pr) => pr.featured);
 export const EXPERTISE_GROUPS: ExpertiseGroup[] = [
   {
     title: "Languages",
-    summary: "Typed application code, Python tooling, and JVM/browser execution.",
+    summary: "Typed apps, Python CLIs, and browser runtimes.",
     items: ["TypeScript", "Python", "JavaScript", "Java 17", "SQL", "HTML & CSS"],
     evidence: [
       { label: "AlgoLab", slug: "algolab" },
@@ -812,7 +814,7 @@ export const EXPERTISE_GROUPS: ExpertiseGroup[] = [
   },
   {
     title: "Web Engineering",
-    summary: "Accessible, server-rendered and interactive React applications.",
+    summary: "Accessible, server-rendered React interfaces.",
     items: ["Next.js", "React", "Vite", "Modular CSS", "GraphQL", "Radix UI"],
     evidence: [
       { label: "Next-Bench", slug: "next-bench" },
@@ -821,7 +823,7 @@ export const EXPERTISE_GROUPS: ExpertiseGroup[] = [
   },
   {
     title: "Backend & Systems",
-    summary: "Transactional APIs, event pipelines, and multi-store projections.",
+    summary: "APIs, relational stores, and event pipelines.",
     items: [
       "Node.js",
       "Fastify",
@@ -840,7 +842,7 @@ export const EXPERTISE_GROUPS: ExpertiseGroup[] = [
   },
   {
     title: "AI & Execution Runtimes",
-    summary: "In-browser language sandboxes, local models, and vector exploration.",
+    summary: "In-browser sandboxes, local models, and embeddings.",
     items: [
       "Pyodide",
       "TeaVM",
@@ -856,7 +858,7 @@ export const EXPERTISE_GROUPS: ExpertiseGroup[] = [
   },
   {
     title: "Developer Tooling",
-    summary: "Testing, CLI automation, version control, and cross-platform workflows.",
+    summary: "Testing, CLI automation, and cross-platform git.",
     items: ["Git & GitHub", "Vitest", "pytest", "AST Mutation Testing", "Linux & macOS"],
     evidence: [
       { label: "Ghost-PR", slug: "ghost-pr" },
