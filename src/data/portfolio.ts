@@ -1093,15 +1093,8 @@ export const EXPERTISE_GROUPS: ExpertiseGroup[] = [
     title: "Technologies Explored Through Projects",
     summary: "Systems and runtimes encountered through coursework, teams, and experiments.",
     items: [
-      "PostgreSQL",
-      "Supabase",
       "GraphQL",
-      "Kafka",
-      "OpenSearch",
-      "Local LLMs",
-      "WebAssembly",
-      "Pyodide",
-      "TeaVM",
+      "Local LLMs"
     ],
     evidence: [
       { label: "Shelf-Sync", slug: "shelf-sync" },
